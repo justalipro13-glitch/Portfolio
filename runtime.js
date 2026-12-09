@@ -68,8 +68,9 @@
     }
     if (oldN.nodeType === 3) { if (oldN.data !== newN.data) oldN.data = newN.data; return; }
     var i, na = newN.attributes, oa = oldN.attributes;
-    for (i = oa.length - 1; i >= 0; i--) if (!newN.hasAttributeNS(oa[i].namespaceURI, oa[i].localName)) oldN.removeAttributeNS(oa[i].namespaceURI, oa[i].localName);
-    for (i = 0; i < na.length; i++) if (oldN.getAttributeNS(na[i].namespaceURI, na[i].localName) !== na[i].value) oldN.setAttributeNS(na[i].namespaceURI, na[i].name, na[i].value);
+    var keep = oldN.nodeType === 1 && oldN.hasAttribute('data-3d');
+    for (i = oa.length - 1; i >= 0; i--) if (!(keep && oa[i].localName === 'style') && !newN.hasAttributeNS(oa[i].namespaceURI, oa[i].localName)) oldN.removeAttributeNS(oa[i].namespaceURI, oa[i].localName);
+    for (i = 0; i < na.length; i++) if (!(keep && na[i].localName === 'style') && oldN.getAttributeNS(na[i].namespaceURI, na[i].localName) !== na[i].value) oldN.setAttributeNS(na[i].namespaceURI, na[i].name, na[i].value);
     syncProps(oldN, newN);
     var oc = Array.prototype.slice.call(oldN.childNodes), nc = Array.prototype.slice.call(newN.childNodes);
     for (i = 0; i < nc.length; i++) { if (i < oc.length) morph(oc[i], nc[i]); else { oldN.appendChild(nc[i]); collectRefs(nc[i]); } }
