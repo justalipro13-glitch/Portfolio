@@ -14,7 +14,8 @@ Toute modification poussée sur `main` est publiée automatiquement en 1 à 2 mi
   - `p_*.html` : morceaux de page (hero, vlogs, modèle, légal, preuve « Petite communauté, grand impact »…).
   - `p_script.js` : logique (catégories, mélange des photos, fenêtres, ordre du menu `SECTIONS`, etc.).
   - `p_i18n.js` : traductions FR → EN (le bouton FR / EN traduit le texte exact ; toute nouvelle phrase doit y être ajoutée).
-  - `build.py` puis `build2.py` (appelé à la fin de build.py) : assemblent `project/Main.dc.html`.
+  - `build.py` puis `build2.py` (appelé à la fin de build.py) puis `build3.py` (appelé à la fin de build2.py) : assemblent `project/Main.dc.html`.
+  - `build3.py` : refonte « crème & sable » (palette, photos de l'accueil, styles) et écrit `project/intro.html` (animation d'ouverture, insérée par `export/make.py`).
   - `export/make.py` : transforme `Main.dc.html` en site statique à la racine du dépôt.
   - `ids.txt` : clé de média → identifiant ; `blobmap.json` : identifiant → fichier dans `media/`.
 
@@ -45,6 +46,7 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 - Mentions légales : **pas de SIRET ni d'adresse**, **pas de mention de la loi influenceurs 2023** (choix d'Alicia).
 - Fond Ali Travel : photo coucher de soleil Komodo (retournée en miroir). Ombres de palmiers en fond, coupées seulement par les bords de l'écran.
 - Alicia **n'a pas aimé** : le diaporama plein écran « immersion » (supprimé), les dessins de palmiers, les éléments coupés au milieu de la page.
+- **Style (décembre 2026)** : crème & sable (inspirations : portfolios UGC luxe épuré + animé). Titres en Cormorant Garamond. Animation d'ouverture ~3 s une fois par visite (cliquable pour passer). Accueil plein écran en 3 colonnes de photos verticales en fondu (photos verticales = floues en plein écran large) avec « ALICIA BEDU ». Menu transparent sur l'accueil puis crème.
 - Mode 3D sans librairie (CSS + `fx3d.js`) : anneau de photos glissable, cartes qui s'inclinent, parallaxe des téléphones de l'accueil.
 
 ## Leçons techniques (Safari / iPhone)
