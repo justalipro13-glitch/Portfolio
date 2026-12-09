@@ -1,0 +1,12 @@
+<!-- ============ NAVIGATION À LA SOURIS ============ -->
+<nav aria-label="Aller à une section" class="dots" style="position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 35; display: flex; flex-direction: column; gap: 10px; padding: 12px 8px; border-radius: 999px; background: rgba(14,42,34,.55); backdrop-filter: blur(8px)">
+<sc-for list="{{navDots}}" as="d" hint-placeholder-count="8">
+<button class="dot" onClick="{{d.go}}" aria-label="{{d.label}}" aria-current="{{d.cur}}" style="position: relative; width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<span style="width: {{d.size}}; height: {{d.size}}; border-radius: 50%; background: {{d.bg}}; transition: all .3s ease"></span>
+<span class="dot-label" style="position: absolute; right: 38px; white-space: nowrap; background: #0E2A22; color: #FAFCF8; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px">{{d.label}}</span>
+</button>
+</sc-for>
+</nav>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{true}}">
+<button class="nextbtn" onClick="{{goNext}}" aria-label="Section suivante : {{nextLabel}}" style="position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 35; display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; border: 0; border-radius: 999px; background: rgba(250,252,248,.94); color: #0E2A22; box-shadow: 0 14px 30px -12px rgba(14,42,34,.5); cursor: pointer; font-size: 14px; font-weight: 700">{{nextLabel}}<svg class="bounce" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3 V15 M4 10 L9 15 L14 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</sc-if>

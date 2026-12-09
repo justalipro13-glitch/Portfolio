@@ -1,0 +1,60 @@
+# Portfolio d'Alicia Bedu — notes pour Claude Code
+
+Site portfolio de créatrice de contenu UGC voyage & lifestyle + modèle photo.
+En ligne : https://justalipro13-glitch.github.io/Portfolio/ (GitHub Pages, branche `main`, dossier racine).
+Toute modification poussée sur `main` est publiée automatiquement en 1 à 2 minutes.
+
+**Toujours répondre en français à Alicia**, phrases courtes, sans jargon technique.
+
+## Structure
+
+- `index.html`, `runtime.js`, `fx3d.js`, `media/` : **le site publié** (généré, ne pas éditer à la main).
+- `source/` : **les fichiers de travail** qui fabriquent le site.
+  - `places.py` : tous les lieux (catégorie, nom, ville/pays, photos, vidéos), les shootings modèle (`SHOOTS`), la galerie « Aperçu de mon univers » (`GALLERY`), les photos où Alicia apparaît (`ME`).
+  - `p_*.html` : morceaux de page (hero, vlogs, modèle, légal, preuve « Petite communauté, grand impact »…).
+  - `p_script.js` : logique (catégories, mélange des photos, fenêtres, ordre du menu `SECTIONS`, etc.).
+  - `p_i18n.js` : traductions FR → EN (le bouton FR / EN traduit le texte exact ; toute nouvelle phrase doit y être ajoutée).
+  - `build.py` puis `build2.py` (appelé à la fin de build.py) : assemblent `project/Main.dc.html`.
+  - `export/make.py` : transforme `Main.dc.html` en site statique à la racine du dépôt.
+  - `ids.txt` : clé de média → identifiant ; `blobmap.json` : identifiant → fichier dans `media/`.
+
+## Construire et publier
+
+```bash
+cd source
+python3 build.py          # assemble la page (lance aussi build2.py)
+python3 export/make.py    # écrit ../index.html, ../runtime.js, ../fx3d.js
+cd ..
+git add -A && git commit -m "…" && git push
+```
+
+Ajouter une nouvelle photo/vidéo : la mettre dans `source/assets/`, créer un identifiant hexadécimal de 32 caractères,
+ajouter `clé identifiant` à la fin de `ids.txt` et `"identifiant": "assets/fichier.jpg"` dans `blobmap.json`,
+puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fmt yuv420p`), sans son sauf les vlogs,
+`ffmpeg -i in.mov -t 30 -vf scale=540:-2,fps=30 -c:v libx264 -preset veryfast -crf 28 -pix_fmt yuv420p -an -movflags +faststart out.mp4`
++ une image d'aperçu `.jpg`.
+
+## Décisions prises avec Alicia (à respecter)
+
+- **Ordre des sections** : Accueil → bandeau « Ils m'ont accueillie » → Qui suis-je → Expériences → Aperçu de mon univers (anneau 3D) → Vlogs voix off → Petite communauté, grand impact → Ce que j'apporte → Ali Travel → Modèle photo → Mes chiffres + Mes réseaux → Comment on travaille → Contact.
+- **Expériences** : rangées par catégorie (Logements, Spas & bien-être, Activités & découvertes, Restaurants), **jamais par lieu**. Dans chaque catégorie : **toutes les photos puis toutes les vidéos** (même ordre partout). Pas de compteurs, pas de descriptions. Les noms de lieux n'apparaissent qu'à l'ouverture d'une photo. Lieux sans nom (restaurants inconnus) : rien n'est affiché.
+- Photos mélangées : jamais deux photos du même lieu côte à côte ou l'une au-dessus de l'autre, et jamais deux photos d'Alicia collées.
+- Sélection affichée (2 rangées de photos, 1 de vidéos) + bouton « Voir tout (N) » ; un onglet de catégorie montre tout.
+- **Modèle photo** : regroupé par style (Hôtels & bars, Beauté & bien-être, Marques & produits, Sport & lifestyle, Mode & éditorial), sans titres de shooting. Marques : Tennis Club Queirel, Olfazeta, NUNO Signature, NSK Consult Cars, Hôtel Aquabella, DivaGlam.
+- Vidéos **muettes**, sauf les vlogs (Château de la Bégude, Aizu) et la vidéo musicale des Minimes. **Pas de musique ajoutée** (droits d'auteur).
+- Mentions légales : **pas de SIRET ni d'adresse**, **pas de mention de la loi influenceurs 2023** (choix d'Alicia).
+- Fond Ali Travel : photo coucher de soleil Komodo (retournée en miroir). Ombres de palmiers en fond, coupées seulement par les bords de l'écran.
+- Alicia **n'a pas aimé** : le diaporama plein écran « immersion » (supprimé), les dessins de palmiers, les éléments coupés au milieu de la page.
+- Mode 3D sans librairie (CSS + `fx3d.js`) : anneau de photos glissable, cartes qui s'inclinent, parallaxe des téléphones de l'accueil.
+
+## Leçons techniques (Safari / iPhone)
+
+- Safari bloque si trop de `<video>` sont chargées en même temps : les vignettes vidéo des grilles sont des **images** ; la vidéo ne se charge qu'à l'ouverture.
+- Les vidéos H.264 10 bits ne passent pas sur Safari : toujours encoder en 8 bits.
+- Chaque vidéo a une image de secours en dessous (poster en `<img>`).
+- Le runtime (`export/runtime.js`) ré-applique les attributs à chaque rendu : pour un style piloté en JS, mettre `data-3d` sur l'élément ou passer par une variable CSS sur `<html>`.
+- Les médias ont un `?v=` pour éviter le cache.
+
+## Coordonnées affichées
+
+Email justali.pro13@gmail.com · WhatsApp 06 38 10 45 52 · Instagram @aliibdu · modèle @justali.modele · TikTok @ali.bdu · Ali Travel @justali.voyages.

@@ -1,0 +1,71 @@
+<!-- ============ EXPÉRIENCES ============ -->
+<section id="experiences" style="padding: 90px 0 130px; position: relative">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 40px">
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+<p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A54A26">Mes collaborations &amp; expériences</p>
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04">Des lieux que j'ai <em style="color: #A54A26">vraiment</em> vécus.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F443D">Les photos défilent toutes seules. Ouvre une carte pour tout voir en grand, vidéos comprises.</p>
+</div>
+<svg class="float" aria-hidden="true" width="90" height="60" viewBox="0 0 90 60"><path d="M4 44 C 20 10, 50 4, 70 22" fill="none" stroke="#A54A26" stroke-width="2" stroke-dasharray="4 6" class="route"></path><path d="M62 14 L74 22 L62 28" fill="none" stroke="#A54A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+
+<div class="reveal" role="tablist" aria-label="Catégories" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
+<button class="tab" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; min-height: 46px; border-radius: 999px; border: 1.5px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 15px; font-weight: 600">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 28px">
+<sc-for list="{{places}}" as="p" hint-placeholder-count="6">
+<button class="card reveal" onClick="{{p.open}}" aria-label="Voir l'expérience {{p.name}}" style="cursor: pointer; text-align: left; border: 0; padding: 0; background: #FBF7F0; color: #2B2420; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<span style="display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; width: 100%; background: #D9C3A5">
+<span class="media-in" style="position: absolute; inset: 0; display: block">
+<sc-for list="{{p.slides}}" as="sl" hint-placeholder-count="1">
+<img class="slide" src="{{sl.src}}" alt="{{p.name}}" loading="lazy" style="opacity: {{sl.op}}; transform: scale({{sl.sc}})">
+</sc-for>
+</span>
+<span style="position: absolute; top: 14px; right: 14px; display: flex; gap: 4px">
+<sc-for list="{{p.dots}}" as="d" hint-placeholder-count="3"><span style="width: {{d.w}}; height: 6px; border-radius: 3px; background: rgba(250,252,248,{{d.a}}); transition: width .4s ease"></span></sc-for>
+</span>
+<span style="position: absolute; top: 14px; left: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(251,247,240,.92); padding: 6px 10px; border-radius: 999px">{{p.catLabel}}</span><sc-if value="{{p.hasVlog}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: #0E2A22; color: #7FE0D4; padding: 6px 10px; border-radius: 999px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11 a7 7 0 0 0 14 0 M12 18 V21"></path></svg>{{p.vlog}}</span></sc-if></span>
+<span style="position: absolute; bottom: 14px; left: 14px; display: flex; gap: 6px">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: rgba(43,36,32,.72); color: #FBF7F0; padding: 6px 10px; border-radius: 999px"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16 L15 11 L6 19"></path></svg>{{p.nImg}}</span>
+<sc-if value="{{p.hasVid}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #A54A26; color: #FBF7F0; padding: 6px 10px; border-radius: 999px"><svg width="11" height="11" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 L15 9 L5 15 Z" fill="currentColor"></path></svg>{{p.nVid}} vidéo</span></sc-if>
+</span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px">
+<sc-if value="{{p.hasHandle}}" hint-placeholder-val="{{true}}"><span style="font-size: 14px; font-weight: 700; color: #A54A26">{{p.handle}}</span></sc-if>
+<span class="serif" style="font-size: 25px; line-height: 1.15">{{p.name}}</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B5E55"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21 C 12 21, 5 14.5, 5 9.5 A 7 7 0 0 1 19 9.5 C 19 14.5, 12 21, 12 21 Z"></path></svg>{{p.where}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #3F352F">{{p.line}}</span>
+</span>
+</button>
+</sc-for>
+<div class="reveal" style="border: 2px dashed rgba(165,74,38,.4); border-radius: 24px; min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 28px; color: #6B5E55">
+<span class="float" style="width: 64px; height: 64px; border-radius: 50%; background: #EAD9C2; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#A54A26" stroke-width="2" stroke-linecap="round"><path d="M12 5 V19 M5 12 H19"></path></svg></span>
+<span class="serif" style="font-size: 22px; color: #2B2420">Votre lieu ici ?</span>
+<span style="font-size: 15px; line-height: 1.5; max-width: 220px">La prochaine expérience à partager, c'est peut-être la vôtre.</span>
+<a href="#contact" style="font-weight: 700; font-size: 15px">Collaborons →</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section aria-label="Galerie" style="padding: 0 0 130px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 36px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+<p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A54A26">Galerie</p>
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04">Un aperçu de mon <em style="color: #A54A26">univers</em></h2>
+</div>
+<div style="columns: 4 220px; column-gap: 16px">
+<sc-for list="{{gallery}}" as="g" hint-placeholder-count="12">
+<button class="tile reveal" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}" style="cursor: pointer; break-inside: avoid; display: block; position: relative; width: 100%; margin: 0 0 16px; border: 0; border-radius: 18px; padding: 0; overflow: hidden; background: #D9C3A5">
+<img src="{{g.src}}" alt="{{g.label}}" loading="lazy" style="width: 100%; height: auto; display: block">
+<span style="position: absolute; left: 10px; bottom: 10px; font-size: 12px; font-weight: 700; background: rgba(251,247,240,.9); color: #2B2420; padding: 5px 10px; border-radius: 999px">{{g.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>

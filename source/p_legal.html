@@ -1,0 +1,52 @@
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 14px; font-size: 13px">
+<button onClick="{{openMentions}}" style="cursor: pointer; border: 0; background: none; padding: 6px; color: #4E625A; text-decoration: underline; font-size: 13px">Mentions légales</button>
+<button onClick="{{openPrivacy}}" style="cursor: pointer; border: 0; background: none; padding: 6px; color: #4E625A; text-decoration: underline; font-size: 13px">Confidentialité &amp; cookies</button>
+<button onClick="{{openRights}}" style="cursor: pointer; border: 0; background: none; padding: 6px; color: #4E625A; text-decoration: underline; font-size: 13px">Droits d'auteur &amp; image</button>
+</div>
+<p style="margin: 6px 0 0; font-size: 12px; color: #6B7D75">© 2026 Alicia Bedu · Tous droits réservés</p>
+<sc-if value="{{legalOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px">
+<button onClick="{{closeLegal}}" aria-label="Fermer" style="position: absolute; inset: 0; border: 0; background: rgba(14,42,34,.6); cursor: pointer"></button>
+<div role="dialog" aria-modal="true" aria-label="{{legalTitle}}" style="position: relative; z-index: 1; background: #FAFCF8; color: #0E2A22; border-radius: 24px; width: 100%; max-width: 760px; max-height: 88vh; overflow-y: auto; padding: 36px 30px; text-align: left; font-size: 15px; line-height: 1.65">
+<button onClick="{{closeLegal}}" aria-label="Fermer" style="position: absolute; top: 12px; right: 12px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #0E2A22; color: #FAFCF8; cursor: pointer; font-size: 20px">×</button>
+<h3 class="serif" style="margin: 0 0 16px; font-size: 32px; font-weight: 400">{{legalTitle}}</h3>
+
+<sc-if value="{{legalMentions}}" hint-placeholder-val="{{true}}"><div>
+<h4 style="margin: 18px 0 6px">Éditrice du site</h4>
+<p style="margin: 0">Alicia Bedu, entrepreneure individuelle (micro-entreprise)<br>Activité : création de contenu UGC, photo et vidéo, modèle photo<br>E-mail : <a href="mailto:justali.pro13@gmail.com">justali.pro13@gmail.com</a> · Téléphone : 06 38 10 45 52</p>
+<h4 style="margin: 18px 0 6px">Directrice de la publication</h4>
+<p style="margin: 0">Alicia Bedu</p>
+<h4 style="margin: 18px 0 6px">Hébergeur</h4>
+<p style="margin: 0">Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis · <a href="https://www.netlify.com" target="_blank" rel="noopener">www.netlify.com</a></p>
+<h4 style="margin: 18px 0 6px">Responsabilité</h4>
+<p style="margin: 0">Les informations de ce site sont données à titre indicatif et peuvent évoluer. Les liens vers des sites tiers (Instagram, TikTok, WhatsApp, établissements cités) sont fournis pour information : leurs contenus relèvent de la seule responsabilité de leurs éditeurs.</p>
+<h4 style="margin: 18px 0 6px">Droit applicable</h4>
+<p style="margin: 0">Le présent site et ses mentions sont soumis au droit français.</p>
+</div></sc-if>
+
+<sc-if value="{{legalPrivacy}}" hint-placeholder-val="{{false}}"><div>
+<h4 style="margin: 18px 0 6px">Données collectées</h4>
+<p style="margin: 0">Ce site ne contient ni formulaire, ni espace membre, ni outil de mesure d'audience. Je ne collecte des données personnelles que si vous me contactez par e-mail ou WhatsApp : nom, coordonnées et contenu de votre message.</p>
+<h4 style="margin: 18px 0 6px">Utilisation et durée de conservation</h4>
+<p style="margin: 0">Ces données servent uniquement à répondre à votre demande et à gérer une éventuelle collaboration (base légale : mesures précontractuelles et intérêt légitime). Elles ne sont ni vendues ni cédées, et sont conservées au maximum 3 ans après notre dernier échange, ou plus longtemps si une obligation légale l'impose (facturation).</p>
+<h4 style="margin: 18px 0 6px">Prestataires</h4>
+<p style="margin: 0">L'hébergeur Netlify enregistre des données techniques de connexion (adresse IP, navigateur) pour assurer la sécurité du site. Les polices d'écriture sont chargées depuis les serveurs de Google Fonts, qui reçoivent donc votre adresse IP. Ces prestataires peuvent traiter des données hors de l'Union européenne, dans le cadre de garanties prévues par le RGPD. Les échanges par e-mail passent par Gmail (Google) et ceux par WhatsApp par Meta.</p>
+<h4 style="margin: 18px 0 6px">Cookies</h4>
+<p style="margin: 0">Ce site ne dépose aucun cookie publicitaire ni de suivi : aucun bandeau de consentement n'est donc nécessaire. Les sites vers lesquels pointent les liens (Instagram, TikTok, WhatsApp) appliquent leur propre politique de cookies.</p>
+<h4 style="margin: 18px 0 6px">Vos droits</h4>
+<p style="margin: 0">Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition sur vos données. Pour l'exercer, écrivez à <a href="mailto:justali.pro13@gmail.com">justali.pro13@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</p>
+</div></sc-if>
+
+<sc-if value="{{legalRights}}" hint-placeholder-val="{{false}}"><div>
+<h4 style="margin: 18px 0 6px">Propriété intellectuelle</h4>
+<p style="margin: 0">Sauf mention contraire, les photos, vidéos et textes de ce site sont la propriété d'Alicia Bedu. Toute reproduction, diffusion ou réutilisation, totale ou partielle, sans autorisation écrite est interdite (Code de la propriété intellectuelle). Les contenus réalisés pour une marque ou un établissement sont utilisés ici avec son accord, à titre de portfolio.</p>
+<h4 style="margin: 18px 0 6px">Marques et établissements cités</h4>
+<p style="margin: 0">Les noms, marques et logos des établissements et marques cités appartiennent à leurs propriétaires respectifs. Ils sont mentionnés uniquement pour présenter les expériences et collaborations réalisées.</p>
+<h4 style="margin: 18px 0 6px">Droit à l'image</h4>
+<p style="margin: 0">Les personnes reconnaissables sur les contenus ont donné leur accord pour leur diffusion. Si vous apparaissez sur une photo ou une vidéo et souhaitez son retrait, écrivez à <a href="mailto:justali.pro13@gmail.com">justali.pro13@gmail.com</a> : elle sera retirée dans les meilleurs délais.</p>
+<h4 style="margin: 18px 0 6px">Musiques</h4>
+<p style="margin: 0">Les vidéos de ce site sont diffusées sans musique ajoutée, à l'exception des sons d'origine ou des musiques fournies avec le contenu.</p>
+</div></sc-if>
+</div>
+</div>
+</sc-if>

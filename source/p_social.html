@@ -1,0 +1,40 @@
+<!-- ============ RÉSEAUX ============ -->
+<section id="reseaux" aria-label="Mes réseaux" style="padding: 0 0 120px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 36px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+<p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #08716E">Mes réseaux</p>
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04">Mes derniers posts, <em style="color: #08716E">avec leurs vues</em></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 28px">
+<a href="https://www.instagram.com/aliibdu/" target="_blank" rel="noopener" class="card reveal" style="text-decoration: none; color: #0E2A22; background: #FAFCF8; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 50px -30px rgba(14,42,34,.45)">
+<span style="display: flex; align-items: center; gap: 14px">
+<img src="{{portrait}}" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 40%; border: 3px solid #7FE0D4">
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+<span style="font-size: 18px; font-weight: 800">@aliibdu</span>
+<span style="font-size: 14px; color: #4E625A">Instagram · +600 abonnés · <strong style="color: #08716E">+114k vues</strong> sur mes 12 derniers posts</span>
+</span>
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#08716E" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="#08716E"></circle></svg>
+</span>
+<span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; border-radius: 14px; overflow: hidden">
+<sc-for list="{{igGrid}}" as="g" hint-placeholder-count="12"><span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #CFE3D8"><img class="tile" src="{{g.src}}" alt="Post Instagram et son nombre de vues" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(transparent, rgba(0,0,0,.55))"></span><span style="position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.6)"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12 C5 6 19 6 22 12 C19 18 5 18 2 12 Z"></path><circle cx="12" cy="12" r="3"></circle></svg>{{g.v}}</span></span></sc-for>
+</span>
+<span class="btn" style="align-self: stretch; text-align: center; background: #08716E; color: #FAFCF8; padding: 15px 20px; border-radius: 999px; font-weight: 700">Ouvrir mon Instagram →</span>
+</a>
+<a href="https://www.tiktok.com/@ali.bdu" target="_blank" rel="noopener" class="card reveal" style="text-decoration: none; color: #FAFCF8; background: #0E2A22; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 50px -30px rgba(14,42,34,.6)">
+<span style="display: flex; align-items: center; gap: 14px">
+<img src="{{portrait}}" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 40%; border: 3px solid #7FE0D4">
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+<span style="font-size: 18px; font-weight: 800">@ali.bdu</span>
+<span style="font-size: 14px; color: #C7DCD3">TikTok · +5 000 abonnés · +175k j'aime · <strong style="color: #7FE0D4">+88k vues</strong> sur mes 12 dernières vidéos</span>
+</span>
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7FE0D4" stroke-width="1.8" stroke-linecap="round"><path d="M14 3 V15.5 A 4 4 0 1 1 10 11.5"></path><path d="M14 3 C 14.5 6, 16.5 8, 20 8.3"></path></svg>
+</span>
+<span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; border-radius: 14px; overflow: hidden">
+<sc-for list="{{tkGrid}}" as="g" hint-placeholder-count="12"><span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #CFE3D8"><img class="tile" src="{{g.src}}" alt="Vidéo TikTok et son nombre de vues" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(transparent, rgba(0,0,0,.55))"></span><span style="position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.6)"><svg width="12" height="12" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 L15 9 L5 15 Z" fill="currentColor"></path></svg>{{g.v}}</span></span></sc-for>
+</span>
+<span class="btn" style="align-self: stretch; text-align: center; background: #7FE0D4; color: #0E2A22; padding: 15px 20px; border-radius: 999px; font-weight: 700">Ouvrir mon TikTok →</span>
+</a>
+</div>
+</div>
+</section>
+

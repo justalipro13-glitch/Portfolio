@@ -1,0 +1,41 @@
+<!-- ============ HERO ============ -->
+<section aria-label="Couverture" style="position: relative; min-height: 880px; display: flex; align-items: center; padding: 80px 0 190px; overflow: hidden; background: #0A2A22; color: #FAFCF8">
+<div class="herobg" aria-hidden="true" style="position: absolute; inset: -40px 0 0 0; overflow: hidden; isolation: isolate"><img src="{{heroBg.poster}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><video ref="{{setHeroBg}}" src="{{heroBg.src}}" poster="{{heroBg.poster}}" autoPlay="{{true}}" muted="{{true}}" loop="{{true}}" playsInline="{{true}}" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,28,22,.86) 0%, rgba(6,28,22,.55) 50%, rgba(6,28,22,.15) 100%)"></div>
+<div aria-hidden="true" class="sunrays" style="position: absolute; top: -30%; right: 10%; width: 60%; height: 120%"></div>
+__HERO_DECOR__
+<div style="position: relative; z-index: 3; max-width: 1240px; margin: 0 auto; padding: 0 24px; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<p class="hero-in" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #7FE0D4">
+<span style="display: inline-block; width: 34px; height: 2px; background: #7FE0D4"></span>Créatrice de contenu voyage &amp; lifestyle</p>
+<h1 class="serif hero-in d1" style="margin: 0; font-weight: 400; font-size: clamp(54px, 8.4vw, 118px); line-height: .95; letter-spacing: -.02em; color: #FAFCF8; text-shadow: 0 6px 40px rgba(0,0,0,.35)">
+<span style="display: block">{{typed}}<span style="color: transparent">{{untyped}}</span><span class="caret" style="display: inline-block; width: 4px; height: .78em; margin-left: 6px; background: #7FE0D4; vertical-align: -.02em"></span></span>
+</h1>
+<p class="hero-in d2" style="margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.4; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; color: #E6F4EF">
+<span>Je fais vivre vos</span>
+<span class="serif" style="display: inline-grid; font-style: italic; color: #7FE0D4; font-size: 1.15em">
+<sc-for list="{{words}}" as="w" hint-placeholder-count="6">
+<span class="word" style="grid-area: 1 / 1; opacity: {{w.op}}; transform: translateY({{w.y}})">{{w.label}}</span>
+</sc-for>
+</span>
+<span>à travers mon regard.</span>
+</p>
+<p class="hero-in d3" style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<span style="padding: 8px 16px; border-radius: 999px; background: #7FE0D4; color: #0A2A22; font-size: 14px; font-weight: 700; letter-spacing: .04em">UGC</span>
+<span style="padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(250,252,248,.7); font-size: 14px; font-weight: 600; letter-spacing: .04em; background: rgba(250,252,248,.08); backdrop-filter: blur(6px)">Photo</span>
+<span style="padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(250,252,248,.7); font-size: 14px; font-weight: 600; letter-spacing: .04em; background: rgba(250,252,248,.08); backdrop-filter: blur(6px)">Vidéo</span>
+<span style="padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(250,252,248,.7); font-size: 14px; font-weight: 600; letter-spacing: .04em; background: rgba(250,252,248,.08); backdrop-filter: blur(6px)">Modèle photo</span>
+</p>
+<div class="hero-in d4" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 6px">
+<a href="#moi" class="btn btn-aqua" style="display: inline-flex; align-items: center; gap: 10px; background: #7FE0D4; color: #0A2A22; padding: 18px 30px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none">Découvrir mon univers
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3 V15 M4 10 L9 15 L14 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="#experiences" style="font-weight: 600; font-size: 16px; color: #FAFCF8">Voir mes expériences</a>
+</div>
+<p class="hero-in d4" style="margin: 4px 0 0; font-size: 15px; color: #C9E3DA">par <strong style="color: #FAFCF8">Alicia Bedu</strong> · Instagram &amp; TikTok</p>
+</div>
+__REELS__
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: 2; background: linear-gradient(180deg, rgba(238,246,241,0) 0%, rgba(238,246,241,.85) 70%, #EEF6F1 100%)"></div>
+</section>
+
