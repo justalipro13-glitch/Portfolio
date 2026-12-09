@@ -35,7 +35,7 @@ h = _re5.sub(r'<p class="hero-in d2 serif"[^>]*>(Créons du contenu qui arrête 
 assert 'class="hpunch' in h
 
 # --- 3) Polices et styles ---
-h = h.replace("family=Fraunces:", "family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Fraunces:", 1)
+h = h.replace("family=Fraunces:", "family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Fraunces:", 1)
 CSS5 = """
 .hero2{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:#1E1713;color:#FBF8F3;display:flex;align-items:center;justify-content:center}
 .hcols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#1E1713}
@@ -67,6 +67,13 @@ CSS5 = """
 @keyframes hxin{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 html.intro-on:not(.intro-out) .hx{animation-play-state:paused}
 @media (max-width:760px){.hcols{grid-template-columns:1fr}.hcol:nth-child(n+2){display:none}.hero2>.hfoot{display:none}.hline{flex-direction:column;align-items:center;gap:0}.hcontent{padding-bottom:110px}.hbtn{padding:15px 24px;font-size:12px}}
+.serif{font-family:'Cormorant Garamond',Georgia,serif !important;font-size-adjust:.47;font-variant-numeric:lining-nums}
+h2.serif,h3.serif{letter-spacing:-.005em}
+.ptile,.reel,.tile{border-radius:6px !important}
+.ring-item,.pcard{border-radius:10px !important}
+@supports (animation-timeline: view()){.ptile,.reel{animation:tileIn linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@keyframes tileIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.dots{background:rgba(42,33,28,.28) !important;padding:10px 6px !important}
 .trustband{padding:34px 0 !important;background:#F5EFE6 !important}
 .trustband p{margin-bottom:18px !important;letter-spacing:.3em !important;font-size:11px !important}
 .trustband span{font-family:'Cormorant Garamond',Georgia,serif !important;font-style:normal !important;font-weight:400 !important;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(18px,1.8vw,24px) !important;opacity:.85 !important}

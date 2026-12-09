@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F5EFE6;color:#2A211C;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 html{scroll-behavior:smooth}
@@ -198,6 +198,13 @@ section > div:not([aria-hidden]), section > ol, footer > *{position:relative;z-i
 @keyframes hxin{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 html.intro-on:not(.intro-out) .hx{animation-play-state:paused}
 @media (max-width:760px){.hcols{grid-template-columns:1fr}.hcol:nth-child(n+2){display:none}.hero2>.hfoot{display:none}.hline{flex-direction:column;align-items:center;gap:0}.hcontent{padding-bottom:110px}.hbtn{padding:15px 24px;font-size:12px}}
+.serif{font-family:'Cormorant Garamond',Georgia,serif !important;font-size-adjust:.47;font-variant-numeric:lining-nums}
+h2.serif,h3.serif{letter-spacing:-.005em}
+.ptile,.reel,.tile{border-radius:6px !important}
+.ring-item,.pcard{border-radius:10px !important}
+@supports (animation-timeline: view()){.ptile,.reel{animation:tileIn linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@keyframes tileIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.dots{background:rgba(42,33,28,.28) !important;padding:10px 6px !important}
 .trustband{padding:34px 0 !important;background:#F5EFE6 !important}
 .trustband p{margin-bottom:18px !important;letter-spacing:.3em !important;font-size:11px !important}
 .trustband span{font-family:'Cormorant Garamond',Georgia,serif !important;font-style:normal !important;font-weight:400 !important;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(18px,1.8vw,24px) !important;opacity:.85 !important}
