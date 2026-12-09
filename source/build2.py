@@ -289,3 +289,4 @@ _3css = ('.ring-stage{position:relative;height:clamp(440px,46vw,580px);perspecti
  '@media (prefers-reduced-motion:reduce){.tilt3d{transform:none}}')
 if '.ring-stage{' not in h: h = h.replace('</style>', _3css + '</style>', 1)
 open("project/Main.dc.html", "w").write(h)
+exec(open("build3.py").read())

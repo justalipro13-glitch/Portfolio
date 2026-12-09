@@ -1,0 +1,19 @@
+<style>
+#intro{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,#33281F 0%,#1E1713 70%);color:#FBF8F3;perspective:1200px;cursor:pointer}
+html.intro-on #intro{display:flex}
+html.intro-on body{overflow:hidden}
+html.intro-out #intro{transform:translateY(-100%);transition:transform 1s cubic-bezier(.77,0,.18,1)}
+.icard{position:absolute;width:clamp(104px,12vw,180px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);animation:icard 2.4s cubic-bezier(.16,.8,.2,1) both;animation-delay:var(--dl)}
+.icard img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes icard{0%{opacity:0;transform:translate3d(0,0,-700px) rotate(0) scale(.6)}35%{opacity:1}100%{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r)) scale(1)}}
+.imark{position:relative;z-index:2;text-align:center;padding:0 16px}
+.iname{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(40px,7vw,100px);line-height:1;letter-spacing:.18em;margin-right:-.18em;text-transform:uppercase;text-shadow:0 8px 40px rgba(0,0,0,.6);animation:iname 1.7s .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes iname{from{opacity:0;letter-spacing:.6em;filter:blur(14px)}to{opacity:1;letter-spacing:.18em;filter:none}}
+.isub{display:block;margin-top:14px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(22px,2.6vw,32px);color:#EBD7B6;animation:isub 1s 1.3s ease both}
+@keyframes isub{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ibar{position:absolute;left:50%;bottom:48px;width:160px;height:1px;background:rgba(251,248,243,.2);transform:translateX(-50%)}
+.ibar i{display:block;height:100%;background:#EBD7B6;transform-origin:left;animation:ibar 3s cubic-bezier(.6,0,.2,1) both}
+@keyframes ibar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<div id="intro" aria-hidden="true"><div class="icard" style="--x: -34vw; --y: -17vh; --r: -8deg; --dl: .25s"><img src="/_blob/04d2c172bc05a3c36a2f9dcb710e7693" alt=""></div><div class="icard" style="--x: 31vw; --y: -21vh; --r: 7deg; --dl: .4s"><img src="/_blob/25f8ffe12b554db3f1c1013ac5a30f30" alt=""></div><div class="icard" style="--x: -27vw; --y: 23vh; --r: 6deg; --dl: .55s"><img src="/_blob/89d8c0ed0ab54431d7e6ae914ae7e6ba" alt=""></div><div class="icard" style="--x: 33vw; --y: 21vh; --r: -5deg; --dl: .7s"><img src="/_blob/a46677ed3bfb764e01b5e79b248338f5" alt=""></div><div class="icard" style="--x: 1vw; --y: -35vh; --r: 3deg; --dl: .85s"><img src="/_blob/ad6ca66e434baae4d02e4a4a68bde5ea" alt=""></div><div class="imark"><span class="iname">Alicia Bedu</span><span class="isub">I live my life</span></div><div class="ibar"><i></i></div></div>
+<script>(function(){var d=document.documentElement,el=document.getElementById("intro"),t;try{if(sessionStorage.getItem("introSeen")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){return;}sessionStorage.setItem("introSeen","1");}catch(e){}d.classList.add("intro-on");function end(){if(d.classList.contains("intro-out"))return;clearTimeout(t);d.classList.add("intro-out");setTimeout(function(){d.classList.remove("intro-on");d.classList.remove("intro-out");},1100);}t=setTimeout(end,3300);el.addEventListener("click",end);window.addEventListener("keydown",end);})();</script>

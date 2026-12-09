@@ -21,6 +21,7 @@ h = re.sub(r"<img(?![^>]*loading=)(?![^>]*heroBg)(?![^>]*h\.poster)", "<img load
 helmet = re.search(r"<helmet>(.*?)</helmet>", h, re.S).group(1)
 body = re.search(r"<x-dc>(.*?)</x-dc>", h, re.S).group(1)
 body = re.sub(r"<helmet>.*?</helmet>", "", body, flags=re.S)
+intro = re.sub(r"/_blob/([0-9a-f]{32})", sub, open("project/intro.html").read()) if os.path.exists("project/intro.html") else ""
 script = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', h, re.S).group(1)
 page = f"""<!doctype html>
 <html lang="fr">
@@ -39,7 +40,7 @@ page = f"""<!doctype html>
 <script>(function(){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{var v=e.target;if(e.isIntersecting){{if(v.paused&&v.autoplay){{v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){{}});}}}}else if(!v.closest("[role=dialog]")){{v.pause();}}}});}},{{threshold:0.05}});function scan(){{document.querySelectorAll("video").forEach(function(v){{if(!v.__io){{v.__io=1;io.observe(v);}}}});}}function kick(){{document.querySelectorAll("video[autoplay]").forEach(function(v){{var r=v.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<innerHeight){{v.muted=v.closest("[role=dialog]")?v.muted:true;var p=v.play();if(p&&p.catch)p.catch(function(){{}});}}}});}}new MutationObserver(scan).observe(document.documentElement,{{childList:true,subtree:true}});window.addEventListener("load",scan);scan();["pointerdown","touchstart","keydown"].forEach(function(e){{window.addEventListener(e,kick,{{passive:true}});}});}})();</script>
 </head>
 <body>
-<div id="app"></div>
+{intro}<div id="app"></div>
 <template id="tpl">{body}</template>
 <script src="runtime.js"></script>
 <script>

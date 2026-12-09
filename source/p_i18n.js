@@ -1,4 +1,6 @@
 var I18N_EN = {
+"Créatrice de contenu UGC · Voyage & lifestyle": "UGC content creator · Travel & lifestyle",
+"UGC · Photo · Vidéo · Modèle photo": "UGC · Photo · Video · Photo model",
 "Pourquoi une petite créatrice ?": "Why a small creator?",
 "Petite communauté,": "Small community,",
 "grand impact.": "big impact.",

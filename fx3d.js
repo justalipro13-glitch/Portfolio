@@ -20,6 +20,9 @@
   document.addEventListener('pointerover', function(e){ var s = stage(); hover = !!(s && fine && s.contains(e.target)); });
   var io = new IntersectionObserver(function(es){ es.forEach(function(en){ visible = en.isIntersecting; if (visible) kick(); }); });
   (function watch(){ var s = stage(); if (s && !s.__w) { s.__w = 1; io.observe(s); } setTimeout(watch, 1500); })();
+  // --- Menu transparent sur l'accueil, crème ensuite ---
+  function onScroll(){ var on = window.scrollY > 40; if (on !== root.hasAttribute('data-scrolled')) root.toggleAttribute('data-scrolled', on); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   // --- Inclinaison 3D des cartes et parallaxe de l'accueil (souris) ---
   if (!fine || reduce) return;
   var px = 0, py = 0, pend = false;
