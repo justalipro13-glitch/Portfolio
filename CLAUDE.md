@@ -42,6 +42,7 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 - Photos mélangées : jamais deux photos du même lieu côte à côte ou l'une au-dessus de l'autre, et jamais deux photos d'Alicia collées.
 - Sélection affichée (2 rangées de photos, 1 de vidéos) + bouton « Voir tout (N) » ; un onglet de catégorie montre tout.
 - **Modèle photo** : regroupé par style (Hôtels & bars, Beauté & bien-être, Marques & produits, Sport & lifestyle, Mode & éditorial), sans titres de shooting. Marques : Tennis Club Queirel, Olfazeta, NUNO Signature, NSK Consult Cars, Hôtel Aquabella, DivaGlam.
+- **Uniquement des vidéos montées** (déc. 2026) : toutes les vidéos brutes ont été retirées (bloc en fin de `places.py`). Vidéos montées e01 à e11 + vlogs + Minimes + kanha-0. Ne jamais remettre de vidéo brute.
 - Vidéos **muettes**, sauf les vlogs (Château de la Bégude, Aizu) et la vidéo musicale des Minimes. **Pas de musique ajoutée** (droits d'auteur).
 - Mentions légales : **pas de SIRET ni d'adresse**, **pas de mention de la loi influenceurs 2023** (choix d'Alicia).
 - Fond Ali Travel : photo coucher de soleil Komodo (retournée en miroir). Ombres de palmiers en fond, coupées seulement par les bords de l'écran.
