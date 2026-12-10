@@ -146,3 +146,25 @@ GALLERY = [g for g in GALLERY if not str(g).startswith('maybourne')] if isinstan
 # retiré : vidéo vr1 (chambre Rothschild)
 for _p in PLACES:
     if _p['id'] == 'rothschild' and 'vr1' in _p['vid']: _p['vid'].remove('vr1')
+
+# ---------- Décembre 2026 : uniquement des vidéos montées ----------
+# On retire toutes les vidéos brutes (non montées). On garde les vidéos montées :
+# vlogs (begude-entier, aizu-vlog), vidéo musicale des Minimes (minimes-0), Komodo (kanha-0, fond de l'accueil)
+# + les 11 vidéos montées envoyées par Alicia (e01 à e11).
+_KEEP = {"begude-entier", "aizu-vlog", "minimes-0", "kanha-0"}
+for _p in PLACES:
+    _p['vid'] = [v for v in _p['vid'] if v in _KEEP]
+_ADD = {"begude": ["e01"], "rothschild": ["e02"], "lexus": ["e03"], "kanha": ["e07"], "scape": ["e10"]}
+for _p in PLACES:
+    _p['vid'] += _ADD.get(_p['id'], [])
+PLACES.append(dict(id="recap-asie", cat="activites", name="Récap Asie", handle="", where="Asie", line="", img=[], vid=["e04"]))
+PLACES.append(dict(id="zante", cat="activites", name="Excursion en bateau à Zante", handle="", where="Zakynthos, Grèce", line="", img=[], vid=["e05"]))
+PLACES.append(dict(id="recap-maroc", cat="activites", name="Welcome to Morocco", handle="", where="Maroc", line="", img=[], vid=["e06"]))
+PLACES.append(dict(id="streetfood-kl", cat="restos", name="Street food", handle="", where="Kuala Lumpur, Malaisie", line="", img=[], vid=["e08"]))
+PLACES.append(dict(id="recap-indonesie", cat="activites", name="You and me, Indonesia ?", handle="", where="Indonésie", line="", img=[], vid=["e09"]))
+PLACES.append(dict(id="plage-nb", cat="activites", name="", handle="", where="", line="", img=[], vid=["e11"]))
+# lieux devenus vides (ni photo ni vidéo) : retirés
+PLACES = [_p for _p in PLACES if _p['img'] or _p['vid']]
+EXTRAS = {}
+HERO = ["e10", "minimes-0", "e03"]
+ME |= set("V:e05 V:e06 V:e07 V:e08 V:e09 V:e11".split())
