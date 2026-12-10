@@ -151,7 +151,7 @@ for _p in PLACES:
 # On retire toutes les vidéos brutes (non montées). On garde les vidéos montées :
 # vlogs (begude-entier, aizu-vlog), vidéo musicale des Minimes (minimes-0), Komodo (kanha-0, fond de l'accueil)
 # + les 11 vidéos montées envoyées par Alicia (e01 à e11).
-_KEEP = {"begude-entier", "aizu-vlog", "minimes-0", "kanha-0"}
+_KEEP = {"begude-entier", "aizu-vlog", "minimes-0"}  # kanha-0 (bateau vu du ciel) retiré à la demande d'Alicia
 for _p in PLACES:
     _p['vid'] = [v for v in _p['vid'] if v in _KEEP]
 _ADD = {"begude": ["e01"], "rothschild": ["e02"], "lexus": ["e03"], "kanha": ["e07", "e11"], "scape": ["e10"]}
