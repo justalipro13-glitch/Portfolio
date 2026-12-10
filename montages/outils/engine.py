@@ -14,6 +14,7 @@ _bm = json.load(open(os.path.join(ROOT, "blobmap.json")))
 
 
 def src(key):
+    if key.startswith("/"): return key
     return os.path.normpath(os.path.join(ROOT, _bm[_ids["v:" + key]]))
 
 
