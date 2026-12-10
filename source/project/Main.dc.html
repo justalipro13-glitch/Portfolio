@@ -230,7 +230,7 @@ I live my life</a>
 <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 15px; font-weight: 500">
 <a class="ul" href="#moi">Qui suis-je</a>
 <a class="ul" href="#experiences">Expériences</a>
-<a class="ul" href="#vlogs">Vlogs voix off</a>
+
 <a class="ul" href="#services">Ce que j'apporte</a>
 <a class="ul" href="#alitravel">Ali Travel</a>
 <a class="ul" href="#modele">Modèle photo</a>
@@ -364,32 +364,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 </section>
 
 <!-- ============ VLOGS VOIX OFF ============ -->
-<section id="vlogs" aria-label="Mes vlogs en voix off" style="padding: 120px 0; background: #2A211C; color: #FBF8F3; position: relative; overflow: hidden">
-<div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 44px">
-<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
-<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #D9BB8E"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11 a7 7 0 0 0 14 0 M12 18 V21"></path></svg>Mes vlogs en voix off</p>
-<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04">Je raconte l'expérience <em style="color: #D9BB8E">avec ma voix.</em></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #DCCFC0">Des vlogs d'environ une minute, de l'arrivée jusqu'aux petits détails, avec ma voix pour guider votre futur client comme si il y était. Un format que je propose aussi en plus des photos et des Reels.</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 28px">
-<sc-for list="{{vlogs}}" as="v" hint-placeholder-count="3">
-<button class="card reveal" onClick="{{v.open}}" aria-label="Écouter le vlog {{v.name}}" style="cursor: pointer; position: relative; border: 0; padding: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 9 / 16; background: #1B1511; color: #FBF8F3; text-align: left">
-<img src="{{v.poster}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<video src="{{v.src}}" poster="{{v.poster}}" ref="{{v.ref}}" autoPlay="{{true}}" muted="{{true}}" loop="{{true}}" playsInline="{{true}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
-<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,21,17,0) 45%, rgba(28,21,17,.85) 100%)"></span>
-<span style="position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: #D9BB8E; color: #2A211C; padding: 7px 11px; border-radius: 999px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11 a7 7 0 0 0 14 0 M12 18 V21"></path></svg>Voix off · {{v.dur}}</span>
-<span style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 6px">
-<span class="serif" style="font-size: 26px; line-height: 1.1">{{v.name}}</span>
-<span style="font-size: 14px; color: #DCCFC0">{{v.where}}</span>
-<span style="margin-top: 8px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: rgba(251,248,243,.95); color: #2A211C; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"></path><path d="M16 9 a4 4 0 0 1 0 6 M18.5 6.5 a7.5 7.5 0 0 1 0 11"></path></svg>Écouter le vlog</span>
-</span>
-</button>
-</sc-for>
-</div>
-</div>
-</section>
+
 <!-- ============ PREUVE MICRO-INFLUENCE ============ -->
 <section id="impact" aria-label="Pourquoi une petite créatrice" class="proof">
 <div class="proof-glow" aria-hidden="true"></div>
@@ -2363,7 +2338,7 @@ var EXPS = [
   ['Paddle dans une crique', 'hana'], ['Île secrète', 'bleumathis'], ['Dîner face au volcan', 'okuta'], ['Nager avec une tortue', 'kanha']
 ];
 var EXP_BG = ['#D9BF98', '#E5D7BF', '#F2D9A6', '#E3CFAE', '#EBDFCF', '#F6C9B4'];
-var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['vlogs', 'Vlogs voix off'], ['impact', 'Pourquoi moi'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
+var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['impact', 'Pourquoi moi'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
 var PORTRAIT = "/_blob/2899d7294a9bcca9e39547279a1652d5";
 
 class Component extends DCLogic {

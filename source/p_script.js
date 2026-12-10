@@ -42,7 +42,7 @@ var EXPS = [
   ['Paddle dans une crique', 'hana'], ['Île secrète', 'bleumathis'], ['Dîner face au volcan', 'okuta'], ['Nager avec une tortue', 'kanha']
 ];
 var EXP_BG = ['#9FDCD5', '#CDE5C4', '#F2D9A6', '#B8E0C2', '#DCEEE6', '#F6C9B4'];
-var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['vlogs', 'Vlogs voix off'], ['impact', 'Pourquoi moi'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
+var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['impact', 'Pourquoi moi'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
 var PORTRAIT = __PORTRAIT__;
 
 class Component extends DCLogic {

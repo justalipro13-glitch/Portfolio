@@ -87,6 +87,11 @@ html:not([data-scrolled]) .nav [role=group] button[aria-pressed=false]{color:#FB
 html:not([data-scrolled]) .nav [role=group] button[aria-pressed=true]{background:#FBF8F3 !important;color:#2A211C !important}
 """
 h = h.replace("</style>", CSS5 + "</style>", 1)
+# Déc. 2026 : section « Vlogs voix off » retirée (les vlogs restent dans « Mes vidéos »)
+if '<section id="vlogs"' in h:
+    _v = h.index('<section id="vlogs"'); _ve = h.index('</section>', _v) + len('</section>')
+    h = h[:_v] + h[_ve:]
+h = h.replace('<a class="ul" href="#vlogs">Vlogs voix off</a>', '')
 open("project/Main.dc.html", "w").write(h)
 
 # --- 4) Animation d'ouverture (insérée par export/make.py, hors du rendu de la page) ---
