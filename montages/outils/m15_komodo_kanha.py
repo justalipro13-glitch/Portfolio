@@ -19,37 +19,41 @@ clips = [
     C("IMG_8311", 4.0, 4.2, speed=1.2, zoom=0.05, trans="fade", tdur=0.5),   # 14 fin
 ]
 styles = {
-    "Hook": dict(font="Playfair Display Italic", size=118, shadow=4, back="&H70000000"),
-    "Day": dict(font="Inter", size=40, bold=1, spacing=14, shadow=2, back="&H80000000"),
-    "Place": dict(font="Playfair Display Italic", size=104, shadow=4, back="&H70000000"),
-    "Small": dict(font="Inter", size=46, bold=1, spacing=4, shadow=2, back="&H80000000"),
-    "End": dict(font="Playfair Display Regular", size=92, shadow=4, back="&H70000000"),
+    "Hook": dict(font="Italiana", size=74, spacing=6, shadow=0, outline=1.2, outline_color="&HB0000000"),
+    "Day": dict(font="Montserrat Medium", size=31, spacing=14, shadow=0, outline=1, outline_color="&HB0000000"),
+    "Place": dict(font="Italiana", size=82, spacing=8, shadow=0, outline=1.2, outline_color="&HB0000000"),
+    "Sub": dict(font="Cormorant Garamond Italic", size=56, shadow=0, outline=1.2, outline_color="&HB0000000"),
+    "Line": dict(font="Inter", size=10, color="&H0096C8E6", shadow=0, outline=0.01, outline_color="&HFF000000"),
 }
-F = r"{\fad(220,220)\blur0.5"
-POP = r"\fscx90\fscy90\t(0,500,\fscx100\fscy100)"
+F = r"{\fad(400,300)\blur3"
+GLOW = r"{\fad(400,300)\blur0.4"
+RISE = lambda y: r"\move(540,%d,540,%d,0,600)" % (y + 18, y)
+LINE = r"{\fad(400,300)\an5\pos(540,%d)\p1}m 0 0 l 90 0 l 90 2 l 0 2{\p0}"
 def E(s, T):
     e = lambda i: s[i + 1] + 0.1 if i + 1 < len(s) else T
-    ev = [
-        (0.1, s[1] + 0.2, "Hook", F + POP + r"\pos(540,760)}j'ai nagé avec\Ndes raies manta"),
-        (0.6, s[1] + 0.2, "Small", F + r"\pos(540,960)}(et pas que…)"),
-    ]
-    def day(i, j, label):
-        ev.append((s[i] + 0.2, e(j), "Day", F + r"\pos(540,600)}" + label))
-    def place(i, j, txt, sub=None):
-        ev.append((s[i] + 0.3, e(j), "Place", F + POP + r"\pos(540,730)}" + txt))
-        if sub: ev.append((s[i] + 0.6, e(j), "Small", F + r"\pos(540,870)}" + sub))
-    day(1, 3, "JOUR 1"); place(1, 1, "à bord", "ma cabine sur le Kanha"); place(2, 3, "3 jours en mer", "entre les îles")
-    day(4, 4, "JOUR 1"); place(4, 4, "Kalong Island", "coucher de soleil & chauves-souris")
-    day(5, 11, "JOUR 2"); place(5, 7, "Padar Island", "lever de soleil au sommet")
-    place(8, 8, "Pink Beach", "le sable est vraiment rose")
-    place(9, 9, "Komodo Island", "face au dragon")
-    place(10, 11, "Manta Point", "snorkeling avec les mantas")
-    day(12, 13, "JOUR 3"); place(12, 12, "on saute ?")
-    place(13, 13, "Sebayur Island", "une tortue pour finir")
-    ev += [
-        (s[14] + 0.4, T, "End", F + POP + r"\pos(540,720)}tu partirais ?"),
-        (s[14] + 1.2, T, "Small", F + r"\pos(540,860)\fsp10}KANHA LIVEABOARD · KOMODO"),
-    ]
+    ev = []
+    def txt(a, b, st, y, t):
+        # halo flou sombre dessous pour la lisibilité, texte net au-dessus
+        ev.append((a, b, st, F + r"\1c&H000000&\1a&H90&\3a&HFF&" + RISE(y) + "}" + t, 0))
+        ev.append((a, b, st, GLOW + RISE(y) + "}" + t, 1))
+    txt(0.15, s[1] + 0.2, "Hook", 800, "J'AI NAGÉ AVEC\\NDES RAIES MANTA")
+    txt(0.7, s[1] + 0.2, "Sub", 960, "et pas que…")
+    def place(i, j, t, sub=None, day=None, y=740):
+        if day: txt(s[i] + 0.2, e(j), "Day", y - 100, day)
+        txt(s[i] + 0.3, e(j), "Place", y, t)
+        ev.append((s[i] + 0.45, e(j), "Line", LINE % (y + 72), 1))
+        if sub: txt(s[i] + 0.6, e(j), "Sub", y + 130, sub)
+    place(1, 1, "À BORD", "ma cabine sur le Kanha", "JOUR 1"); place(2, 3, "EN MER", "trois jours entre les îles", "JOUR 1")
+    place(4, 4, "KALONG ISLAND", "coucher de soleil & chauves-souris", "JOUR 1")
+    place(5, 7, "PADAR ISLAND", "lever de soleil au sommet", "JOUR 2")
+    place(8, 8, "PINK BEACH", "le sable est vraiment rose", "JOUR 2", y=420)
+    place(9, 9, "KOMODO ISLAND", "face au dragon", "JOUR 2")
+    place(10, 11, "MANTA POINT", "nager avec les raies manta", "JOUR 2")
+    place(12, 12, "ON SAUTE ?", None, "JOUR 3")
+    place(13, 13, "SEBAYUR ISLAND", "une tortue pour finir", "JOUR 3")
+    txt(s[14] + 0.4, T, "Sub", 740, r"{\fs84}tu partirais ?")
+    ev.append((s[14] + 1.0, T, "Line", LINE % 800, 1))
+    txt(s[14] + 1.2, T, "Day", 850, "KANHA LIVEABOARD · KOMODO")
     return ev
 grade = "eq=contrast=1.05:saturation=1.14:gamma=0.98,colorbalance=rs=0.02:bs=-0.02:rh=0.04:bh=-0.03"
 render("15-komodo-3-jours-en-croisiere-kanha", clips, styles, E, grade=grade)
