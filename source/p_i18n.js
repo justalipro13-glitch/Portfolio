@@ -104,6 +104,7 @@ var I18N_EN = {
 "Excursion en bateau à Zante": "Boat trip in Zakynthos",
 "Zakynthos, Grèce": "Zakynthos, Greece",
 "Récap Asie": "Asia recap",
+"Mes vidéos": "My videos",
 "Asie": "Asia",
 "Expériences": "Experiences",
 "Fermer": "Close",

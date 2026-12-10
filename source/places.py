@@ -154,7 +154,7 @@ for _p in PLACES:
 _KEEP = {"begude-entier", "aizu-vlog", "minimes-0", "kanha-0"}
 for _p in PLACES:
     _p['vid'] = [v for v in _p['vid'] if v in _KEEP]
-_ADD = {"begude": ["e01"], "rothschild": ["e02"], "lexus": ["e03"], "kanha": ["e07"], "scape": ["e10"]}
+_ADD = {"begude": ["e01"], "rothschild": ["e02"], "lexus": ["e03"], "kanha": ["e07", "e11"], "scape": ["e10"]}
 for _p in PLACES:
     _p['vid'] += _ADD.get(_p['id'], [])
 PLACES.append(dict(id="recap-asie", cat="activites", name="Récap Asie", handle="", where="Asie", line="", img=[], vid=["e04"]))
@@ -162,7 +162,6 @@ PLACES.append(dict(id="zante", cat="activites", name="Excursion en bateau à Zan
 PLACES.append(dict(id="recap-maroc", cat="activites", name="Welcome to Morocco", handle="", where="Maroc", line="", img=[], vid=["e06"]))
 PLACES.append(dict(id="streetfood-kl", cat="restos", name="Street food", handle="", where="Kuala Lumpur, Malaisie", line="", img=[], vid=["e08"]))
 PLACES.append(dict(id="recap-indonesie", cat="activites", name="You and me, Indonesia ?", handle="", where="Indonésie", line="", img=[], vid=["e09"]))
-PLACES.append(dict(id="plage-nb", cat="activites", name="", handle="", where="", line="", img=[], vid=["e11"]))
 # lieux devenus vides (ni photo ni vidéo) : retirés
 PLACES = [_p for _p in PLACES if _p['img'] or _p['vid']]
 EXTRAS = {}

@@ -17,12 +17,14 @@ var IMMERSION = [
   { ch: 'Activités & découvertes', sub: 'L\u2019expérience vécue, racontée de l\u2019intérieur', items: [['kanha', 'v', 2], ['kanha', 'i', 0], ['kanha', 'i', 1], ['cavaliers', 'i', 0], ['dromadaire', 'i', 1], ['ouzoud', 'i', 0], ['cretya', 'i', 2], ['tukadcepung', 'i', 0]] }
 ];
 
-var GROUP_ORDER = ['hotels', 'spas', 'activites', 'restos'];
+var GROUP_ORDER = ['hotels', 'spas', 'activites', 'restos', 'videos'];
 var GROUP_DEF = {
   hotels: { label: 'Logements', cats: ['hotels'], videosFirst: false },
   spas: { label: 'Spas & bien-être', cats: ['spas'], videosFirst: false },
   activites: { label: 'Activités & découvertes', cats: ['activites', 'lieux', 'marques'] },
-  restos: { label: 'Restaurants', cats: ['restos'], videosFirst: false }
+  restos: { label: 'Restaurants', cats: ['restos'], videosFirst: false },
+  // toutes les vidéos montées réunies (pas rangées par catégorie)
+  videos: { label: 'Mes vidéos', cats: ['hotels', 'spas', 'activites', 'lieux', 'marques', 'restos'], onlyVideos: true }
 };
 function isExp(p) { return p.cat !== 'modele' && !p.hidden; }
 var PLACES = __PLACES__;
@@ -203,7 +205,7 @@ class Component extends DCLogic {
     var tabs = tabIds.map(function (id) {
       var sel = s.tab === id;
       var count = 0;
-      PLACES.forEach(function (p) { if ((id === 'all' && (isExp(p) || p.hidden)) || (id !== 'all' && GROUP_DEF[id].cats.indexOf(p.cat) >= 0 && p.cat !== 'modele')) count += p.img.length + p.vid.length; });
+      PLACES.forEach(function (p) { if (id === 'all' && (isExp(p) || p.hidden)) count += p.img.length + p.vid.length; else if (id !== 'all' && GROUP_DEF[id].cats.indexOf(p.cat) >= 0 && p.cat !== 'modele') count += GROUP_DEF[id].onlyVideos ? p.vid.length : p.img.length; });
       return {
         label: id === 'all' ? 'Tout voir' : GROUP_DEF[id].label, count: count,
         sel: sel ? 'true' : 'false',
@@ -219,8 +221,8 @@ class Component extends DCLogic {
       var def = GROUP_DEF[g], pl = [], vl = [];
       PLACES.forEach(function (p) {
         if (p.cat === 'modele' || def.cats.indexOf(p.cat) < 0) return;
-        pl.push(p.img.map(function (u, k) { return { me: !!(p.imgMe && p.imgMe[k]), src: u, alt: p.name, open: function () { self.openPlace(p.id, k); } }; }));
-        vl.push(p.vid.map(function (v, k) { var key = p.id + '-' + k; return { me: !!v.me, src: v.src, poster: v.poster, ref: self.reelRef(key), open: function () { self.openPlace(p.id, p.img.length + k); } }; }));
+        if (!def.onlyVideos) pl.push(p.img.map(function (u, k) { return { me: !!(p.imgMe && p.imgMe[k]), src: u, alt: p.name, open: function () { self.openPlace(p.id, k); } }; }));
+        if (def.onlyVideos) vl.push(p.vid.map(function (v, k) { var key = p.id + '-' + k; return { me: !!v.me, src: v.src, poster: v.poster, ref: self.reelRef(key), open: function () { self.openPlace(p.id, p.img.length + k); } }; }));
       });
       // mélange harmonieux : on alterne les lieux (un de chaque, puis on recommence)
       // on évite qu'un même lieu soit collé à côté ou au-dessus d'une photo du même lieu
