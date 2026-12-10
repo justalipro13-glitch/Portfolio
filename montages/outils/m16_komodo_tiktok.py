@@ -6,7 +6,7 @@ def C(k, ss, d, label=None, **kw):
     kw.setdefault("trans", "cut"); kw.setdefault("zoom", 0.04)
     return dict(key=P + k + ".mp4", ss=ss, d=d, label=label, **kw)
 K = "Komodo Islands"
-J1, J2, J3 = "Jour 1", "Jour 2", "Jour 3"
+J1 = J2 = J3 = None  # pas de « Jour 1, 2, 3 »
 import glob, os
 _P2 = {os.path.basename(f)[9:-4]: f for f in glob.glob("/tmp/claude-0/s/949759799109/scratchpad/kom/pre2/*.mp4")}
 _P2["IMG_8115"] = "/tmp/claude-0/s/949759799109/scratchpad/kom/pre2/88aa5886_IMG_8115.mp4"
@@ -50,7 +50,7 @@ styles = {
 }
 def E(s, T):
     ev = []
-    ev.append((0.15, s[1], "Hook", r"{\q2\fad(300,0)\pos(540,980)}Voici à quoi ressemblent\N3 jours de croisière\Ndans les îles les plus\Nmagiques d'Indonésie ✦"))
+    ev.append((0.15, s[1], "Hook", r"{\q2\fad(300,0)\pos(540,960)\fs54}Here's what 3 days sailing Indonesia's\Nmost magical islands looks like! ✦"))
     i, n = 0, len(clips)
     while i < n:
         lab = clips[i]["label"]
