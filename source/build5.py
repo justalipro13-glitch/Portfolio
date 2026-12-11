@@ -411,3 +411,8 @@ h = h.replace('</style>', '.g3rows .gitem,.g3rows .gitem:nth-child(n),.g3rows .g
   '.g3rows .gitem span{opacity:1!important;padding:34px 12px 10px!important;font-size:15px;background:linear-gradient(0deg,rgba(30,18,16,.62),transparent)!important;white-space:normal;line-height:1.15}'
   '@media (max-width:760px){.g3rows .gitem,.g3rows .gitem:nth-child(n){height:180px}.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){height:150px}.g3rows .gitem span{font-size:13px!important;padding:26px 9px 8px!important}}</style>', 1)
 open("project/Main.dc.html", "w").write(h)
+# --- Pied de page : « I live my life » ne chevauche plus la ligne du dessous ---
+h = open("project/Main.dc.html").read()
+h = h.replace('<p class="serif" style="margin: 0; font-size: clamp(48px, 9vw, 130px); font-style: italic; line-height: 1;',
+              '<p class="serif" style="margin: 0 0 .32em; padding-bottom: .08em; font-size: clamp(48px, 9vw, 130px); font-style: italic; line-height: 1.15;', 1)
+open("project/Main.dc.html", "w").write(h)
