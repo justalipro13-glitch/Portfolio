@@ -13,7 +13,7 @@ for r, row in enumerate(_rows):
     _rh += '<div class="i3row i3r%d"><div class="i3track">%s%s</div></div>' % (r, cards, cards)
 intro3 = ('<div id="intro" aria-hidden="true"><div class="i3gal">' + _rh + '</div>'
   '<div class="i3veil"></div><div class="i3grain"></div>'
-  '<div class="i3mark"><span class="i3name">Alicia Bedu</span><p class="i3kick">Souvenirs de voyage · créatrice de contenu</p></div>'
+  '<div class="i3mark"><span class="i3name">Alicia Bedu</span><p class="i3kick">Créatrice de contenu</p></div>'
   '<p class="i3skip">Toucher pour entrer</p></div>\n'
   '<script>(function(){var d=document.documentElement,el=document.getElementById("intro"),t;'
   'try{if(sessionStorage.getItem("introSeen")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){return;}sessionStorage.setItem("introSeen","1");}catch(e){}'
