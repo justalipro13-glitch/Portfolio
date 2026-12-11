@@ -159,11 +159,11 @@ for _p in PLACES:
     _p['vid'] += _ADD.get(_p['id'], [])
 PLACES.append(dict(id="recap-asie", cat="activites", name="Récap Asie", handle="", where="Asie", line="", img=[], vid=["e04"]))
 PLACES.append(dict(id="zante", cat="activites", name="Excursion en bateau à Zante", handle="", where="Zakynthos, Grèce", line="", img=[], vid=["e05"]))
-PLACES.append(dict(id="recap-maroc", cat="activites", name="Welcome to Morocco", handle="", where="Maroc", line="", img=[], vid=["e06"]))
+# Welcome to Morocco (e06) retiré à la demande d'Alicia
 PLACES.append(dict(id="streetfood-kl", cat="restos", name="Street food", handle="", where="Kuala Lumpur, Malaisie", line="", img=[], vid=["e08"]))
 PLACES.append(dict(id="recap-indonesie", cat="activites", name="You and me, Indonesia ?", handle="", where="Indonésie", line="", img=[], vid=["e09"]))
 # lieux devenus vides (ni photo ni vidéo) : retirés
 PLACES = [_p for _p in PLACES if _p['img'] or _p['vid']]
 EXTRAS = {}
 HERO = ["e10", "minimes-0", "e03"]
-ME |= set("V:e05 V:e06 V:e07 V:e08 V:e09 V:e11 V:e12".split())
+ME |= set("V:e05 V:e07 V:e08 V:e09 V:e11 V:e12".split())
