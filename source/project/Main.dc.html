@@ -888,7 +888,7 @@ I live my life</a>
 <div style="position: relative; height: min(70vh, 640px); min-height: 360px">
 <sc-if value="{{media.isVideo}}" hint-placeholder-val="{{false}}">
 <img src="{{media.poster}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
-<video key="{{media.src}}" ref="{{setModalVideo}}" src="{{media.src}}" poster="{{media.poster}}" controls="{{true}}" autoPlay="{{true}}" muted="{{mvMuted}}" loop="{{true}}" playsInline="{{true}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #1E1916"></video>
+<video key="{{media.src}}" ref="{{setModalVideo}}" src="{{media.src}}" poster="{{media.poster}}" controls="{{true}}" autoPlay="{{true}}" muted="{{mvMuted}}" loop="{{false}}" playsInline="{{true}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #1E1916"></video>
 </sc-if>
 <sc-if value="{{media.isImg}}" hint-placeholder-val="{{true}}">
 <img key="{{media.src}}" class="fadeimg" src="{{media.src}}" alt="{{cur.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
@@ -1441,12 +1441,6 @@ false,
 false
 ],
 "vid": [
-{
-"src": "/_blob/5062a18cd3bbec2bbf85c7b2faa6319b",
-"poster": "/_blob/c8e1878404b0234909a5834338c097b6",
-"me": false,
-"sound": true
-},
 {
 "src": "/_blob/ea158275bdb3d708897fcbfd1d3853ca",
 "poster": "/_blob/4c1e32ca8ef153d18b6cfdbb4ba14821",
@@ -2530,7 +2524,7 @@ false
 }
 ];
 var GALLERY = [["selina", 0], ["kanha", 0], ["lexus", 2], ["minimes", 2], ["scape", 1], ["cretya", 2], ["cavaliers", 0], ["okuta", 0], ["seaesta", 1], ["bleumathis", 0], ["begude", 0], ["atlas", 1], ["aquabella", 1], ["majorelle", 0], ["ouzoud", 0], ["riad", 1], ["dromadaire", 0], ["wlm", 0], ["aizu", 1], ["clean", 0], ["hana", 0]];
-var HERO = [{"place": "scape", "vi": 0, "src": "/_blob/2e45b963b81f82e197ec45ac6f3f94d9", "poster": "/_blob/8eab58ded4638911b2c652388997f53b"}, {"place": "minimes", "vi": 0, "src": "/_blob/5062a18cd3bbec2bbf85c7b2faa6319b", "poster": "/_blob/c8e1878404b0234909a5834338c097b6"}, {"place": "lexus", "vi": 0, "src": "/_blob/8c5f973adb0382850c3e86026fba8635", "poster": "/_blob/3d0aae30fb988688a8ae5ac63d5db0b3"}];
+var HERO = [{"place": "scape", "vi": 0, "src": "/_blob/2e45b963b81f82e197ec45ac6f3f94d9", "poster": "/_blob/8eab58ded4638911b2c652388997f53b"}, {"place": "lexus", "vi": 0, "src": "/_blob/8c5f973adb0382850c3e86026fba8635", "poster": "/_blob/3d0aae30fb988688a8ae5ac63d5db0b3"}];
 var HEROBG = {"src": "/_blob/d3b5c82ddf4990d4164a7b621817c4a8", "poster": "/_blob/ecb4a3e725981d8d803ca5bb68073607"};
 var COUNTRIES = ['France', 'Maroc', 'Indonésie', 'Malaisie', 'Singapour', 'Sénégal', 'Croatie', 'Grèce', 'Italie', 'Portugal', 'Espagne', 'Angleterre', 'Albanie'];
 var SOCIAL_IMGS = ["/_blob/676faa5db96d9db1185df8d419372d29", "/_blob/28034bcb0706706d75d6b55cbcea7d03", "/_blob/6785ba6ebec6648bdd75389b9b782791", "/_blob/33d105d7bc591d6fe97182d65a93e5ec", "/_blob/25f8ffe12b554db3f1c1013ac5a30f30", "/_blob/2871c109da286511888c658a373bb92a", "/_blob/6018bcd2509d4cde81cac4f0935735c7", "/_blob/b77cb13b20fece613f381c1a6aedb893", "/_blob/04d2c172bc05a3c36a2f9dcb710e7693", "/_blob/9954be8766256d576d1856c9f63ddfd8", "/_blob/171339522252ebb268c0edaa3bf3322a", "/_blob/9c0fa590ee32deff24875fb27c02ae67", "/_blob/6587d99f0ce4c66cfb5fe73f56236ac8", "/_blob/fa6f64b1cb54f1649b4bf998ec932be5", "/_blob/7eca24be6da599200c2b3631d9a600b2"];
