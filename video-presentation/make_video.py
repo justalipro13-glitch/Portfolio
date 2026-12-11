@@ -216,7 +216,7 @@ def card(title, script, body=None, dur=3.0, bg=CREAM, fg=INK, acc=BORD, items=No
         yield im
 
 def clip(path, start, dur, caption=None, label=None):
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-i", MED + path, "-t", str(dur),
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-i", path if path.startswith("/") else MED + path, "-t", str(dur),
                           "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     i = 0
@@ -331,13 +331,13 @@ SEG = [
     photo("cavaliers-1.jpg", "Leurs propriétaires me les confient. Les responsabilités, j'adore ça.", 3.0),
     # 4. Salles de sport
     opener("Alternance : Fitness Park.", "J'ÉTAIS LÀ POUR", "vendre"),
-    todo("Toi à l'accueil d'une salle, ou en train de t'entraîner. Puis l'écran d'un compte Instagram de club.",
+    todo("Ici : ta vidéo Fitness Park « entretiens » (et tes photos de Noël), enregistrées depuis Instagram.",
          "…et j'ai voulu tout comprendre : l'accueil, la vente, le management.", 3.4),
     card("ET J'AI DONNÉ", "plus", body="Grâce à mon tuteur, j'ai découvert le côté manager. J'ai géré l'Instagram de deux clubs.\n\nQuand je me sens bien quelque part, j'ai envie de le pousser plus haut.", dur=4.2),
     # 5. Automobile
     opener("Commerciale indépendante, automobile.", "RIEN SANS", "rien"),
     photo("m14.jpg", "À mon compte : pas de fixe. Pas de travail, pas d'argent.", 3.0, fy=.35),
-    todo("Toi devant une voiture, clés en main, ou au téléphone avec un client.",
+    todo("Ici : tes vidéos TransakAuto, Suzuki Vitara, présentation de l'agence, avis Google, appel long.",
          "Prospecter, estimer, négocier… et surtout : la relation client.", 3.2),
     # 6. Voyage / Ali Travel
     opener("Loisirs : voyages.", "J'AI TOUJOURS TOUT", "organisé seule"),
@@ -350,11 +350,17 @@ SEG = [
     clip("e01.mp4", 1, 3.0, caption="Idée, tournage, montage : je crée de A à Z.", label="CRÉATION DE CONTENU · UGC"),
     photo("diplome-cm.jpg", "Certifiée en community management.", 2.8, z0=1.0, z1=1.05, contain=True),
     card("5 000", "abonnés", body="sur TikTok · +175k j'aime\n114k vues sur 12 posts Instagram", dur=3.0),
+    # 7b. Agence de com en pause
+    clip(S + "/brochure.mp4", 0, 5.5, caption="J'ai même voulu lancer ma propre agence de com.", label="JUSTALI · MA PLAQUETTE"),
+    card("UN PROJET EN", "attente", body="Le nom, l'offre, la plaquette : tout était prêt. Il manquait le budget.\n\nAlors je le garde dans un coin de ma tête. Il verra le jour.", dur=4.4),
     # 8. Transmettre / enfants
     opener("Expérience : babysitting.", "LA CONFIANCE,", "au quotidien"),
-    todo("Un souvenir de babysitting (photo floutée de l'enfant, ou ses dessins, son cartable…).",
-         "Aller chercher une petite fille à l'école chaque jour. On ne confie pas ça à n'importe qui.", 3.6),
+    clip(S + "/bb.mp4", 0, 3.07, caption="Aller chercher une petite fille à l'école chaque jour. On ne confie pas ça à n'importe qui.", label="BABYSITTING"),
     card("J'ADORE APPRENDRE", "des autres", body="…et apprendre aux autres.", dur=2.8),
+    # 8b. Olives & traiteur
+    opener("Job : vente sur les marchés.", "J'AI VENDU DES", "olives"),
+    card("MA PREMIÈRE ÉCOLE DE LA", "vente", items=["Interpeller les passants", "Faire goûter, conseiller", "Rendre la monnaie vite", "Et sourire dès 7 h du matin"], dur=3.8),
+    card("SERVICE TRAITEUR,", "en événementiel", body="Mariages, soirées, réceptions : le rythme, la rigueur, l'esprit d'équipe.\n\nÊtre discrète… et que tout soit parfait.", dur=4.0),
     # 9. Racines
     flash([("BIOCOOP",), ("LE CAMPING", "de mes parents"), ("UN STAGE", "vétérinaire"), ("TOUT ÇA", "m'a construite")], .95),
     # 10. Fin
