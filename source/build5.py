@@ -238,7 +238,8 @@ html.intro-out #intro{opacity:0;transition:opacity .65s ease}
 @media (max-width:760px){.i2name{font-size:clamp(58px,17vw,90px)}}
 </style>
 """
-open("project/intro.html", "w").write(INTRO2_CSS + intro2)
+exec(open("intro3.py").read())
+open("project/intro.html", "w").write(INTRO3_CSS + intro3)
 # --- badges « Modèle photo » / « Passionnée de voyage » retirés du portrait (demande d'Alicia) ---
 h = open("project/Main.dc.html").read()
 for _lab in ["Modèle photo</span>", "Passionnée de voyage</span>"]:

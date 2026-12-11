@@ -1,4 +1,6 @@
 var I18N_EN = {
+"Souvenirs de voyage · créatrice de contenu": "Travel memories · content creator",
+"Toucher pour entrer": "Tap to enter",
 "Faites glisser · touchez une photo pour l'agrandir": "Swipe · tap a photo to enlarge",
 "Depuis toute petite, la photo fait partie de ma vie. Je suis devenue modèle photo, d'abord par passion, puis pour des marques et des projets professionnels. Aujourd'hui, je mets cette expérience au service des lieux que je découvre.": "Photography has been part of my life since I was a little girl. I became a photo model, first out of passion, then for brands and professional projects. Today, I put that experience to work for the places I discover.",
 "En voyage, je réunis mes deux passions : poser et raconter. Hôtels, spas, restaurants, activités… Je vis chaque expérience pleinement, puis je la fais vivre à travers mes photos et mes vidéos. Je montre ce qu'on ressent vraiment en arrivant chez vous : la chambre, la vue, le service, les détails qui donnent envie de réserver.": "When I travel, I bring my two passions together: posing and storytelling. Hotels, spas, restaurants, activities… I live every experience to the full, then bring it to life through my photos and videos. I show what it really feels like to arrive at your place: the room, the view, the service, the details that make people want to book.",

@@ -61,6 +61,8 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 - **Expériences** : plus aucun texte sous le titre « Des lieux que j'ai vraiment vécus » (choix d'Alicia, fin de build5.py).
 - **Aperçu de mon univers** (11 déc. 2026) : **3 bandes** de photos (galA/galB/galC dans p_script.js, chaque série répétée 4 fois) qui défilent toutes seules ET qu'on peut faire glisser au doigt / à la souris ; le défilement auto reprend 2 s après. Code du mouvement dans project/intro.html (écrit par build5.py), styles `.g3rows`.
 
+- **Animation d'ouverture v3** (11 déc. 2026, `source/intro3.py`, appelée dans build5.py) : galerie de souvenirs — 3 rangées de polaroïds (photos de `GALLERY` avec le nom du lieu) qui défilent en fond, teinte un peu rétro + grain, « Alicia Bedu » écrit à la main au centre ; ~6 s, « Toucher pour entrer ». Alicia n'aimait pas les gros zooms sur les photos de la v2.
+
 ## Leçons techniques (Safari / iPhone)
 
 - Safari bloque si trop de `<video>` sont chargées en même temps : les vignettes vidéo des grilles sont des **images** ; la vidéo ne se charge qu'à l'ouverture.
