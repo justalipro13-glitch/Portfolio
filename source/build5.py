@@ -360,3 +360,10 @@ for(var i=0;i<els.length;i++){var el=els[i],s=S(el),tr=el.firstElementChild;if(!
 requestAnimationFrame(tick);}
 requestAnimationFrame(tick);})();</script>
 """)
+# --- Expériences : plus de texte sous le titre (demande d'Alicia, 11 déc. 2026) ---
+h = open("project/Main.dc.html").read()
+_k = h.index("Le bien-être se vit, se ressent et se partage.</p>")
+_s = h.rindex('<div class="reveal"', 0, _k)
+_e = h.index("</div>", _k) + len("</div>")
+h = h[:_s] + h[_e:]
+open("project/Main.dc.html", "w").write(h)
