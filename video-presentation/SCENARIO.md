@@ -37,12 +37,12 @@ Parle comme à une amie, pas comme si tu lisais. Le texte à l'écran reprend te
 | 9 | 1:13 | *Compétences : réseaux sociaux* → **JE NE GÈRE PAS DES COMPTES, JE CRÉE DES *univers*** | « Créer, c'est ce qui m'anime. Je ne gère pas des comptes, je crée des univers. Idée, tournage, montage. Je suis certifiée en community management, et j'ai 5 000 abonnés sur TikTok. » |
 | 10 | 1:24 | Ta plaquette JustAli qu'on feuillette → **UN PROJET EN *attente*** | « J'ai même voulu lancer ma propre agence de com. Le nom, l'offre, la plaquette : tout était prêt. Mais pour lancer une agence, il faut un budget. Alors je l'ai mise de côté, pas abandonnée. Ce projet, je le garde dans un coin de ma tête : il verra le jour. » |
 | 11 | 1:33 | *Expérience : babysitting* → **LA CONFIANCE, *au quotidien*** + ta vidéo avec la petite fille (visage flouté) | « J'aime aussi les enfants. Pendant des mois, j'allais chercher une petite fille à l'école tous les jours. J'adore apprendre des autres… et apprendre aux autres. » |
-| 12 | 1:41 | *Job : vente sur les marchés* → **J'AI VENDU DES *olives*** → **MA PREMIÈRE ÉCOLE DE LA *vente*** | « J'ai aussi vendu des olives sur le marché ! Interpeller les passants, faire goûter, conseiller, rendre la monnaie vite… et sourire dès 7 heures du matin. C'est là que j'ai appris à vendre. » |
-| 13 | 1:48 | **SERVICE TRAITEUR, *en événementiel*** | « J'ai fait du service chez un traiteur, en événementiel : mariages, soirées, réceptions. Le rythme, la rigueur, l'esprit d'équipe. Être discrète, et que tout soit parfait. » |
-| 14 | 1:51 | BIOCOOP · LE CAMPING *de mes parents* · UN STAGE *vétérinaire* · TOUT ÇA *m'a construite* | « Biocoop, le camping de mes parents, un stage chez un vétérinaire… Tout ça m'a construite. » |
-| 15 | 1:55 | CURIEUSE · CRÉATIVE · AUTONOME · ENTREPRENANTE | *(musique seule)* |
-| 16 | 1:57 | « Je ne cherche pas juste un poste… » | « Je ne cherche pas juste un poste. Je cherche un endroit où grandir, et où faire grandir les autres. » |
-| 17 | 2:01 | Signature + QR code + contact | « Alors choisissez-moi pour qui je suis. » |
+| 12 | 1:41 | *Job : vente sur les marchés* → **J'AI VENDU DES *olives*** + ta vidéo au stand → **MA PREMIÈRE ÉCOLE DE LA *vente*** | « J'ai aussi vendu des olives sur le marché ! Interpeller les passants, faire goûter, conseiller, rendre la monnaie vite… et sourire dès 7 heures du matin. C'est là que j'ai appris à vendre. » |
+| 13 | 1:54 | **SERVICE TRAITEUR, *en événementiel*** | « J'ai fait du service chez un traiteur, en événementiel : mariages, soirées, réceptions. Le rythme, la rigueur, l'esprit d'équipe. Être discrète, et que tout soit parfait. » |
+| 14 | 1:57 | BIOCOOP · LE CAMPING *de mes parents* · UN STAGE *vétérinaire* · TOUT ÇA *m'a construite* | « Biocoop, le camping de mes parents, un stage chez un vétérinaire… Tout ça m'a construite. » |
+| 15 | 2:01 | CURIEUSE · CRÉATIVE · AUTONOME · ENTREPRENANTE | *(musique seule)* |
+| 16 | 2:03 | « Je ne cherche pas juste un poste… » | « Je ne cherche pas juste un poste. Je cherche un endroit où grandir, et où faire grandir les autres. » |
+| 17 | 2:07 | Signature + QR code + contact | « Alors choisissez-moi pour qui je suis. » |
 
 *(Les temps sont ceux de la maquette. Ils bougeront un peu avec ta voix : c'est normal.)*
 
@@ -56,7 +56,7 @@ Filme à la verticale, à la lumière du jour, 5 à 10 secondes par plan. Prends
 2. **La salle de sport** : ta vidéo Fitness Park « entretiens » (et tes photos de Noël), enregistrée depuis Instagram. Ce sont tes vrais contenus : c'est encore mieux qu'un nouveau plan.
 3. **L'automobile** : tes vidéos TransakAuto (Suzuki Vitara, présentation de l'agence, avis Google, appel long). Garde 2 ou 3 secondes de chacune, à la suite : ça montre que tu faisais aussi la com de l'agence.
 4. **Le babysitting** : c'est fait, avec ta vidéo. Le visage de la petite fille est flouté : ne le montre que si ses parents sont d'accord par écrit.
-5. **Le marché et le traiteur** (facultatif) : une photo de toi au stand d'olives ou en tenue de service, si tu en as une.
+5. **Le traiteur** (facultatif) : une photo de toi en tenue de service, si tu en as une. Le marché, c'est fait avec ta vidéo.
 6. **Bonus face caméra (très conseillé)** : filme-toi en train de dire la première phrase (« Ça, c'est moi sur un CV… ») et la dernière (« Alors choisissez-moi pour qui je suis »). Voir ton visage et entendre ta voix, c'est ce qui fait qu'on se souvient de toi.
 
 Tu peux aussi ajouter un enregistrement d'écran de toi en train de **travailler sur ton site**, ou de **monter une vidéo dans CapCut** : ça montre ton savoir-faire en vrai.

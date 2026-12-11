@@ -359,6 +359,7 @@ SEG = [
     card("J'ADORE APPRENDRE", "des autres", body="…et apprendre aux autres.", dur=2.8),
     # 8b. Olives & traiteur
     opener("Job : vente sur les marchés.", "J'AI VENDU DES", "olives"),
+    clip(S + "/marche.mp4", 0, 5.6, caption="Mon stand, mes clients… et mes olives.", label="SUR LES MARCHÉS"),
     card("MA PREMIÈRE ÉCOLE DE LA", "vente", items=["Interpeller les passants", "Faire goûter, conseiller", "Rendre la monnaie vite", "Et sourire dès 7 h du matin"], dur=3.8),
     card("SERVICE TRAITEUR,", "en événementiel", body="Mariages, soirées, réceptions : le rythme, la rigueur, l'esprit d'équipe.\n\nÊtre discrète… et que tout soit parfait.", dur=4.0),
     # 9. Racines
