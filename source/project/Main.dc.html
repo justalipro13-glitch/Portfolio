@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F5EFE6;color:#2A211C;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 html{scroll-behavior:smooth}
@@ -216,6 +216,35 @@ html:not([data-scrolled]) .nav .btn-dark{background:#FBF8F3 !important;color:#2A
 html:not([data-scrolled]) .nav [role=group]{border-color:rgba(251,248,243,.5) !important}
 html:not([data-scrolled]) .nav [role=group] button[aria-pressed=false]{color:#FBF8F3 !important}
 html:not([data-scrolled]) .nav [role=group] button[aria-pressed=true]{background:#FBF8F3 !important;color:#2A211C !important}
+
+:root{--rose:#E9CFC8;--rose-deep:#C48F84}
+::selection{background:#E9CFC8;color:#2A211C}
+.hnamewrap{position:relative;display:inline-block}
+.hsig{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%) rotate(-7deg);font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(64px,10.5vw,168px);line-height:1;color:#F1C8BE;white-space:nowrap;text-shadow:0 8px 40px rgba(0,0,0,.28);pointer-events:none;animation:hsig 1.8s 1.5s cubic-bezier(.3,.6,.2,1) both}
+@keyframes hsig{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:.95;clip-path:inset(0 -10% 0 0)}}
+.aboutsig{margin:2px 0 0;font-family:'Pinyon Script',cursive;font-size:clamp(46px,5vw,64px);line-height:1;color:var(--rose-deep)}
+#moi{position:relative}
+#moi::before{content:"";position:absolute;width:520px;height:520px;left:-140px;top:60px;border-radius:50%;background:radial-gradient(circle,rgba(233,207,200,.55),rgba(233,207,200,0) 68%);pointer-events:none;z-index:0}
+#moi>*{position:relative;z-index:1}
+.morebtn:hover{background:var(--rose)!important;border-color:var(--rose)!important;color:#2A211C!important}
+/* cadres élégants */
+.ptile::after,.reel::after{content:"";position:absolute;inset:9px;border:1px solid rgba(251,248,243,.0);border-radius:8px;pointer-events:none;transition:border-color .5s ease,inset .5s ease}
+.ptile:hover::after,.reel:hover::after{border-color:rgba(251,248,243,.8);inset:12px}
+/* mosaïques éditoriales */
+@media (min-width:761px){
+  .pgrid{grid-template-columns:repeat(6,1fr)!important;grid-auto-rows:calc((min(100vw,1240px) - 48px - 50px) / 6 * .625);grid-auto-flow:dense;gap:10px!important}
+  .pgrid>.ptile{aspect-ratio:auto!important;grid-row:span 2;border-radius:6px!important}
+  .pgrid>.ptile:nth-child(9n+1){grid-column:span 2;grid-row:span 4}
+  .pgrid>.ptile:nth-child(18n+10){grid-column:5 / span 2;grid-row:span 4}
+}
+@media (max-width:760px){
+  .pgrid{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:calc((100vw - 40px) / 3 * .625);grid-auto-flow:dense;gap:5px!important}
+  .pgrid>.ptile{aspect-ratio:auto!important;grid-row:span 2;border-radius:4px!important}
+  .pgrid>.ptile:nth-child(6n+1){grid-column:span 2;grid-row:span 4}
+}
+.reel video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.reel video.pv.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hsig{animation:none}}
 </style>
 </helmet>
 
@@ -246,7 +275,7 @@ I live my life</a>
 <div class="hshade" aria-hidden="true"></div>
 <div class="hcontent">
 <p class="heyebrow hx">Créatrice de contenu UGC · Voyage &amp; lifestyle</p>
-<h1 class="hname hx d1"><span>Alicia</span> <span>Bedu</span></h1>
+<div class="hnamewrap"><h1 class="hname hx d1"><span>Alicia</span> <span>Bedu</span></h1><span class="hsig" aria-hidden="true">Alicia</span></div>
 <p class="hslogan hx d2"><span>{{typed}}</span><span style="color: transparent">{{untyped}}</span><span class="caret hcaret"></span></p>
 <p class="hline hx d3">
 <span>Je fais vivre vos</span>
@@ -300,6 +329,7 @@ Passionnée de voyage</span>
 <p style="margin: 0">J'adore voyager et tout ce qui touche à la découverte. En voyage, je combine mes deux passions : poser comme modèle photo et faire vivre les hôtels, spas, restaurants et activités que je découvre, à travers mes photos et vidéos. Ma devise ? <strong class="serif" style="font-style: italic; font-weight: 500; color: #8E613C; font-size: 1.1em">I live my life</strong>, tout simplement !</p>
 <p style="margin: 0">Ce que j'aime par-dessus tout, c'est découvrir des hôtels, des lieux et des expériences, puis les partager. Je suis quelqu'un de très transparente : je montre l'expérience comme je l'ai vraiment vécue, sans trop de blabla. Ma communauté me fait confiance justement parce que je reste naturelle et sincère.</p>
 </div>
+<p class="aboutsig reveal" aria-hidden="true">Alicia</p>
 <div class="reveal" style="display: flex; align-items: center; gap: 16px; max-width: 600px; background: #FBF8F3; border: 1.5px solid rgba(142,97,60,.28); border-radius: 22px; padding: 18px 20px; box-shadow: 0 18px 40px -30px rgba(42,33,28,.55)"><span style="flex: 0 0 52px; width: 52px; height: 52px; border-radius: 16px; background: #8E613C; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 L12 4 L22 9 L12 14 Z"></path><path d="M6 11 V16 C 6 17.5, 9 19, 12 19 C 15 19, 18 17.5, 18 16 V11"></path><path d="M22 9 V14"></path></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px; color: #2A211C">Certifiée en community management</strong><span style="font-size: 14px; line-height: 1.55; color: #4E433B">Certification « Développer son activité avec le community management » (Up&amp;Com, enregistrée auprès de France Compétences), obtenue en 2026. Je sais donc aussi comment faire vivre vos contenus sur les réseaux.</span></span></div>
 <div class="reveal" style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px">
 <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #8E613C">
@@ -339,7 +369,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 <div style="display: flex; flex-direction: column; gap: 26px">
 <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1.5px solid rgba(42,33,28,.14)"><h3 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05">{{g.label}}</h3></div>
 <sc-if value="{{g.hasIntro}}" hint-placeholder-val="{{false}}"><div class="reveal" style="max-width: 760px; display: flex; flex-direction: column; gap: 8px"><p class="serif" style="margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-style: italic; color: #8E613C">{{g.introT}}</p><p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3E342D">{{g.intro}}</p></div></sc-if>
-<sc-for list="{{g.blocks}}" as="bl" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #2A211C"><sc-if value="{{bl.isPhotos}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8E613C" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16 L15 11 L6 19"></path></svg></sc-if><sc-if value="{{bl.isVideos}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 L15 9 L5 15 Z" fill="#8E613C"></path></svg></sc-if>{{bl.title}}</p><sc-if value="{{bl.isPhotos}}" hint-placeholder-val="{{true}}"><div class="pgrid"><sc-for list="{{bl.items}}" as="it" hint-placeholder-count="8"><button class="ptile" onClick="{{it.open}}" data-me="{{it.me}}" aria-label="Voir la photo en grand" style="cursor: pointer; border: 0; padding: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; background: #E6D9C7; position: relative"><img src="{{it.src}}" alt="{{it.alt}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></button></sc-for></div></sc-if><sc-if value="{{bl.isVideos}}" hint-placeholder-val="{{false}}"><div class="vgrid"><sc-for list="{{bl.items}}" as="r" hint-placeholder-count="6"><button class="reel" onClick="{{r.open}}" aria-label="Voir la vidéo" style="cursor: pointer; position: relative; border: 0; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; background: #2A211C"><img src="{{r.poster}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(251,248,243,.88); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.25)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2A211C"><path d="M8 5v14l11-7z"/></svg></span></button></sc-for></div></sc-if><sc-if value="{{bl.hasMore}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{bl.toggle}}"><span>Voir tout</span> <span>{{bl.total}}</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if><sc-if value="{{bl.hasLess}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{bl.toggle}}"><span>Réduire</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11 L9 6 L14 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if></div></sc-for>
+<sc-for list="{{g.blocks}}" as="bl" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #2A211C"><sc-if value="{{bl.isPhotos}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8E613C" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16 L15 11 L6 19"></path></svg></sc-if><sc-if value="{{bl.isVideos}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 L15 9 L5 15 Z" fill="#8E613C"></path></svg></sc-if>{{bl.title}}</p><sc-if value="{{bl.isPhotos}}" hint-placeholder-val="{{true}}"><div class="pgrid"><sc-for list="{{bl.items}}" as="it" hint-placeholder-count="8"><button class="ptile" onClick="{{it.open}}" data-me="{{it.me}}" aria-label="Voir la photo en grand" style="cursor: pointer; border: 0; padding: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; background: #E6D9C7; position: relative"><img src="{{it.src}}" alt="{{it.alt}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></button></sc-for></div></sc-if><sc-if value="{{bl.isVideos}}" hint-placeholder-val="{{false}}"><div class="vgrid"><sc-for list="{{bl.items}}" as="r" hint-placeholder-count="6"><button class="reel" data-src="{{r.src}}" onClick="{{r.open}}" aria-label="Voir la vidéo" style="cursor: pointer; position: relative; border: 0; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; background: #2A211C"><img src="{{r.poster}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(251,248,243,.88); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.25)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2A211C"><path d="M8 5v14l11-7z"/></svg></span></button></sc-for></div></sc-if><sc-if value="{{bl.hasMore}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{bl.toggle}}"><span>Voir tout</span> <span>{{bl.total}}</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if><sc-if value="{{bl.hasLess}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{bl.toggle}}"><span>Réduire</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11 L9 6 L14 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if></div></sc-for>
 </div>
 </sc-for>
 <div class="reveal" style="border: 2px dashed rgba(142,97,60,.4); border-radius: 24px; min-height: 220px; max-width: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 28px; color: #6E6158">
@@ -2514,24 +2544,42 @@ class Component extends DCLogic {
       // on évite qu'un même lieu soit collé à côté ou au-dessus d'une photo du même lieu
       var W = (typeof window !== 'undefined' ? window.innerWidth : 1366), inner = Math.min(1240, W) - 48;
       var pc = W <= 700 ? 3 : Math.max(2, Math.floor((inner + 14) / 224)), vc = W <= 700 ? 2 : Math.max(2, Math.floor((inner + 16) / 216));
-      var mixL = function (lists, cols) {
+      // voisins réels dans la mosaïque (placement « dense » simulé, mêmes règles que le CSS)
+      var mosaicNb = function (count) {
+        var mob = W <= 760, C = mob ? 3 : 6, grid = {}, pos = [];
+        var free = function (c, r, w, h) { if (c + w > C) return false; for (var y = r; y < r + h; y++) for (var x = c; x < c + w; x++) if (grid[x + ',' + y]) return false; return true; };
+        for (var k = 1; k <= count; k++) {
+          var w = 1, h = 2, fixC = -1;
+          if (mob ? (k % 6 === 1) : (k % 9 === 1)) { w = 2; h = 4; }
+          if (!mob && k % 18 === 10) { w = 2; h = 4; fixC = 4; }
+          var placed = null;
+          for (var r = 0; !placed && r < 999; r++) for (var c = (fixC >= 0 ? fixC : 0); c <= (fixC >= 0 ? fixC : C - w); c++) if (free(c, r, w, h)) { placed = [c, r]; break; }
+          var cells = [];
+          for (var y = placed[1]; y < placed[1] + h; y++) for (var x = placed[0]; x < placed[0] + w; x++) { grid[x + ',' + y] = k; cells.push([x, y]); }
+          pos.push(cells);
+        }
+        var touch = function (a, b) { return a.some(function (p) { return b.some(function (q) { return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) === 1; }); }); };
+        return pos.map(function (cells, i) { var r = []; for (var j = 0; j < i; j++) if (touch(cells, pos[j])) r.push(j); return r; });
+      };
+      var mixL = function (lists, cols, nbs) {
         var q = lists.map(function (l, i) { return { i: i, items: l.slice() }; }).filter(function (x) { return x.items.length; });
         var out = [], who = [];
         while (q.some(function (x) { return x.items.length; })) {
-          var n = out.length, bad = [who[n - 1], who[n - cols], who[n - cols - 1], who[n - cols + 1]];
+          var n = out.length, bad = nbs ? (nbs[n] || []).map(function (k) { return who[k]; }) : [who[n - 1], who[n - cols], who[n - cols - 1], who[n - cols + 1]];
           var cand = q.filter(function (x) { return x.items.length; }).sort(function (a, b) { return b.items.length - a.items.length; });
-          var meN = [n - 1, n - cols].filter(function (k) { return k >= 0 && (k !== n - 1 || n % cols !== 0) && out[k] && out[k].me; }).length > 0;
+          var meN = (nbs ? (nbs[n] || []) : [n - 1, n - cols].filter(function (k) { return k >= 0 && (k !== n - 1 || n % cols !== 0); })).filter(function (k) { return out[k] && out[k].me; }).length > 0;
           var okMe = function (x) { return !(meN && x.items[0].me); };
-          var pick = cand.filter(function (x) { return bad.indexOf(x.i) < 0 && okMe(x); })[0] || cand.filter(function (x) { return bad.indexOf(x.i) < 0; })[0] || cand.filter(function (x) { return x.i !== who[n - 1] && okMe(x); })[0] || cand.filter(function (x) { return x.i !== who[n - 1]; })[0] || cand[0];
+          var pick = cand.filter(function (x) { return bad.indexOf(x.i) < 0 && okMe(x); })[0] || cand.filter(function (x) { return okMe(x) && x.i !== who[n - 1]; })[0] || cand.filter(function (x) { return bad.indexOf(x.i) < 0; })[0] || cand.filter(function (x) { return x.i !== who[n - 1] && okMe(x); })[0] || cand.filter(function (x) { return x.i !== who[n - 1]; })[0] || cand[0];
           out.push(pick.items.shift()); who.push(pick.i);
         }
         return out;
       };
-      var photos = mixL(pl, pc), videos = mixL(vl, vc);
+      var _np = pl.reduce(function (a, l) { return a + l.length; }, 0);
+      var photos = mixL(pl, pc, mosaicNb(_np)), videos = mixL(vl, vc);
       // les vidéos « en plus » à la fin, intercalées pour varier
       var mk = function (isP, all) {
         var key = g + (isP ? '-p' : '-v'), open = s.tab !== 'all' || !!s.more[key];
-        var lim = isP ? pc * 2 : (W <= 700 ? 4 : vc);
+        var lim = isP ? (W <= 700 ? 6 : 9) : (W <= 700 ? 4 : vc);
         var items = open ? all : all.slice(0, lim);
         return { isPhotos: isP, isVideos: !isP, title: isP ? 'Photos' : 'Vidéos', count: all.length, items: items,
           hasMore: !open && all.length > lim, hasLess: s.tab === 'all' && !!s.more[key] && all.length > lim, total: '(' + all.length + ')',

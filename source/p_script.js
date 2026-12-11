@@ -228,24 +228,42 @@ class Component extends DCLogic {
       // on évite qu'un même lieu soit collé à côté ou au-dessus d'une photo du même lieu
       var W = (typeof window !== 'undefined' ? window.innerWidth : 1366), inner = Math.min(1240, W) - 48;
       var pc = W <= 700 ? 3 : Math.max(2, Math.floor((inner + 14) / 224)), vc = W <= 700 ? 2 : Math.max(2, Math.floor((inner + 16) / 216));
-      var mixL = function (lists, cols) {
+      // voisins réels dans la mosaïque (placement « dense » simulé, mêmes règles que le CSS)
+      var mosaicNb = function (count) {
+        var mob = W <= 760, C = mob ? 3 : 6, grid = {}, pos = [];
+        var free = function (c, r, w, h) { if (c + w > C) return false; for (var y = r; y < r + h; y++) for (var x = c; x < c + w; x++) if (grid[x + ',' + y]) return false; return true; };
+        for (var k = 1; k <= count; k++) {
+          var w = 1, h = 2, fixC = -1;
+          if (mob ? (k % 6 === 1) : (k % 9 === 1)) { w = 2; h = 4; }
+          if (!mob && k % 18 === 10) { w = 2; h = 4; fixC = 4; }
+          var placed = null;
+          for (var r = 0; !placed && r < 999; r++) for (var c = (fixC >= 0 ? fixC : 0); c <= (fixC >= 0 ? fixC : C - w); c++) if (free(c, r, w, h)) { placed = [c, r]; break; }
+          var cells = [];
+          for (var y = placed[1]; y < placed[1] + h; y++) for (var x = placed[0]; x < placed[0] + w; x++) { grid[x + ',' + y] = k; cells.push([x, y]); }
+          pos.push(cells);
+        }
+        var touch = function (a, b) { return a.some(function (p) { return b.some(function (q) { return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) === 1; }); }); };
+        return pos.map(function (cells, i) { var r = []; for (var j = 0; j < i; j++) if (touch(cells, pos[j])) r.push(j); return r; });
+      };
+      var mixL = function (lists, cols, nbs) {
         var q = lists.map(function (l, i) { return { i: i, items: l.slice() }; }).filter(function (x) { return x.items.length; });
         var out = [], who = [];
         while (q.some(function (x) { return x.items.length; })) {
-          var n = out.length, bad = [who[n - 1], who[n - cols], who[n - cols - 1], who[n - cols + 1]];
+          var n = out.length, bad = nbs ? (nbs[n] || []).map(function (k) { return who[k]; }) : [who[n - 1], who[n - cols], who[n - cols - 1], who[n - cols + 1]];
           var cand = q.filter(function (x) { return x.items.length; }).sort(function (a, b) { return b.items.length - a.items.length; });
-          var meN = [n - 1, n - cols].filter(function (k) { return k >= 0 && (k !== n - 1 || n % cols !== 0) && out[k] && out[k].me; }).length > 0;
+          var meN = (nbs ? (nbs[n] || []) : [n - 1, n - cols].filter(function (k) { return k >= 0 && (k !== n - 1 || n % cols !== 0); })).filter(function (k) { return out[k] && out[k].me; }).length > 0;
           var okMe = function (x) { return !(meN && x.items[0].me); };
-          var pick = cand.filter(function (x) { return bad.indexOf(x.i) < 0 && okMe(x); })[0] || cand.filter(function (x) { return bad.indexOf(x.i) < 0; })[0] || cand.filter(function (x) { return x.i !== who[n - 1] && okMe(x); })[0] || cand.filter(function (x) { return x.i !== who[n - 1]; })[0] || cand[0];
+          var pick = cand.filter(function (x) { return bad.indexOf(x.i) < 0 && okMe(x); })[0] || cand.filter(function (x) { return okMe(x) && x.i !== who[n - 1]; })[0] || cand.filter(function (x) { return bad.indexOf(x.i) < 0; })[0] || cand.filter(function (x) { return x.i !== who[n - 1] && okMe(x); })[0] || cand.filter(function (x) { return x.i !== who[n - 1]; })[0] || cand[0];
           out.push(pick.items.shift()); who.push(pick.i);
         }
         return out;
       };
-      var photos = mixL(pl, pc), videos = mixL(vl, vc);
+      var _np = pl.reduce(function (a, l) { return a + l.length; }, 0);
+      var photos = mixL(pl, pc, mosaicNb(_np)), videos = mixL(vl, vc);
       // les vidéos « en plus » à la fin, intercalées pour varier
       var mk = function (isP, all) {
         var key = g + (isP ? '-p' : '-v'), open = s.tab !== 'all' || !!s.more[key];
-        var lim = isP ? pc * 2 : (W <= 700 ? 4 : vc);
+        var lim = isP ? (W <= 700 ? 6 : 9) : (W <= 700 ? 4 : vc);
         var items = open ? all : all.slice(0, lim);
         return { isPhotos: isP, isVideos: !isP, title: isP ? 'Photos' : 'Vidéos', count: all.length, items: items,
           hasMore: !open && all.length > lim, hasLess: s.tab === 'all' && !!s.more[key] && all.length > lim, total: '(' + all.length + ')',

@@ -39,3 +39,21 @@
     });
   }, { passive: true });
 })();
+// --- Aperçu vidéo au survol des vignettes (une seule vidéo à la fois) ---
+(function(){
+  if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+  var cur = null;
+  function stop(){ if (cur) { var v = cur.querySelector('video.pv'); if (v) { v.pause(); v.remove(); } cur = null; } }
+  document.addEventListener('pointerover', function(e){
+    var r = e.target.closest ? e.target.closest('.reel[data-src]') : null;
+    if (r === cur) { if (r && !r.querySelector('video.pv')) cur = null; else return; }
+    stop(); if (!r) return;
+    cur = r;
+    var v = document.createElement('video');
+    v.className = 'pv'; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+    v.preload = 'auto'; v.src = r.getAttribute('data-src');
+    v.addEventListener('playing', function(){ v.classList.add('on'); });
+    r.appendChild(v); var p = v.play(); if (p && p.catch) p.catch(function(){});
+  }, { passive: true });
+  document.addEventListener('pointerleave', stop);
+})();

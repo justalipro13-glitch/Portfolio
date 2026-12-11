@@ -127,3 +127,4 @@ html.intro-out #intro{transform:translateY(-100%);transition:transform 1s cubic-
 """
 open("project/intro.html", "w").write(INTRO_CSS + intro)
 print("v5 ok", len(h))
+exec(open("build4.py").read())

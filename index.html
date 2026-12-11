@@ -11,7 +11,7 @@
 <meta property="og:image" content="media/portrait.jpg">
 <link rel="icon" href="media/portrait.jpg">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F5EFE6;color:#2A211C;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 html{scroll-behavior:smooth}
@@ -219,6 +219,35 @@ html:not([data-scrolled]) .nav .btn-dark{background:#FBF8F3 !important;color:#2A
 html:not([data-scrolled]) .nav [role=group]{border-color:rgba(251,248,243,.5) !important}
 html:not([data-scrolled]) .nav [role=group] button[aria-pressed=false]{color:#FBF8F3 !important}
 html:not([data-scrolled]) .nav [role=group] button[aria-pressed=true]{background:#FBF8F3 !important;color:#2A211C !important}
+
+:root{--rose:#E9CFC8;--rose-deep:#C48F84}
+::selection{background:#E9CFC8;color:#2A211C}
+.hnamewrap{position:relative;display:inline-block}
+.hsig{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%) rotate(-7deg);font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(64px,10.5vw,168px);line-height:1;color:#F1C8BE;white-space:nowrap;text-shadow:0 8px 40px rgba(0,0,0,.28);pointer-events:none;animation:hsig 1.8s 1.5s cubic-bezier(.3,.6,.2,1) both}
+@keyframes hsig{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:.95;clip-path:inset(0 -10% 0 0)}}
+.aboutsig{margin:2px 0 0;font-family:'Pinyon Script',cursive;font-size:clamp(46px,5vw,64px);line-height:1;color:var(--rose-deep)}
+#moi{position:relative}
+#moi::before{content:"";position:absolute;width:520px;height:520px;left:-140px;top:60px;border-radius:50%;background:radial-gradient(circle,rgba(233,207,200,.55),rgba(233,207,200,0) 68%);pointer-events:none;z-index:0}
+#moi>*{position:relative;z-index:1}
+.morebtn:hover{background:var(--rose)!important;border-color:var(--rose)!important;color:#2A211C!important}
+/* cadres élégants */
+.ptile::after,.reel::after{content:"";position:absolute;inset:9px;border:1px solid rgba(251,248,243,.0);border-radius:8px;pointer-events:none;transition:border-color .5s ease,inset .5s ease}
+.ptile:hover::after,.reel:hover::after{border-color:rgba(251,248,243,.8);inset:12px}
+/* mosaïques éditoriales */
+@media (min-width:761px){
+  .pgrid{grid-template-columns:repeat(6,1fr)!important;grid-auto-rows:calc((min(100vw,1240px) - 48px - 50px) / 6 * .625);grid-auto-flow:dense;gap:10px!important}
+  .pgrid>.ptile{aspect-ratio:auto!important;grid-row:span 2;border-radius:6px!important}
+  .pgrid>.ptile:nth-child(9n+1){grid-column:span 2;grid-row:span 4}
+  .pgrid>.ptile:nth-child(18n+10){grid-column:5 / span 2;grid-row:span 4}
+}
+@media (max-width:760px){
+  .pgrid{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:calc((100vw - 40px) / 3 * .625);grid-auto-flow:dense;gap:5px!important}
+  .pgrid>.ptile{aspect-ratio:auto!important;grid-row:span 2;border-radius:4px!important}
+  .pgrid>.ptile:nth-child(6n+1){grid-column:span 2;grid-row:span 4}
+}
+.reel video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.reel video.pv.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hsig{animation:none}}
 </style>
 
 <style>*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.herobg{animation:none!important}[class*=shade] img,[class*=shade]{will-change:transform}</style>
@@ -242,7 +271,7 @@ html.intro-out #intro{transform:translateY(-100%);transition:transform 1s cubic-
 .ibar i{display:block;height:100%;background:#EBD7B6;transform-origin:left;animation:ibar 3s cubic-bezier(.6,0,.2,1) both}
 @keyframes ibar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
-<div id="intro" aria-hidden="true"><div class="icard" style="--x: -34vw; --y: -17vh; --r: -8deg; --dl: .25s"><img src="media/majorelle-0.jpg?v=12111703" alt=""></div><div class="icard" style="--x: 31vw; --y: -21vh; --r: 7deg; --dl: .4s"><img src="media/cretya-1.jpg?v=12111703" alt=""></div><div class="icard" style="--x: -27vw; --y: 23vh; --r: 6deg; --dl: .55s"><img src="media/aquabella-1.jpg?v=12111703" alt=""></div><div class="icard" style="--x: 33vw; --y: 21vh; --r: -5deg; --dl: .7s"><img src="media/atlas-1.jpg?v=12111703" alt=""></div><div class="icard" style="--x: 1vw; --y: -35vh; --r: 3deg; --dl: .85s"><img src="media/hana-0.jpg?v=12111703" alt=""></div><div class="imark"><span class="iname">Alicia Bedu</span><span class="isub">I live my life</span></div><div class="ibar"><i></i></div></div>
+<div id="intro" aria-hidden="true"><div class="icard" style="--x: -34vw; --y: -17vh; --r: -8deg; --dl: .25s"><img src="media/majorelle-0.jpg?v=12111710" alt=""></div><div class="icard" style="--x: 31vw; --y: -21vh; --r: 7deg; --dl: .4s"><img src="media/cretya-1.jpg?v=12111710" alt=""></div><div class="icard" style="--x: -27vw; --y: 23vh; --r: 6deg; --dl: .55s"><img src="media/aquabella-1.jpg?v=12111710" alt=""></div><div class="icard" style="--x: 33vw; --y: 21vh; --r: -5deg; --dl: .7s"><img src="media/atlas-1.jpg?v=12111710" alt=""></div><div class="icard" style="--x: 1vw; --y: -35vh; --r: 3deg; --dl: .85s"><img src="media/hana-0.jpg?v=12111710" alt=""></div><div class="imark"><span class="iname">Alicia Bedu</span><span class="isub">I live my life</span></div><div class="ibar"><i></i></div></div>
 <script>(function(){var d=document.documentElement,el=document.getElementById("intro"),t;try{if(sessionStorage.getItem("introSeen")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){return;}sessionStorage.setItem("introSeen","1");}catch(e){}d.classList.add("intro-on");function end(){if(d.classList.contains("intro-out"))return;clearTimeout(t);d.classList.add("intro-out");setTimeout(function(){d.classList.remove("intro-on");d.classList.remove("intro-out");},1100);}t=setTimeout(end,3300);el.addEventListener("click",end);window.addEventListener("keydown",end);})();</script>
 <div id="app"></div>
 <template id="tpl">
@@ -271,11 +300,11 @@ I live my life</a>
 
 <!-- ============ HERO ============ -->
 <section aria-label="Couverture" class="hero2">
-<div class="hcols" aria-hidden="true"><div class="hcol"><img class="hsl" src="media/selina-0.jpg?v=12111703" alt="" loading="eager" style="--d: -1.5"><img class="hsl" src="media/cavaliers-0.jpg?v=12111703" alt="" loading="lazy" style="--d: 4.5"><img class="hsl" src="media/cretya-2.jpg?v=12111703" alt="" loading="lazy" style="--d: 10.5"><img class="hsl" src="media/riad-1.jpg?v=12111703" alt="" loading="lazy" style="--d: 16.5"></div><div class="hcol"><img class="hsl" src="media/kanha-0.jpg?v=12111703" alt="" loading="eager" style="--d: -3.5"><img class="hsl" src="media/scape-1.jpg?v=12111703" alt="" loading="lazy" style="--d: 2.5"><img class="hsl" src="media/seaesta-1.jpg?v=12111703" alt="" loading="lazy" style="--d: 8.5"><img class="hsl" src="media/ouzoud-0.jpg?v=12111703" alt="" loading="lazy" style="--d: 14.5"></div><div class="hcol"><img class="hsl" src="media/lexus-2.jpg?v=12111703" alt="" loading="eager" style="--d: -5.5"><img class="hsl" src="media/okuta-0.jpg?v=12111703" alt="" loading="lazy" style="--d: 0.5"><img class="hsl" src="media/dromadaire-1.jpg?v=12111703" alt="" loading="lazy" style="--d: 6.5"><img class="hsl" src="media/kanha-1.jpg?v=12111703" alt="" loading="lazy" style="--d: 12.5"></div></div>
+<div class="hcols" aria-hidden="true"><div class="hcol"><img class="hsl" src="media/selina-0.jpg?v=12111710" alt="" loading="eager" style="--d: -1.5"><img class="hsl" src="media/cavaliers-0.jpg?v=12111710" alt="" loading="lazy" style="--d: 4.5"><img class="hsl" src="media/cretya-2.jpg?v=12111710" alt="" loading="lazy" style="--d: 10.5"><img class="hsl" src="media/riad-1.jpg?v=12111710" alt="" loading="lazy" style="--d: 16.5"></div><div class="hcol"><img class="hsl" src="media/kanha-0.jpg?v=12111710" alt="" loading="eager" style="--d: -3.5"><img class="hsl" src="media/scape-1.jpg?v=12111710" alt="" loading="lazy" style="--d: 2.5"><img class="hsl" src="media/seaesta-1.jpg?v=12111710" alt="" loading="lazy" style="--d: 8.5"><img class="hsl" src="media/ouzoud-0.jpg?v=12111710" alt="" loading="lazy" style="--d: 14.5"></div><div class="hcol"><img class="hsl" src="media/lexus-2.jpg?v=12111710" alt="" loading="eager" style="--d: -5.5"><img class="hsl" src="media/okuta-0.jpg?v=12111710" alt="" loading="lazy" style="--d: 0.5"><img class="hsl" src="media/dromadaire-1.jpg?v=12111710" alt="" loading="lazy" style="--d: 6.5"><img class="hsl" src="media/kanha-1.jpg?v=12111710" alt="" loading="lazy" style="--d: 12.5"></div></div>
 <div class="hshade" aria-hidden="true"></div>
 <div class="hcontent">
 <p class="heyebrow hx">Créatrice de contenu UGC · Voyage &amp; lifestyle</p>
-<h1 class="hname hx d1"><span>Alicia</span> <span>Bedu</span></h1>
+<div class="hnamewrap"><h1 class="hname hx d1"><span>Alicia</span> <span>Bedu</span></h1><span class="hsig" aria-hidden="true">Alicia</span></div>
 <p class="hslogan hx d2"><span>{{typed}}</span><span style="color: transparent">{{untyped}}</span><span class="caret hcaret"></span></p>
 <p class="hline hx d3">
 <span>Je fais vivre vos</span>
@@ -301,7 +330,7 @@ I live my life</a>
 
 
 <!-- ============ QUI SUIS-JE ============ -->
-<section id="moi" style="padding: 130px 0 110px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .22; left: 0; top: 40px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12.5s; animation-delay: -4s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111703" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
+<section id="moi" style="padding: 130px 0 110px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .22; left: 0; top: 40px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12.5s; animation-delay: -4s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111710" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 72px">
 <div class="reveal" style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
 <div style="position: relative; width: min(420px, 100%); aspect-ratio: 1 / 1">
@@ -329,6 +358,7 @@ Passionnée de voyage</span>
 <p style="margin: 0">J'adore voyager et tout ce qui touche à la découverte. En voyage, je combine mes deux passions : poser comme modèle photo et faire vivre les hôtels, spas, restaurants et activités que je découvre, à travers mes photos et vidéos. Ma devise ? <strong class="serif" style="font-style: italic; font-weight: 500; color: #8E613C; font-size: 1.1em">I live my life</strong>, tout simplement !</p>
 <p style="margin: 0">Ce que j'aime par-dessus tout, c'est découvrir des hôtels, des lieux et des expériences, puis les partager. Je suis quelqu'un de très transparente : je montre l'expérience comme je l'ai vraiment vécue, sans trop de blabla. Ma communauté me fait confiance justement parce que je reste naturelle et sincère.</p>
 </div>
+<p class="aboutsig reveal" aria-hidden="true">Alicia</p>
 <div class="reveal" style="display: flex; align-items: center; gap: 16px; max-width: 600px; background: #FBF8F3; border: 1.5px solid rgba(142,97,60,.28); border-radius: 22px; padding: 18px 20px; box-shadow: 0 18px 40px -30px rgba(42,33,28,.55)"><span style="flex: 0 0 52px; width: 52px; height: 52px; border-radius: 16px; background: #8E613C; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 L12 4 L22 9 L12 14 Z"></path><path d="M6 11 V16 C 6 17.5, 9 19, 12 19 C 15 19, 18 17.5, 18 16 V11"></path><path d="M22 9 V14"></path></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px; color: #2A211C">Certifiée en community management</strong><span style="font-size: 14px; line-height: 1.55; color: #4E433B">Certification « Développer son activité avec le community management » (Up&amp;Com, enregistrée auprès de France Compétences), obtenue en 2026. Je sais donc aussi comment faire vivre vos contenus sur les réseaux.</span></span></div>
 <div class="reveal" style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px">
 <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #8E613C">
@@ -346,7 +376,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 </section>
 
 <!-- ============ EXPÉRIENCES ============ -->
-<section id="experiences" style="padding: 90px 0 130px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .26; right: 0; top: 60px"><div class="gust" style="transform-origin: 100% 25%; animation-duration: 11s; animation-delay: 0s"><img loading="lazy" decoding="async" src="media/sh_palm_r.webp?v=12111703" alt="" class="flutter" style="width: 600px; max-width: 60vw; height: auto; display: block; transform-origin: 100% 25%"></div></div><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .2; left: 0; top: 1400px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12s; animation-delay: -3s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111703" alt="" class="flutter" style="width: 520px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
+<section id="experiences" style="padding: 90px 0 130px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .26; right: 0; top: 60px"><div class="gust" style="transform-origin: 100% 25%; animation-duration: 11s; animation-delay: 0s"><img loading="lazy" decoding="async" src="media/sh_palm_r.webp?v=12111710" alt="" class="flutter" style="width: 600px; max-width: 60vw; height: auto; display: block; transform-origin: 100% 25%"></div></div><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .2; left: 0; top: 1400px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12s; animation-delay: -3s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111710" alt="" class="flutter" style="width: 520px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 40px">
 <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
@@ -368,7 +398,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 <div style="display: flex; flex-direction: column; gap: 26px">
 <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1.5px solid rgba(42,33,28,.14)"><h3 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05">{{g.label}}</h3></div>
 <sc-if value="{{g.hasIntro}}" hint-placeholder-val="{{false}}"><div class="reveal" style="max-width: 760px; display: flex; flex-direction: column; gap: 8px"><p class="serif" style="margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-style: italic; color: #8E613C">{{g.introT}}</p><p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3E342D">{{g.intro}}</p></div></sc-if>
-<sc-for list="{{g.blocks}}" as="bl" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #2A211C"><sc-if value="{{bl.isPhotos}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8E613C" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16 L15 11 L6 19"></path></svg></sc-if><sc-if value="{{bl.isVideos}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 L15 9 L5 15 Z" fill="#8E613C"></path></svg></sc-if>{{bl.title}}</p><sc-if value="{{bl.isPhotos}}" hint-placeholder-val="{{true}}"><div class="pgrid"><sc-for list="{{bl.items}}" as="it" hint-placeholder-count="8"><button class="ptile" onClick="{{it.open}}" data-me="{{it.me}}" aria-label="Voir la photo en grand" style="cursor: pointer; border: 0; padding: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; background: #E6D9C7; position: relative"><img src="{{it.src}}" alt="{{it.alt}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></button></sc-for></div></sc-if><sc-if value="{{bl.isVideos}}" hint-placeholder-val="{{false}}"><div class="vgrid"><sc-for list="{{bl.items}}" as="r" hint-placeholder-count="6"><button class="reel" onClick="{{r.open}}" aria-label="Voir la vidéo" style="cursor: pointer; position: relative; border: 0; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; background: #2A211C"><img src="{{r.poster}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(251,248,243,.88); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.25)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2A211C"><path d="M8 5v14l11-7z"/></svg></span></button></sc-for></div></sc-if><sc-if value="{{bl.hasMore}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{bl.toggle}}"><span>Voir tout</span> <span>{{bl.total}}</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if><sc-if value="{{bl.hasLess}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{bl.toggle}}"><span>Réduire</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11 L9 6 L14 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if></div></sc-for>
+<sc-for list="{{g.blocks}}" as="bl" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #2A211C"><sc-if value="{{bl.isPhotos}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8E613C" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16 L15 11 L6 19"></path></svg></sc-if><sc-if value="{{bl.isVideos}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 L15 9 L5 15 Z" fill="#8E613C"></path></svg></sc-if>{{bl.title}}</p><sc-if value="{{bl.isPhotos}}" hint-placeholder-val="{{true}}"><div class="pgrid"><sc-for list="{{bl.items}}" as="it" hint-placeholder-count="8"><button class="ptile" onClick="{{it.open}}" data-me="{{it.me}}" aria-label="Voir la photo en grand" style="cursor: pointer; border: 0; padding: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; background: #E6D9C7; position: relative"><img src="{{it.src}}" alt="{{it.alt}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></button></sc-for></div></sc-if><sc-if value="{{bl.isVideos}}" hint-placeholder-val="{{false}}"><div class="vgrid"><sc-for list="{{bl.items}}" as="r" hint-placeholder-count="6"><button class="reel" data-src="{{r.src}}" onClick="{{r.open}}" aria-label="Voir la vidéo" style="cursor: pointer; position: relative; border: 0; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; background: #2A211C"><img src="{{r.poster}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(251,248,243,.88); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.25)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2A211C"><path d="M8 5v14l11-7z"/></svg></span></button></sc-for></div></sc-if><sc-if value="{{bl.hasMore}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{bl.toggle}}"><span>Voir tout</span> <span>{{bl.total}}</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if><sc-if value="{{bl.hasLess}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{bl.toggle}}"><span>Réduire</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11 L9 6 L14 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if></div></sc-for>
 </div>
 </sc-for>
 <div class="reveal" style="border: 2px dashed rgba(142,97,60,.4); border-radius: 24px; min-height: 220px; max-width: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 28px; color: #6E6158">
@@ -415,7 +445,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 
 
 <!-- ============ CE QUE J'APPORTE ============ -->
-<section id="services" style="padding: 120px 0; background: #EBDFCF; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .22; right: 0; top: 40px"><div class="gust" style="transform-origin: 100% 25%; animation-duration: 10s; animation-delay: -1s"><img loading="lazy" decoding="async" src="media/sh_palm_r.webp?v=12111703" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 100% 25%"></div></div>
+<section id="services" style="padding: 120px 0; background: #EBDFCF; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .22; right: 0; top: 40px"><div class="gust" style="transform-origin: 100% 25%; animation-duration: 10s; animation-delay: -1s"><img loading="lazy" decoding="async" src="media/sh_palm_r.webp?v=12111710" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 100% 25%"></div></div>
 
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 48px; position: relative">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
@@ -471,7 +501,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 <!-- ============ ALI TRAVEL (sous l'eau) ============ -->
 <section id="alitravel" style="padding: 150px 0; background: linear-gradient(180deg, #0B6E80 0%, #06485E 45%, #032838 100%); color: #FBF8F3; position: relative; overflow: hidden">
 
-<img loading="lazy" decoding="async" src="media/sunset_ali.webp?v=12111703" alt="" aria-hidden="true" class="sunsetbg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,18,40,.78) 0%, rgba(8,18,40,.5) 45%, rgba(8,18,40,.08) 75%), linear-gradient(180deg, rgba(8,18,40,.45), transparent 25%)"></div>
+<img loading="lazy" decoding="async" src="media/sunset_ali.webp?v=12111710" alt="" aria-hidden="true" class="sunsetbg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,18,40,.78) 0%, rgba(8,18,40,.5) 45%, rgba(8,18,40,.08) 75%), linear-gradient(180deg, rgba(8,18,40,.45), transparent 25%)"></div>
 <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
 <div class="reveal" style="flex: 1 1 460px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #D9BB8E">Ali Travel · mon bonus</p>
@@ -486,7 +516,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 
 <!-- ============ MODÈLE PHOTO ============ -->
 <section id="modele" aria-label="Modèle photo" style="padding: 130px 0; background: #F8F3EC; position: relative; overflow: hidden">
-<div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .26; left: 0; top: 40px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12s; animation-delay: 0s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111703" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
+<div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .26; left: 0; top: 40px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12s; animation-delay: 0s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111710" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
 <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 44px">
 <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 700px">
@@ -590,7 +620,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 </section>
 
 <!-- ============ PROCESS ============ -->
-<section aria-label="Comment on travaille ensemble" style="padding: 130px 0 110px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .2; left: 0; top: 20px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 11.5s; animation-delay: -6s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111703" alt="" class="flutter" style="width: 360px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
+<section aria-label="Comment on travaille ensemble" style="padding: 130px 0 110px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .2; left: 0; top: 20px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 11.5s; animation-delay: -6s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111710" alt="" class="flutter" style="width: 360px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 56px">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
 <p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #8E613C">Comment on travaille ensemble</p>
@@ -1132,13 +1162,13 @@ var PLACES = [
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/selina-0.jpg?v=12111703",
-"media/selina-1.jpg?v=12111703",
-"media/selina-3.jpg?v=12111703",
-"media/selina-4.jpg?v=12111703",
-"media/selina-5.jpg?v=12111703",
-"media/selina-6.jpg?v=12111703",
-"media/selina-8.jpg?v=12111703"
+"media/selina-0.jpg?v=12111710",
+"media/selina-1.jpg?v=12111710",
+"media/selina-3.jpg?v=12111710",
+"media/selina-4.jpg?v=12111710",
+"media/selina-5.jpg?v=12111710",
+"media/selina-6.jpg?v=12111710",
+"media/selina-8.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1161,14 +1191,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/kanha-0.jpg?v=12111703",
-"media/kanha-1.jpg?v=12111703",
-"media/kanha-2.jpg?v=12111703",
-"media/kanha-3.jpg?v=12111703",
-"media/kanha-4.jpg?v=12111703",
-"media/kanha-5.jpg?v=12111703",
-"media/kanha-6.jpg?v=12111703",
-"media/kb0.jpg?v=12111703"
+"media/kanha-0.jpg?v=12111710",
+"media/kanha-1.jpg?v=12111710",
+"media/kanha-2.jpg?v=12111710",
+"media/kanha-3.jpg?v=12111710",
+"media/kanha-4.jpg?v=12111710",
+"media/kanha-5.jpg?v=12111710",
+"media/kanha-6.jpg?v=12111710",
+"media/kb0.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1182,14 +1212,14 @@ false
 ],
 "vid": [
 {
-"src": "media/e07.mp4?v=12111703",
-"poster": "media/e07.jpg?v=12111703",
+"src": "media/e07.mp4?v=12111710",
+"poster": "media/e07.jpg?v=12111710",
 "me": true,
 "sound": true
 },
 {
-"src": "media/e11.mp4?v=12111703",
-"poster": "media/e11.jpg?v=12111703",
+"src": "media/e11.mp4?v=12111710",
+"poster": "media/e11.jpg?v=12111710",
 "me": true,
 "sound": true
 }
@@ -1205,12 +1235,12 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/lexus-0.jpg?v=12111703",
-"media/lexus-1.jpg?v=12111703",
-"media/lexus-2.jpg?v=12111703",
-"media/lexus-3.jpg?v=12111703",
-"media/lexus-4.jpg?v=12111703",
-"media/lx0.jpg?v=12111703"
+"media/lexus-0.jpg?v=12111710",
+"media/lexus-1.jpg?v=12111710",
+"media/lexus-2.jpg?v=12111710",
+"media/lexus-3.jpg?v=12111710",
+"media/lexus-4.jpg?v=12111710",
+"media/lx0.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1222,8 +1252,8 @@ false
 ],
 "vid": [
 {
-"src": "media/e03.mp4?v=12111703",
-"poster": "media/e03.jpg?v=12111703",
+"src": "media/e03.mp4?v=12111710",
+"poster": "media/e03.jpg?v=12111710",
 "me": false,
 "sound": true
 }
@@ -1239,11 +1269,11 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/minimes-0.jpg?v=12111703",
-"media/minimes-1.jpg?v=12111703",
-"media/minimes-2.jpg?v=12111703",
-"media/minimes-3.jpg?v=12111703",
-"media/minimes-4.jpg?v=12111703"
+"media/minimes-0.jpg?v=12111710",
+"media/minimes-1.jpg?v=12111710",
+"media/minimes-2.jpg?v=12111710",
+"media/minimes-3.jpg?v=12111710",
+"media/minimes-4.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1254,14 +1284,14 @@ false
 ],
 "vid": [
 {
-"src": "media/minimes-0.mp4?v=12111703",
-"poster": "media/minimes-0-1.jpg?v=12111703",
+"src": "media/minimes-0.mp4?v=12111710",
+"poster": "media/minimes-0-1.jpg?v=12111710",
 "me": false,
 "sound": true
 },
 {
-"src": "media/e12.mp4?v=12111703",
-"poster": "media/e12.jpg?v=12111703",
+"src": "media/e12.mp4?v=12111710",
+"poster": "media/e12.jpg?v=12111710",
 "me": true,
 "sound": true
 }
@@ -1277,14 +1307,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/scape-0.jpg?v=12111703",
-"media/scape-1.jpg?v=12111703",
-"media/scape-2.jpg?v=12111703",
-"media/scape-3.jpg?v=12111703",
-"media/scape-4.jpg?v=12111703",
-"media/scape-5.jpg?v=12111703",
-"media/scape-6.jpg?v=12111703",
-"media/sv0.jpg?v=12111703"
+"media/scape-0.jpg?v=12111710",
+"media/scape-1.jpg?v=12111710",
+"media/scape-2.jpg?v=12111710",
+"media/scape-3.jpg?v=12111710",
+"media/scape-4.jpg?v=12111710",
+"media/scape-5.jpg?v=12111710",
+"media/scape-6.jpg?v=12111710",
+"media/sv0.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1298,8 +1328,8 @@ true
 ],
 "vid": [
 {
-"src": "media/e10.mp4?v=12111703",
-"poster": "media/e10.jpg?v=12111703",
+"src": "media/e10.mp4?v=12111710",
+"poster": "media/e10.jpg?v=12111710",
 "me": false,
 "sound": true
 }
@@ -1315,11 +1345,11 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/cretya-0.jpg?v=12111703",
-"media/cretya-1.jpg?v=12111703",
-"media/cretya-2.jpg?v=12111703",
-"media/cretya-3.jpg?v=12111703",
-"media/cretya-4.jpg?v=12111703"
+"media/cretya-0.jpg?v=12111710",
+"media/cretya-1.jpg?v=12111710",
+"media/cretya-2.jpg?v=12111710",
+"media/cretya-3.jpg?v=12111710",
+"media/cretya-4.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1340,9 +1370,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/cavaliers-0.jpg?v=12111703",
-"media/cavaliers-1.jpg?v=12111703",
-"media/cavaliers-2.jpg?v=12111703"
+"media/cavaliers-0.jpg?v=12111710",
+"media/cavaliers-1.jpg?v=12111710",
+"media/cavaliers-2.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1361,10 +1391,10 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/okuta-0.jpg?v=12111703",
-"media/okuta-1.jpg?v=12111703",
-"media/okuta-2.jpg?v=12111703",
-"media/okuta-3.jpg?v=12111703"
+"media/okuta-0.jpg?v=12111710",
+"media/okuta-1.jpg?v=12111710",
+"media/okuta-2.jpg?v=12111710",
+"media/okuta-3.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1384,10 +1414,10 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/seaesta-0.jpg?v=12111703",
-"media/seaesta-1.jpg?v=12111703",
-"media/seaesta-2.jpg?v=12111703",
-"media/seaesta-3.jpg?v=12111703"
+"media/seaesta-0.jpg?v=12111710",
+"media/seaesta-1.jpg?v=12111710",
+"media/seaesta-2.jpg?v=12111710",
+"media/seaesta-3.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1407,12 +1437,12 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/bleumathis-0.jpg?v=12111703",
-"media/bleumathis-1.jpg?v=12111703",
-"media/bleumathis-2.jpg?v=12111703",
-"media/bleumathis-3.jpg?v=12111703",
-"media/bleumathis-4.jpg?v=12111703",
-"media/bm0.jpg?v=12111703"
+"media/bleumathis-0.jpg?v=12111710",
+"media/bleumathis-1.jpg?v=12111710",
+"media/bleumathis-2.jpg?v=12111710",
+"media/bleumathis-3.jpg?v=12111710",
+"media/bleumathis-4.jpg?v=12111710",
+"media/bm0.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1434,10 +1464,10 @@ false
 "vlog": "Vlog en voix off",
 "vlogDur": "54 s",
 "img": [
-"media/begude-0.jpg?v=12111703",
-"media/begude-1.jpg?v=12111703",
-"media/begude-2.jpg?v=12111703",
-"media/bg0.jpg?v=12111703"
+"media/begude-0.jpg?v=12111710",
+"media/begude-1.jpg?v=12111710",
+"media/begude-2.jpg?v=12111710",
+"media/bg0.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1447,14 +1477,14 @@ false
 ],
 "vid": [
 {
-"src": "media/begude-entier.mp4?v=12111703",
-"poster": "media/begude-full.jpg?v=12111703",
+"src": "media/begude-entier.mp4?v=12111710",
+"poster": "media/begude-full.jpg?v=12111710",
 "me": true,
 "sound": true
 },
 {
-"src": "media/e01.mp4?v=12111703",
-"poster": "media/e01.jpg?v=12111703",
+"src": "media/e01.mp4?v=12111710",
+"poster": "media/e01.jpg?v=12111710",
 "me": false,
 "sound": true
 }
@@ -1470,13 +1500,13 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/atlas-0.jpg?v=12111703",
-"media/atlas-1.jpg?v=12111703",
-"media/atlas-2.jpg?v=12111703",
-"media/atlas-3.jpg?v=12111703",
-"media/atlas-4.jpg?v=12111703",
-"media/atlas-5.jpg?v=12111703",
-"media/at1.jpg?v=12111703"
+"media/atlas-0.jpg?v=12111710",
+"media/atlas-1.jpg?v=12111710",
+"media/atlas-2.jpg?v=12111710",
+"media/atlas-3.jpg?v=12111710",
+"media/atlas-4.jpg?v=12111710",
+"media/atlas-5.jpg?v=12111710",
+"media/at1.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1499,9 +1529,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/aquabella-0.jpg?v=12111703",
-"media/aquabella-1.jpg?v=12111703",
-"media/aquabella-2.jpg?v=12111703"
+"media/aquabella-0.jpg?v=12111710",
+"media/aquabella-1.jpg?v=12111710",
+"media/aquabella-2.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1520,9 +1550,9 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/majorelle-0.jpg?v=12111703",
-"media/majorelle-1.jpg?v=12111703",
-"media/majorelle-2.jpg?v=12111703"
+"media/majorelle-0.jpg?v=12111710",
+"media/majorelle-1.jpg?v=12111710",
+"media/majorelle-2.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1541,9 +1571,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ouzoud-0.jpg?v=12111703",
-"media/ouzoud-1.jpg?v=12111703",
-"media/ouzoud-2.jpg?v=12111703"
+"media/ouzoud-0.jpg?v=12111710",
+"media/ouzoud-1.jpg?v=12111710",
+"media/ouzoud-2.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1562,8 +1592,8 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/riad-1.jpg?v=12111703",
-"media/riad-2.jpg?v=12111703"
+"media/riad-1.jpg?v=12111710",
+"media/riad-2.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1581,9 +1611,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/dromadaire-0.jpg?v=12111703",
-"media/dromadaire-1.jpg?v=12111703",
-"media/selina-2.jpg?v=12111703"
+"media/dromadaire-0.jpg?v=12111710",
+"media/dromadaire-1.jpg?v=12111710",
+"media/selina-2.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1602,7 +1632,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/wlm-0.jpg?v=12111703"
+"media/wlm-0.jpg?v=12111710"
 ],
 "imgMe": [
 true
@@ -1619,9 +1649,9 @@ true
 "vlog": "Vlog en voix off",
 "vlogDur": "54 s",
 "img": [
-"media/aizu-0.jpg?v=12111703",
-"media/aizu-1.jpg?v=12111703",
-"media/aizu-2.jpg?v=12111703"
+"media/aizu-0.jpg?v=12111710",
+"media/aizu-1.jpg?v=12111710",
+"media/aizu-2.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1630,8 +1660,8 @@ true
 ],
 "vid": [
 {
-"src": "media/aizu-vlog.mp4?v=12111703",
-"poster": "media/aizu-vlog.jpg?v=12111703",
+"src": "media/aizu-vlog.mp4?v=12111710",
+"poster": "media/aizu-vlog.jpg?v=12111710",
 "me": true,
 "sound": true
 }
@@ -1647,7 +1677,7 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/clean-0.jpg?v=12111703"
+"media/clean-0.jpg?v=12111710"
 ],
 "imgMe": [
 false
@@ -1664,7 +1694,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/hana-0.jpg?v=12111703"
+"media/hana-0.jpg?v=12111710"
 ],
 "imgMe": [
 true
@@ -1681,7 +1711,7 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/te0.jpg?v=12111703"
+"media/te0.jpg?v=12111710"
 ],
 "imgMe": [
 false
@@ -1698,7 +1728,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/vieuxmoulin.jpg?v=12111703"
+"media/vieuxmoulin.jpg?v=12111710"
 ],
 "imgMe": [
 false
@@ -1715,8 +1745,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/so0.jpg?v=12111703",
-"media/so1.jpg?v=12111703"
+"media/so0.jpg?v=12111710",
+"media/so1.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1734,13 +1764,13 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ol4.jpg?v=12111703",
-"media/ol3.jpg?v=12111703",
-"media/ol8.jpg?v=12111703",
-"media/ol9.jpg?v=12111703",
-"media/ol0.jpg?v=12111703",
-"media/ol1.jpg?v=12111703",
-"media/ol5.jpg?v=12111703"
+"media/ol4.jpg?v=12111710",
+"media/ol3.jpg?v=12111710",
+"media/ol8.jpg?v=12111710",
+"media/ol9.jpg?v=12111710",
+"media/ol0.jpg?v=12111710",
+"media/ol1.jpg?v=12111710",
+"media/ol5.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1763,8 +1793,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/fr0.jpg?v=12111703",
-"media/fr1.jpg?v=12111703"
+"media/fr0.jpg?v=12111710",
+"media/fr1.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1782,18 +1812,18 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/rs0.jpg?v=12111703",
-"media/rs1.jpg?v=12111703",
-"media/rs2.jpg?v=12111703",
-"media/rs3.jpg?v=12111703",
-"media/rs4.jpg?v=12111703",
-"media/rd0.jpg?v=12111703",
-"media/rd1.jpg?v=12111703",
-"media/rd2.jpg?v=12111703",
-"media/rd3.jpg?v=12111703",
-"media/rd4.jpg?v=12111703",
-"media/rd5.jpg?v=12111703",
-"media/rd6.jpg?v=12111703"
+"media/rs0.jpg?v=12111710",
+"media/rs1.jpg?v=12111710",
+"media/rs2.jpg?v=12111710",
+"media/rs3.jpg?v=12111710",
+"media/rs4.jpg?v=12111710",
+"media/rd0.jpg?v=12111710",
+"media/rd1.jpg?v=12111710",
+"media/rd2.jpg?v=12111710",
+"media/rd3.jpg?v=12111710",
+"media/rd4.jpg?v=12111710",
+"media/rd5.jpg?v=12111710",
+"media/rd6.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1821,7 +1851,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/mk0.jpg?v=12111703"
+"media/mk0.jpg?v=12111710"
 ],
 "imgMe": [
 false
@@ -1838,9 +1868,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/tc2.jpg?v=12111703",
-"media/tc1.jpg?v=12111703",
-"media/tc0.jpg?v=12111703"
+"media/tc2.jpg?v=12111710",
+"media/tc1.jpg?v=12111710",
+"media/tc0.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -1859,8 +1889,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/nb0.jpg?v=12111703",
-"media/nb1.jpg?v=12111703"
+"media/nb0.jpg?v=12111710",
+"media/nb1.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1878,11 +1908,11 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ez0.jpg?v=12111703",
-"media/ez1.jpg?v=12111703",
-"media/ez2.jpg?v=12111703",
-"media/ez3.jpg?v=12111703",
-"media/ez4.jpg?v=12111703"
+"media/ez0.jpg?v=12111710",
+"media/ez1.jpg?v=12111710",
+"media/ez2.jpg?v=12111710",
+"media/ez3.jpg?v=12111710",
+"media/ez4.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1903,9 +1933,9 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ch0.jpg?v=12111703",
-"media/ch1.jpg?v=12111703",
-"media/ch2.jpg?v=12111703"
+"media/ch0.jpg?v=12111710",
+"media/ch1.jpg?v=12111710",
+"media/ch2.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1924,14 +1954,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/kc0.jpg?v=12111703",
-"media/kc1.jpg?v=12111703",
-"media/kc2.jpg?v=12111703",
-"media/kc3.jpg?v=12111703",
-"media/kc4.jpg?v=12111703",
-"media/kc5.jpg?v=12111703",
-"media/kc6.jpg?v=12111703",
-"media/kc7.jpg?v=12111703"
+"media/kc0.jpg?v=12111710",
+"media/kc1.jpg?v=12111710",
+"media/kc2.jpg?v=12111710",
+"media/kc3.jpg?v=12111710",
+"media/kc4.jpg?v=12111710",
+"media/kc5.jpg?v=12111710",
+"media/kc6.jpg?v=12111710",
+"media/kc7.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1955,8 +1985,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ds0.jpg?v=12111703",
-"media/ds1.jpg?v=12111703"
+"media/ds0.jpg?v=12111710",
+"media/ds1.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1974,12 +2004,12 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/vr0.jpg?v=12111703",
-"media/vr1.jpg?v=12111703",
-"media/vr2.jpg?v=12111703",
-"media/vr3.jpg?v=12111703",
-"media/vr5.jpg?v=12111703",
-"media/vr6.jpg?v=12111703"
+"media/vr0.jpg?v=12111710",
+"media/vr1.jpg?v=12111710",
+"media/vr2.jpg?v=12111710",
+"media/vr3.jpg?v=12111710",
+"media/vr5.jpg?v=12111710",
+"media/vr6.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -1991,8 +2021,8 @@ true
 ],
 "vid": [
 {
-"src": "media/e02.mp4?v=12111703",
-"poster": "media/e02.jpg?v=12111703",
+"src": "media/e02.mp4?v=12111710",
+"poster": "media/e02.jpg?v=12111710",
 "me": false,
 "sound": true
 }
@@ -2008,9 +2038,9 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/lm0.jpg?v=12111703",
-"media/lm1.jpg?v=12111703",
-"media/lm2.jpg?v=12111703"
+"media/lm0.jpg?v=12111710",
+"media/lm1.jpg?v=12111710",
+"media/lm2.jpg?v=12111710"
 ],
 "imgMe": [
 true,
@@ -2029,7 +2059,7 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/gm0.jpg?v=12111703"
+"media/gm0.jpg?v=12111710"
 ],
 "imgMe": [
 false
@@ -2046,8 +2076,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ol2.jpg?v=12111703",
-"media/ol7.jpg?v=12111703"
+"media/ol2.jpg?v=12111710",
+"media/ol7.jpg?v=12111710"
 ],
 "imgMe": [
 false,
@@ -2065,7 +2095,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/mb1.jpg?v=12111703"
+"media/mb1.jpg?v=12111710"
 ],
 "imgMe": [
 false
@@ -2082,7 +2112,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/gm1.jpg?v=12111703"
+"media/gm1.jpg?v=12111710"
 ],
 "imgMe": [
 false
@@ -2099,7 +2129,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/riad-0.jpg?v=12111703"
+"media/riad-0.jpg?v=12111710"
 ],
 "imgMe": [
 false
@@ -2119,8 +2149,8 @@ false
 "imgMe": [],
 "vid": [
 {
-"src": "media/e04.mp4?v=12111703",
-"poster": "media/e04.jpg?v=12111703",
+"src": "media/e04.mp4?v=12111710",
+"poster": "media/e04.jpg?v=12111710",
 "me": false,
 "sound": true
 }
@@ -2139,8 +2169,8 @@ false
 "imgMe": [],
 "vid": [
 {
-"src": "media/e05.mp4?v=12111703",
-"poster": "media/e05.jpg?v=12111703",
+"src": "media/e05.mp4?v=12111710",
+"poster": "media/e05.jpg?v=12111710",
 "me": true,
 "sound": true
 }
@@ -2159,8 +2189,8 @@ false
 "imgMe": [],
 "vid": [
 {
-"src": "media/e08.mp4?v=12111703",
-"poster": "media/e08.jpg?v=12111703",
+"src": "media/e08.mp4?v=12111710",
+"poster": "media/e08.jpg?v=12111710",
 "me": true,
 "sound": true
 }
@@ -2179,8 +2209,8 @@ false
 "imgMe": [],
 "vid": [
 {
-"src": "media/e09.mp4?v=12111703",
-"poster": "media/e09.jpg?v=12111703",
+"src": "media/e09.mp4?v=12111710",
+"poster": "media/e09.jpg?v=12111710",
 "me": true,
 "sound": true
 }
@@ -2197,14 +2227,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m37.jpg?v=12111703",
-"media/m36.jpg?v=12111703",
-"media/m38.jpg?v=12111703",
-"media/m20.jpg?v=12111703",
-"media/m22.jpg?v=12111703",
-"media/m21.jpg?v=12111703",
-"media/m23.jpg?v=12111703",
-"media/m24.jpg?v=12111703"
+"media/m37.jpg?v=12111710",
+"media/m36.jpg?v=12111710",
+"media/m38.jpg?v=12111710",
+"media/m20.jpg?v=12111710",
+"media/m22.jpg?v=12111710",
+"media/m21.jpg?v=12111710",
+"media/m23.jpg?v=12111710",
+"media/m24.jpg?v=12111710"
 ],
 "vid": []
 },
@@ -2219,10 +2249,10 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m35.jpg?v=12111703",
-"media/m32.jpg?v=12111703",
-"media/m33.jpg?v=12111703",
-"media/m34.jpg?v=12111703"
+"media/m35.jpg?v=12111710",
+"media/m32.jpg?v=12111710",
+"media/m33.jpg?v=12111710",
+"media/m34.jpg?v=12111710"
 ],
 "vid": []
 },
@@ -2237,9 +2267,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m25.jpg?v=12111703",
-"media/m26.jpg?v=12111703",
-"media/m27.jpg?v=12111703"
+"media/m25.jpg?v=12111710",
+"media/m26.jpg?v=12111710",
+"media/m27.jpg?v=12111710"
 ],
 "vid": []
 },
@@ -2254,14 +2284,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m40.jpg?v=12111703",
-"media/m41.jpg?v=12111703",
-"media/m42.jpg?v=12111703",
-"media/m43.jpg?v=12111703",
-"media/m44.jpg?v=12111703",
-"media/m45.jpg?v=12111703",
-"media/m46.jpg?v=12111703",
-"media/m47.jpg?v=12111703"
+"media/m40.jpg?v=12111710",
+"media/m41.jpg?v=12111710",
+"media/m42.jpg?v=12111710",
+"media/m43.jpg?v=12111710",
+"media/m44.jpg?v=12111710",
+"media/m45.jpg?v=12111710",
+"media/m46.jpg?v=12111710",
+"media/m47.jpg?v=12111710"
 ],
 "vid": []
 },
@@ -2276,10 +2306,10 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m31.jpg?v=12111703",
-"media/m30.jpg?v=12111703",
-"media/m29.jpg?v=12111703",
-"media/m28.jpg?v=12111703"
+"media/m31.jpg?v=12111710",
+"media/m30.jpg?v=12111710",
+"media/m29.jpg?v=12111710",
+"media/m28.jpg?v=12111710"
 ],
 "vid": []
 },
@@ -2294,9 +2324,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m00.jpg?v=12111703",
-"media/m01.jpg?v=12111703",
-"media/m02.jpg?v=12111703"
+"media/m00.jpg?v=12111710",
+"media/m01.jpg?v=12111710",
+"media/m02.jpg?v=12111710"
 ],
 "vid": []
 },
@@ -2311,15 +2341,15 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m07.jpg?v=12111703",
-"media/m05.jpg?v=12111703",
-"media/m04.jpg?v=12111703",
-"media/m06.jpg?v=12111703",
-"media/m09.jpg?v=12111703",
-"media/m08.jpg?v=12111703",
-"media/m10.jpg?v=12111703",
-"media/m11.jpg?v=12111703",
-"media/m12.jpg?v=12111703"
+"media/m07.jpg?v=12111710",
+"media/m05.jpg?v=12111710",
+"media/m04.jpg?v=12111710",
+"media/m06.jpg?v=12111710",
+"media/m09.jpg?v=12111710",
+"media/m08.jpg?v=12111710",
+"media/m10.jpg?v=12111710",
+"media/m11.jpg?v=12111710",
+"media/m12.jpg?v=12111710"
 ],
 "vid": []
 },
@@ -2334,20 +2364,20 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m14.jpg?v=12111703",
-"media/m17.jpg?v=12111703",
-"media/m13.jpg?v=12111703"
+"media/m14.jpg?v=12111710",
+"media/m17.jpg?v=12111710",
+"media/m13.jpg?v=12111710"
 ],
 "vid": []
 }
 ];
 var GALLERY = [["selina", 0], ["kanha", 0], ["lexus", 2], ["minimes", 2], ["scape", 1], ["cretya", 2], ["cavaliers", 0], ["okuta", 0], ["seaesta", 1], ["bleumathis", 0], ["begude", 0], ["atlas", 1], ["aquabella", 1], ["majorelle", 0], ["ouzoud", 0], ["riad", 1], ["dromadaire", 0], ["wlm", 0], ["aizu", 1], ["clean", 0], ["hana", 0]];
-var HERO = [{"place": "scape", "vi": 0, "src": "media/e10.mp4?v=12111703", "poster": "media/e10.jpg?v=12111703"}, {"place": "minimes", "vi": 0, "src": "media/minimes-0.mp4?v=12111703", "poster": "media/minimes-0-1.jpg?v=12111703"}, {"place": "lexus", "vi": 0, "src": "media/e03.mp4?v=12111703", "poster": "media/e03.jpg?v=12111703"}];
-var HEROBG = {"src": "media/kanha-0-m.mp4?v=12111703", "poster": "media/kanha-0-1.jpg?v=12111703"};
+var HERO = [{"place": "scape", "vi": 0, "src": "media/e10.mp4?v=12111710", "poster": "media/e10.jpg?v=12111710"}, {"place": "minimes", "vi": 0, "src": "media/minimes-0.mp4?v=12111710", "poster": "media/minimes-0-1.jpg?v=12111710"}, {"place": "lexus", "vi": 0, "src": "media/e03.mp4?v=12111710", "poster": "media/e03.jpg?v=12111710"}];
+var HEROBG = {"src": "media/kanha-0-m.mp4?v=12111710", "poster": "media/kanha-0-1.jpg?v=12111710"};
 var COUNTRIES = ['France', 'Maroc', 'Indonésie', 'Malaisie', 'Singapour', 'Sénégal', 'Croatie', 'Grèce', 'Italie', 'Portugal', 'Espagne', 'Angleterre', 'Albanie'];
-var SOCIAL_IMGS = ["media/selina-1.jpg?v=12111703", "media/kanha-1.jpg?v=12111703", "media/lexus-1.jpg?v=12111703", "media/scape-1.jpg?v=12111703", "media/cretya-1.jpg?v=12111703", "media/minimes-1.jpg?v=12111703", "media/okuta-0.jpg?v=12111703", "media/cavaliers-0.jpg?v=12111703", "media/majorelle-0.jpg?v=12111703", "media/atlas-0.jpg?v=12111703", "media/seaesta-0.jpg?v=12111703", "media/bleumathis-0.jpg?v=12111703", "media/aquabella-0.jpg?v=12111703", "media/ouzoud-0.jpg?v=12111703", "media/riad-0.jpg?v=12111703"];
-var TK_TILES = [{"src": "media/tk_t00.jpg?v=12111703", "v": "18,6k"}, {"src": "media/tk_t01.jpg?v=12111703", "v": "5 042"}, {"src": "media/tk_t02.jpg?v=12111703", "v": "967"}, {"src": "media/tk_t03.jpg?v=12111703", "v": "3 060"}, {"src": "media/tk_t04.jpg?v=12111703", "v": "873"}, {"src": "media/tk_t05.jpg?v=12111703", "v": "792"}, {"src": "media/tk_t06.jpg?v=12111703", "v": "801"}, {"src": "media/tk_t07.jpg?v=12111703", "v": "936"}, {"src": "media/tk_t08.jpg?v=12111703", "v": "49,9k"}, {"src": "media/tk_t09.jpg?v=12111703", "v": "1 557"}, {"src": "media/tk_t10.jpg?v=12111703", "v": "4 696"}, {"src": "media/tk_t11.jpg?v=12111703", "v": "1 462"}];
-var IG_TILES = [{"src": "media/ig_t0.jpg?v=12111703", "v": "17,6k"}, {"src": "media/ig_t1.jpg?v=12111703", "v": "2 328"}, {"src": "media/ig_t2.jpg?v=12111703", "v": "11,4k"}, {"src": "media/ig_t3.jpg?v=12111703", "v": "2 911"}, {"src": "media/ig_t4.jpg?v=12111703", "v": "597"}, {"src": "media/ig_t5.jpg?v=12111703", "v": "15,9k"}, {"src": "media/ig_t6.jpg?v=12111703", "v": "14,3k"}, {"src": "media/ig_t7.jpg?v=12111703", "v": "1 333"}, {"src": "media/ig_t8.jpg?v=12111703", "v": "20,2k"}, {"src": "media/ig_t9.jpg?v=12111703", "v": "10,4k"}, {"src": "media/ig_t10.jpg?v=12111703", "v": "14,6k"}, {"src": "media/ig_t11.jpg?v=12111703", "v": "2 533"}];
+var SOCIAL_IMGS = ["media/selina-1.jpg?v=12111710", "media/kanha-1.jpg?v=12111710", "media/lexus-1.jpg?v=12111710", "media/scape-1.jpg?v=12111710", "media/cretya-1.jpg?v=12111710", "media/minimes-1.jpg?v=12111710", "media/okuta-0.jpg?v=12111710", "media/cavaliers-0.jpg?v=12111710", "media/majorelle-0.jpg?v=12111710", "media/atlas-0.jpg?v=12111710", "media/seaesta-0.jpg?v=12111710", "media/bleumathis-0.jpg?v=12111710", "media/aquabella-0.jpg?v=12111710", "media/ouzoud-0.jpg?v=12111710", "media/riad-0.jpg?v=12111710"];
+var TK_TILES = [{"src": "media/tk_t00.jpg?v=12111710", "v": "18,6k"}, {"src": "media/tk_t01.jpg?v=12111710", "v": "5 042"}, {"src": "media/tk_t02.jpg?v=12111710", "v": "967"}, {"src": "media/tk_t03.jpg?v=12111710", "v": "3 060"}, {"src": "media/tk_t04.jpg?v=12111710", "v": "873"}, {"src": "media/tk_t05.jpg?v=12111710", "v": "792"}, {"src": "media/tk_t06.jpg?v=12111710", "v": "801"}, {"src": "media/tk_t07.jpg?v=12111710", "v": "936"}, {"src": "media/tk_t08.jpg?v=12111710", "v": "49,9k"}, {"src": "media/tk_t09.jpg?v=12111710", "v": "1 557"}, {"src": "media/tk_t10.jpg?v=12111710", "v": "4 696"}, {"src": "media/tk_t11.jpg?v=12111710", "v": "1 462"}];
+var IG_TILES = [{"src": "media/ig_t0.jpg?v=12111710", "v": "17,6k"}, {"src": "media/ig_t1.jpg?v=12111710", "v": "2 328"}, {"src": "media/ig_t2.jpg?v=12111710", "v": "11,4k"}, {"src": "media/ig_t3.jpg?v=12111710", "v": "2 911"}, {"src": "media/ig_t4.jpg?v=12111710", "v": "597"}, {"src": "media/ig_t5.jpg?v=12111710", "v": "15,9k"}, {"src": "media/ig_t6.jpg?v=12111710", "v": "14,3k"}, {"src": "media/ig_t7.jpg?v=12111710", "v": "1 333"}, {"src": "media/ig_t8.jpg?v=12111710", "v": "20,2k"}, {"src": "media/ig_t9.jpg?v=12111710", "v": "10,4k"}, {"src": "media/ig_t10.jpg?v=12111710", "v": "14,6k"}, {"src": "media/ig_t11.jpg?v=12111710", "v": "2 533"}];
 var EXPS = [
   ['Nuit dans le désert', 'selina'], ['Snorkeling avec les raies manta', 'kanha'], ['Balade à cheval', 'cavaliers'], ['Balade à dos de dromadaire', 'dromadaire'],
   ['Spa L\u2019Occitane', 'minimes'], ['Spa au château', 'begude'], ['Buggy dans la palmeraie', 'wlm'], ['Baignade aux cascades', 'ouzoud'], ['Croisière à Komodo', 'kanha'],
@@ -2356,7 +2386,7 @@ var EXPS = [
 ];
 var EXP_BG = ['#D9BF98', '#E5D7BF', '#F2D9A6', '#E3CFAE', '#EBDFCF', '#F6C9B4'];
 var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['impact', 'Pourquoi moi'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
-var PORTRAIT = "media/portrait.jpg?v=12111703";
+var PORTRAIT = "media/portrait.jpg?v=12111710";
 
 class Component extends DCLogic {
   constructor(props) {
@@ -2545,24 +2575,42 @@ class Component extends DCLogic {
       // on évite qu'un même lieu soit collé à côté ou au-dessus d'une photo du même lieu
       var W = (typeof window !== 'undefined' ? window.innerWidth : 1366), inner = Math.min(1240, W) - 48;
       var pc = W <= 700 ? 3 : Math.max(2, Math.floor((inner + 14) / 224)), vc = W <= 700 ? 2 : Math.max(2, Math.floor((inner + 16) / 216));
-      var mixL = function (lists, cols) {
+      // voisins réels dans la mosaïque (placement « dense » simulé, mêmes règles que le CSS)
+      var mosaicNb = function (count) {
+        var mob = W <= 760, C = mob ? 3 : 6, grid = {}, pos = [];
+        var free = function (c, r, w, h) { if (c + w > C) return false; for (var y = r; y < r + h; y++) for (var x = c; x < c + w; x++) if (grid[x + ',' + y]) return false; return true; };
+        for (var k = 1; k <= count; k++) {
+          var w = 1, h = 2, fixC = -1;
+          if (mob ? (k % 6 === 1) : (k % 9 === 1)) { w = 2; h = 4; }
+          if (!mob && k % 18 === 10) { w = 2; h = 4; fixC = 4; }
+          var placed = null;
+          for (var r = 0; !placed && r < 999; r++) for (var c = (fixC >= 0 ? fixC : 0); c <= (fixC >= 0 ? fixC : C - w); c++) if (free(c, r, w, h)) { placed = [c, r]; break; }
+          var cells = [];
+          for (var y = placed[1]; y < placed[1] + h; y++) for (var x = placed[0]; x < placed[0] + w; x++) { grid[x + ',' + y] = k; cells.push([x, y]); }
+          pos.push(cells);
+        }
+        var touch = function (a, b) { return a.some(function (p) { return b.some(function (q) { return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) === 1; }); }); };
+        return pos.map(function (cells, i) { var r = []; for (var j = 0; j < i; j++) if (touch(cells, pos[j])) r.push(j); return r; });
+      };
+      var mixL = function (lists, cols, nbs) {
         var q = lists.map(function (l, i) { return { i: i, items: l.slice() }; }).filter(function (x) { return x.items.length; });
         var out = [], who = [];
         while (q.some(function (x) { return x.items.length; })) {
-          var n = out.length, bad = [who[n - 1], who[n - cols], who[n - cols - 1], who[n - cols + 1]];
+          var n = out.length, bad = nbs ? (nbs[n] || []).map(function (k) { return who[k]; }) : [who[n - 1], who[n - cols], who[n - cols - 1], who[n - cols + 1]];
           var cand = q.filter(function (x) { return x.items.length; }).sort(function (a, b) { return b.items.length - a.items.length; });
-          var meN = [n - 1, n - cols].filter(function (k) { return k >= 0 && (k !== n - 1 || n % cols !== 0) && out[k] && out[k].me; }).length > 0;
+          var meN = (nbs ? (nbs[n] || []) : [n - 1, n - cols].filter(function (k) { return k >= 0 && (k !== n - 1 || n % cols !== 0); })).filter(function (k) { return out[k] && out[k].me; }).length > 0;
           var okMe = function (x) { return !(meN && x.items[0].me); };
-          var pick = cand.filter(function (x) { return bad.indexOf(x.i) < 0 && okMe(x); })[0] || cand.filter(function (x) { return bad.indexOf(x.i) < 0; })[0] || cand.filter(function (x) { return x.i !== who[n - 1] && okMe(x); })[0] || cand.filter(function (x) { return x.i !== who[n - 1]; })[0] || cand[0];
+          var pick = cand.filter(function (x) { return bad.indexOf(x.i) < 0 && okMe(x); })[0] || cand.filter(function (x) { return okMe(x) && x.i !== who[n - 1]; })[0] || cand.filter(function (x) { return bad.indexOf(x.i) < 0; })[0] || cand.filter(function (x) { return x.i !== who[n - 1] && okMe(x); })[0] || cand.filter(function (x) { return x.i !== who[n - 1]; })[0] || cand[0];
           out.push(pick.items.shift()); who.push(pick.i);
         }
         return out;
       };
-      var photos = mixL(pl, pc), videos = mixL(vl, vc);
+      var _np = pl.reduce(function (a, l) { return a + l.length; }, 0);
+      var photos = mixL(pl, pc, mosaicNb(_np)), videos = mixL(vl, vc);
       // les vidéos « en plus » à la fin, intercalées pour varier
       var mk = function (isP, all) {
         var key = g + (isP ? '-p' : '-v'), open = s.tab !== 'all' || !!s.more[key];
-        var lim = isP ? pc * 2 : (W <= 700 ? 4 : vc);
+        var lim = isP ? (W <= 700 ? 6 : 9) : (W <= 700 ? 4 : vc);
         var items = open ? all : all.slice(0, lim);
         return { isPhotos: isP, isVideos: !isP, title: isP ? 'Photos' : 'Vidéos', count: all.length, items: items,
           hasMore: !open && all.length > lim, hasLess: s.tab === 'all' && !!s.more[key] && all.length > lim, total: '(' + all.length + ')',
