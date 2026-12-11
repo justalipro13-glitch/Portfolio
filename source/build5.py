@@ -387,12 +387,14 @@ open("project/Main.dc.html", "w").write(h)
 # --- Accroche sur une seule ligne, le mot qui change prend juste sa place (pas de trou) ---
 h = open("project/Main.dc.html").read()
 h = h.replace('</style>', '.iline{flex-wrap:nowrap!important;white-space:nowrap;font-size:clamp(17px,4.6vw,54px)!important}'
-  '.iline .hwords{display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:var(--hw,auto);overflow-x:clip;overflow-y:visible;padding:0 .08em;transition:width .55s cubic-bezier(.4,0,.2,1)}'
-  '.iline .hwords .word{white-space:nowrap;padding:.12em .34em .2em .42em}.iline .hwords{margin:-.12em -.3em -.2em -.36em}</style>', 1)
+  '.iline .hwords{display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:start;width:var(--hw,auto);overflow-x:clip;overflow-y:visible;padding:0 .08em;transition:width .3s cubic-bezier(.4,0,.2,1)}'
+  '.iline .hwords .word{transition-duration:.3s!important}.iline{display:inline-flex!important;justify-content:flex-start!important;width:var(--ilw,auto);max-width:none}.iline>*{flex:none!important}.introwrap{text-align:center}.iline .hwords .word{transition:opacity .22s ease,transform .45s ease!important;white-space:nowrap;padding:.12em .34em .2em .42em}.iline .hwords{margin:-.12em -.3em -.2em -.36em}</style>', 1)
 open("project/Main.dc.html", "w").write(h)
 open("project/intro.html", "a").write("""<script>(function(){function fit(){var hw=document.querySelectorAll('.iline .hwords');for(var i=0;i<hw.length;i++){var ws=hw[i].querySelectorAll('.word'),best=null,bo=-1;
 for(var j=0;j<ws.length;j++){var o=parseFloat(ws[j].style.opacity||getComputedStyle(ws[j]).opacity);if(o>bo){bo=o;best=ws[j];}}
-if(best){var r=best.offsetWidth;if(r&&window.__hw!==r){window.__hw=r;document.documentElement.style.setProperty('--hw',(r+2)+'px');}}}}
+if(best){var r=best.offsetWidth;if(r&&window.__hw!==r){window.__hw=r;document.documentElement.style.setProperty('--hw',(r+2)+'px');}
+var L=hw[i].parentNode,mx=0;for(var j=0;j<ws.length;j++)mx=Math.max(mx,ws[j].offsetWidth);var g=parseFloat(getComputedStyle(L).columnGap)||0,ml=parseFloat(getComputedStyle(hw[i]).marginLeft)||0,mr=parseFloat(getComputedStyle(hw[i]).marginRight)||0;
+var tot=Math.ceil(L.children[0].offsetWidth+L.children[2].offsetWidth+mx+2+ml+mr+2*g)+2;if(window.__ilw!==tot){window.__ilw=tot;document.documentElement.style.setProperty('--ilw',tot+'px');}}}}
 setInterval(fit,150);addEventListener('resize',fit);})();</script>
 """)
 # --- Mosaïques : pas de grande photo en toute fin de liste (sinon trou) ---
