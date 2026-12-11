@@ -11,7 +11,7 @@ places = []
 for p in PLACES:
     places.append(dict(id=p["id"], cat=p["cat"], name=p["name"], handle=p["handle"], where=p["where"], line=p["line"], vlog=p.get("vlog", ""), vlogDur=p.get("vlogDur", ""),
                        img=[u(i) for i in p["img"]], imgMe=[i in ME for i in p["img"]],
-                       vid=[dict(src=u("v:" + v), poster=u("p:" + v), me=("V:" + v) in ME, sound=v in ("begude-entier", "aizu-vlog", "minimes-0", "e08")) for v in p["vid"]]))
+                       vid=[dict(src=u("v:" + v), poster=u("p:" + v), me=("V:" + v) in ME, sound=True) for v in p["vid"]]))
 from places import SHOOTS, EXTRAS
 for sp in SHOOTS:
     places.append(dict(id=sp["id"], cat="modele", shootCat=sp["shootCat"], name=sp["name"], handle=sp["handle"], where=sp["where"], line=sp["line"], vlog="", vlogDur="",
