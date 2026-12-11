@@ -63,6 +63,7 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 
 - **Modèle photo** : la photo du bar (m36) est la 1re (en grand) de « Hôtels & bars » ; NUNO (T-shirt keffieh, m40) passe avant Olfazeta pour être la 1re (en grand) de « Marques & produits » (choix d'Alicia).
 - **Ouverture toujours en haut** : le navigateur ne garde plus la position de défilement au rechargement (scrollRestoration manual + retour en haut, dans intro3.py), sauf si l'adresse contient un #.
+- **Accroche « Je fais vivre vos … à travers mon regard. »** : sur une seule ligne ; la place du mot qui change s'ajuste à sa largeur (variable --hw sur <html>, mesurée dans project/intro.html) pour éviter les trous.
 - **Soleil du menu** : dessin fin (cercle + 16 rayons fins, doré #D4A55A), fin de build5.py — Alicia trouvait l'ancien trop « emoji ».
 - **Animation d'ouverture v3** (11 déc. 2026, `source/intro3.py`, appelée dans build5.py) : galerie de souvenirs — 3 rangées de polaroïds (photos de `GALLERY` avec le nom du lieu) qui défilent en fond, teinte un peu rétro + grain, « Alicia Bedu » écrit à la main au centre ; ~6 s, « Toucher pour entrer ». Alicia n'aimait pas les gros zooms sur les photos de la v2.
 

@@ -384,3 +384,14 @@ open("project/Main.dc.html", "w").write(h)
 h = open("project/Main.dc.html").read()
 h = h.replace('</style>', '#modele [role="tablist"]{display:none!important}#modele .mgrid{margin-top:8px}#modele p:has(> span.serif:empty){display:none}</style>', 1)
 open("project/Main.dc.html", "w").write(h)
+# --- Accroche sur une seule ligne, le mot qui change prend juste sa place (pas de trou) ---
+h = open("project/Main.dc.html").read()
+h = h.replace('</style>', '.iline{flex-wrap:nowrap!important;white-space:nowrap;font-size:clamp(17px,4.6vw,54px)!important}'
+  '.iline .hwords{display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:var(--hw,auto);overflow-x:clip;overflow-y:visible;padding:0 .08em;transition:width .55s cubic-bezier(.4,0,.2,1)}'
+  '.iline .hwords .word{white-space:nowrap}</style>', 1)
+open("project/Main.dc.html", "w").write(h)
+open("project/intro.html", "a").write("""<script>(function(){function fit(){var hw=document.querySelectorAll('.iline .hwords');for(var i=0;i<hw.length;i++){var ws=hw[i].querySelectorAll('.word'),best=null,bo=-1;
+for(var j=0;j<ws.length;j++){var o=parseFloat(ws[j].style.opacity||getComputedStyle(ws[j]).opacity);if(o>bo){bo=o;best=ws[j];}}
+if(best){var r=best.offsetWidth;if(r&&window.__hw!==r){window.__hw=r;document.documentElement.style.setProperty('--hw',(r+2)+'px');}}}}
+setInterval(fit,150);addEventListener('resize',fit);})();</script>
+""")

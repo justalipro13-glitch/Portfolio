@@ -50,3 +50,7 @@ for(var i=0;i<els.length;i++){var el=els[i],s=S(el),tr=el.firstElementChild;if(!
  if(Math.abs(el.scrollLeft-s.pos)>=1||now>s.hold){el.scrollLeft=s.pos;s.mine=el.scrollLeft;}}
 requestAnimationFrame(tick);}
 requestAnimationFrame(tick);})();</script>
+<script>(function(){function fit(){var hw=document.querySelectorAll('.iline .hwords');for(var i=0;i<hw.length;i++){var ws=hw[i].querySelectorAll('.word'),best=null,bo=-1;
+for(var j=0;j<ws.length;j++){var o=parseFloat(ws[j].style.opacity||getComputedStyle(ws[j]).opacity);if(o>bo){bo=o;best=ws[j];}}
+if(best){var r=best.offsetWidth;if(r&&window.__hw!==r){window.__hw=r;document.documentElement.style.setProperty('--hw',(r+2)+'px');}}}}
+setInterval(fit,150);addEventListener('resize',fit);})();</script>
