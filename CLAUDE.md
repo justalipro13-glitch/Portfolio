@@ -31,8 +31,8 @@ git add -A && git commit -m "…" && git push
 
 Ajouter une nouvelle photo/vidéo : la mettre dans `source/assets/`, créer un identifiant hexadécimal de 32 caractères,
 ajouter `clé identifiant` à la fin de `ids.txt` et `"identifiant": "assets/fichier.jpg"` dans `blobmap.json`,
-puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fmt yuv420p`), sans son sauf les vlogs,
-`ffmpeg -i in.mov -t 30 -vf scale=540:-2,fps=30 -c:v libx264 -preset veryfast -crf 28 -pix_fmt yuv420p -an -movflags +faststart out.mp4`
+puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fmt yuv420p`), **avec le son** (`-c:a aac -b:a 128k`) pour les montages,
+`ffmpeg -i in.mov -t 30 -vf scale=540:-2,fps=30 -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out.mp4`
 + une image d'aperçu `.jpg`.
 
 ## Décisions prises avec Alicia (à respecter)
@@ -42,8 +42,8 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 - Photos mélangées : jamais deux photos du même lieu côte à côte ou l'une au-dessus de l'autre, et jamais deux photos d'Alicia collées.
 - Sélection affichée (2 rangées de photos, 1 de vidéos) + bouton « Voir tout (N) » ; un onglet de catégorie montre tout.
 - **Modèle photo** : regroupé par style (Hôtels & bars, Beauté & bien-être, Marques & produits, Sport & lifestyle, Mode & éditorial), sans titres de shooting. Marques : Tennis Club Queirel, Olfazeta, NUNO Signature, NSK Consult Cars, Hôtel Aquabella, DivaGlam.
-- **Uniquement des vidéos montées** (déc. 2026) : toutes les vidéos brutes ont été retirées (bloc en fin de `places.py`). Vidéos montées e01 à e11 + vlogs + Minimes (kanha-0, bateau vu du ciel, retiré à sa demande). Ne jamais remettre de vidéo brute. Les vidéos ne sont **plus rangées par catégorie** : toutes réunies dans un bloc « Mes vidéos » à la fin des Expériences (onglet dédié), les catégories ne montrent que les photos (choix d'Alicia : pas assez de vidéos pour l'instant).
-- Vidéos **muettes**, sauf les vlogs (Château de la Bégude, Aizu), la vidéo musicale des Minimes et la vidéo Street food Kuala Lumpur (e08). **Pas de musique ajoutée** (droits d'auteur).
+- **Uniquement des vidéos montées** (déc. 2026) : toutes les vidéos brutes ont été retirées (bloc en fin de `places.py`). Vidéos montées e01 à e12 (e12 = montage Sezame / Couvent des Minimes) + vlogs + Minimes (kanha-0, bateau vu du ciel, retiré à sa demande). Ne jamais remettre de vidéo brute. Les vidéos ne sont **plus rangées par catégorie** : toutes réunies dans un bloc « Mes vidéos » à la fin des Expériences (onglet dédié), les catégories ne montrent que les photos (choix d'Alicia : pas assez de vidéos pour l'instant).
+- **Son** : toutes les vidéos se lisent **avec le son** quand on les ouvre en grand (`sound=True` dans build.py) ; les montages sont encodés avec l'audio (AAC). Seul « Welcome to Morocco » (e06) est encore sans son (fichier d'origine pas encore reçu). Les aperçus en lecture automatique restent muets (Safari). **Pas de musique ajoutée** par nous (droits d'auteur).
 - Section **« Vlogs voix off » supprimée** (déc. 2026, fin de `build3.py`) : les vlogs restent visibles dans « Mes vidéos ».
 - Mentions légales : **pas de SIRET ni d'adresse**, **pas de mention de la loi influenceurs 2023** (choix d'Alicia).
 - Fond Ali Travel : photo coucher de soleil Komodo (retournée en miroir). Ombres de palmiers en fond, coupées seulement par les bords de l'écran.

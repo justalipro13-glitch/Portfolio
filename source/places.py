@@ -154,7 +154,7 @@ for _p in PLACES:
 _KEEP = {"begude-entier", "aizu-vlog", "minimes-0"}  # kanha-0 (bateau vu du ciel) retiré à la demande d'Alicia
 for _p in PLACES:
     _p['vid'] = [v for v in _p['vid'] if v in _KEEP]
-_ADD = {"begude": ["e01"], "rothschild": ["e02"], "lexus": ["e03"], "kanha": ["e07", "e11"], "scape": ["e10"]}
+_ADD = {"begude": ["e01"], "rothschild": ["e02"], "lexus": ["e03"], "kanha": ["e07", "e11"], "scape": ["e10"], "minimes": ["e12"]}
 for _p in PLACES:
     _p['vid'] += _ADD.get(_p['id'], [])
 PLACES.append(dict(id="recap-asie", cat="activites", name="Récap Asie", handle="", where="Asie", line="", img=[], vid=["e04"]))
@@ -166,4 +166,4 @@ PLACES.append(dict(id="recap-indonesie", cat="activites", name="You and me, Indo
 PLACES = [_p for _p in PLACES if _p['img'] or _p['vid']]
 EXTRAS = {}
 HERO = ["e10", "minimes-0", "e03"]
-ME |= set("V:e05 V:e06 V:e07 V:e08 V:e09 V:e11".split())
+ME |= set("V:e05 V:e06 V:e07 V:e08 V:e09 V:e11 V:e12".split())
