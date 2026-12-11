@@ -364,7 +364,23 @@ section[aria-label="Mes chiffres"]{padding:30px 0 40px!important;background:#F4E
 
 #contact a.clink[href*="instagram.com"],#contact a.clink[href*="tiktok.com"]{display:none!important}
 .pbn{white-space:nowrap}
-.ptile::after,.reel::after{display:none!important;content:none!important}html.intro-on .hmedia img{animation-play-state:paused}.dipcard{cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}.dipcard:hover{transform:translateY(-3px)}.dipsee{display:inline-block;margin-top:6px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7B2D3B}</style>
+.ptile::after,.reel::after{display:none!important;content:none!important}html.intro-on .hmedia img{animation-play-state:paused}.dipcard{cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}.dipcard:hover{transform:translateY(-3px)}.dipsee{display:inline-block;margin-top:6px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7B2D3B}
+.g3rows{gap:14px;padding:8px 0}
+.g3rows .gmarq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.g3rows .gmarq::-webkit-scrollbar{display:none}
+.g3rows .gmarq.drag{cursor:grabbing}
+.g3rows .gtrack{animation:none!important;align-items:center;gap:14px;padding:4px 0}
+.g3rows .gitem,.g3rows .gitem:nth-child(n){width:clamp(150px,14vw,200px);aspect-ratio:4/5;border-radius:14px;box-shadow:0 18px 34px -22px rgba(60,30,24,.55)}
+.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){width:clamp(190px,19vw,270px);aspect-ratio:3/2}
+.g3rows .g2 .gtrack{padding-left:60px}
+.g3rows .gitem img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.g3rows .gitem span{font-size:15px}
+.ghint{display:flex;align-items:center;justify-content:center;gap:10px}
+.gswipe{display:inline-block;width:26px;height:2px;border-radius:2px;background:var(--wine);position:relative;overflow:hidden;opacity:.8}
+.gswipe::after{content:"";position:absolute;inset:0;background:#F4EEE6;animation:gsw 1.8s ease-in-out infinite}
+@keyframes gsw{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (max-width:760px){.g3rows{gap:10px}.g3rows .gitem,.g3rows .gitem:nth-child(n){width:124px;border-radius:12px}.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){width:168px}.g3rows .g2 .gtrack{padding-left:40px}.g3rows .gtrack{gap:10px}}
+</style>
 </helmet>
 
 <div id="top" style="position: relative; overflow-x: clip; background: #F5EFE6">
@@ -497,7 +513,7 @@ I live my life</a>
 <p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #7B2D3B">Galerie</p>
 <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04">Un aperçu de mon <em style="color: #7B2D3B">univers</em></h2>
 </div>
-<div class="gfilm"><div class="gmarq gleft"><div class="gtrack"><sc-for list="{{galA}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy"><span>{{g.label}}</span></button></sc-for></div></div><div class="gmarq gright"><div class="gtrack"><sc-for list="{{galB}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy"><span>{{g.label}}</span></button></sc-for></div></div></div><p class="ghint">Cliquez sur une photo pour l'agrandir</p>
+<div class="gfilm g3rows"><div class="gmarq g1" data-gspeed="26"><div class="gtrack"><sc-for list="{{galA}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div><div class="gmarq g2" data-gspeed="-20"><div class="gtrack"><sc-for list="{{galB}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div><div class="gmarq g3" data-gspeed="32"><div class="gtrack"><sc-for list="{{galC}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div></div><p class="ghint">Faites glisser · touchez une photo pour l'agrandir</p>
 </div>
 </section>
 
@@ -912,6 +928,7 @@ I live my life</a>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
 var I18N_EN = {
+"Faites glisser · touchez une photo pour l'agrandir": "Swipe · tap a photo to enlarge",
 "Depuis toute petite, la photo fait partie de ma vie. Je suis devenue modèle photo, d'abord par passion, puis pour des marques et des projets professionnels. Aujourd'hui, je mets cette expérience au service des lieux que je découvre.": "Photography has been part of my life since I was a little girl. I became a photo model, first out of passion, then for brands and professional projects. Today, I put that experience to work for the places I discover.",
 "En voyage, je réunis mes deux passions : poser et raconter. Hôtels, spas, restaurants, activités… Je vis chaque expérience pleinement, puis je la fais vivre à travers mes photos et mes vidéos. Je montre ce qu'on ressent vraiment en arrivant chez vous : la chambre, la vue, le service, les détails qui donnent envie de réserver.": "When I travel, I bring my two passions together: posing and storytelling. Hotels, spas, restaurants, activities… I live every experience to the full, then bring it to life through my photos and videos. I show what it really feels like to arrive at your place: the room, the view, the service, the details that make people want to book.",
 "Ma force, c'est la sincérité. Je montre l'expérience telle que je l'ai vécue, sans en faire trop. C'est pour ça que ma communauté me fait confiance, et que mes contenus donnent envie de vivre la même chose.": "My strength is sincerity. I show the experience exactly as I lived it, without overdoing it. That's why my community trusts me, and why my content makes people want to live the same thing.",
@@ -2838,8 +2855,9 @@ class Component extends DCLogic {
       groups: groups, shoots: shoots, mtabs: mtabs, mPhotos: mPhotos, mGroups: mGroups, shootCats: shoots.map(function (p) { return p.shootCat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }), gallery: gallery, marquee: marquee, hero: hero,
       lang: langVals,
       portrait: PORTRAIT, heroBg: HEROBG, setHeroBg: self.heroBgRef,
-      galA: (function () { var g = gallery.filter(function (x, i) { return i % 2 === 0; }); return g.concat(g); })(),
-      galB: (function () { var g = gallery.filter(function (x, i) { return i % 2 === 1; }); return g.concat(g); })(),
+      galA: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 0; }); return g.concat(g, g, g); })(),
+      galB: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 1; }); return g.concat(g, g, g); })(),
+      galC: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 2; }); return g.concat(g, g, g); })(),
       exps: (function () { var cnt = {}, by = {}; PLACES.forEach(function (p) { by[p.id] = p; });
         return EXPS.map(function (e, i) { var p = by[e[1]], k = cnt[e[1]] = (cnt[e[1]] === undefined ? 0 : cnt[e[1]] + 1), n = p && p.img.length ? k % p.img.length : 0;
           return { label: e[0], bg: EXP_BG[i % EXP_BG.length], delay: (-(i * 0.7) % 5) + 's', num: (i < 9 ? '0' : '') + (i + 1), src: p && p.img.length ? p.img[n] : '', open: function () { self.openPlace(e[1], n); } }; }); })(),

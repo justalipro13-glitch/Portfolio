@@ -311,3 +311,52 @@ DIP_HTML = ('<div id="dipm" aria-hidden="true" role="dialog" aria-label="Mon dip
   'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("on"))close();'
   'if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-dip]")){e.preventDefault();open();}});})();</script>\n')
 open("project/intro.html", "a").write(DIP_HTML)
+# --- Galerie : 3 bandes qui défilent seules ET qu'on peut faire glisser (11 déc. 2026) ---
+h = open("project/Main.dc.html").read()
+_a = h.index('<div class="gfilm">'); _b = h.index('</p>', h.index('<p class="ghint">', _a)) + 4
+def _row2(lst, cls):
+    return ('<div class="gmarq ' + cls + '" data-gspeed="' + {'g1': '26', 'g2': '-20', 'g3': '32'}[cls] + '"><div class="gtrack">'
+            '<sc-for list="{{' + lst + '}}" as="g" hint-placeholder-count="10">'
+            '<button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy" draggable="false"><span>{{g.label}}</span></button>'
+            '</sc-for></div></div>')
+h = h[:_a] + ('<div class="gfilm g3rows">' + _row2('galA', 'g1') + _row2('galB', 'g2') + _row2('galC', 'g3') +
+              '</div><p class="ghint">Faites glisser · touchez une photo pour l\'agrandir</p>') + h[_b:]
+_g3 = """
+.g3rows{gap:14px;padding:8px 0}
+.g3rows .gmarq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.g3rows .gmarq::-webkit-scrollbar{display:none}
+.g3rows .gmarq.drag{cursor:grabbing}
+.g3rows .gtrack{animation:none!important;align-items:center;gap:14px;padding:4px 0}
+.g3rows .gitem,.g3rows .gitem:nth-child(n){width:clamp(150px,14vw,200px);aspect-ratio:4/5;border-radius:14px;box-shadow:0 18px 34px -22px rgba(60,30,24,.55)}
+.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){width:clamp(190px,19vw,270px);aspect-ratio:3/2}
+.g3rows .g2 .gtrack{padding-left:60px}
+.g3rows .gitem img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.g3rows .gitem span{font-size:15px}
+.ghint{display:flex;align-items:center;justify-content:center;gap:10px}
+.gswipe{display:inline-block;width:26px;height:2px;border-radius:2px;background:var(--wine);position:relative;overflow:hidden;opacity:.8}
+.gswipe::after{content:"";position:absolute;inset:0;background:#F4EEE6;animation:gsw 1.8s ease-in-out infinite}
+@keyframes gsw{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (max-width:760px){.g3rows{gap:10px}.g3rows .gitem,.g3rows .gitem:nth-child(n){width:124px;border-radius:12px}.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){width:168px}.g3rows .g2 .gtrack{padding-left:40px}.g3rows .gtrack{gap:10px}}
+"""
+h = h.replace('</style>', _g3 + '</style>', 1)
+open("project/Main.dc.html", "w").write(h)
+open("project/intro.html", "a").write("""<script>(function(){
+var st=new WeakMap(),last=performance.now(),RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function S(el){var s=st.get(el);if(!s){s={pos:-1,hold:0,mine:-1};st.set(el,s);
+ var hold=function(){s.hold=performance.now()+2200;};
+ el.addEventListener("touchstart",hold,{passive:true});el.addEventListener("touchmove",hold,{passive:true});el.addEventListener("wheel",hold,{passive:true});
+ el.addEventListener("scroll",function(){if(Math.abs(el.scrollLeft-s.mine)>2){s.pos=el.scrollLeft;hold();}},{passive:true});
+ var down=null;
+ el.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down={x:e.clientX,l:el.scrollLeft,m:false};hold();});
+ window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-down.x;if(Math.abs(dx)>6){down.m=true;el.classList.add("drag");}if(down.m){el.scrollLeft=down.l-dx;s.pos=el.scrollLeft;s.mine=el.scrollLeft;hold();}});
+ window.addEventListener("pointerup",function(){if(!down)return;var m=down.m;down=null;el.classList.remove("drag");if(m){window.__ringDragged=true;setTimeout(function(){window.__ringDragged=false;},60);}});
+}return s;}
+function tick(now){var dt=Math.min(64,now-last);last=now;var els=document.querySelectorAll(".g3rows .gmarq");
+for(var i=0;i<els.length;i++){var el=els[i],s=S(el),tr=el.firstElementChild;if(!tr)continue;var W=tr.scrollWidth/4;if(W<50)continue;
+ if(s.pos<0)s.pos=el.scrollLeft||W;
+ if(!RM&&now>s.hold)s.pos+=(+el.getAttribute("data-gspeed")||25)*dt/1000;
+ if(s.pos<W*.5)s.pos+=W;if(s.pos>W*2.5)s.pos-=W;
+ if(Math.abs(el.scrollLeft-s.pos)>=1||now>s.hold){el.scrollLeft=s.pos;s.mine=el.scrollLeft;}}
+requestAnimationFrame(tick);}
+requestAnimationFrame(tick);})();</script>
+""")

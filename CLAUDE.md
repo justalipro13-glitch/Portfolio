@@ -58,6 +58,8 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 
 - **Texte « Qui suis-je »** réécrit avec Alicia le 11 déc. 2026 (fin de build5.py, traductions dans p_i18n.js). **Diplôme** : la carte « Certifiée en community management » est cliquable (`data-dip`) et ouvre le diplôme (media/diplome-cm.jpg, mis en paysage) avec un effet de papier qui se défroisse (code dans project/intro.html, écrit par build5.py).
 
+- **Aperçu de mon univers** (11 déc. 2026) : **3 bandes** de photos (galA/galB/galC dans p_script.js, chaque série répétée 4 fois) qui défilent toutes seules ET qu'on peut faire glisser au doigt / à la souris ; le défilement auto reprend 2 s après. Code du mouvement dans project/intro.html (écrit par build5.py), styles `.g3rows`.
+
 ## Leçons techniques (Safari / iPhone)
 
 - Safari bloque si trop de `<video>` sont chargées en même temps : les vignettes vidéo des grilles sont des **images** ; la vidéo ne se charge qu'à l'ouverture.
