@@ -21,7 +21,7 @@ h = h[:_ts] + '<section class="introsec" aria-label="Accroche"><div class="intro
 # --- contact : bandeau de photos (comme « Let's create together ») ---
 _c = h.index('<section id="contact"'); _sun = h.index('<div class="sun"', _c); _sune = h.index('</div>', _sun) + 6
 if 'class="cstrip"' not in h:
-    h = h[:_sune] + '\n<div class="cstrip" aria-hidden="true"><sc-for list="{{gallery}}" as="g" hint-placeholder-count="6"><img src="{{g.src}}" alt="" loading="lazy"></sc-for></div>' + h[_sune:]
+    h = h[:_sune] + '\n<div class="cstrip" aria-hidden="true"><sc-for list="{{cstrip}}" as="g" hint-placeholder-count="6"><img src="{{g.src}}" alt="" loading="lazy"></sc-for></div>' + h[_sune:]
 CSS = """
 /* --- build5 : direction artistique des références --- */
 :root{--wine:#7B2D3B;--wine-dark:#3E1A21}

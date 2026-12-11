@@ -380,6 +380,7 @@ class Component extends DCLogic {
       openMentions: function () { self.setState({ legal: 'm' }); }, openPrivacy: function () { self.setState({ legal: 'p' }); }, openRights: function () { self.setState({ legal: 'r' }); }, closeLegal: function () { self.setState({ legal: '' }); },
       groups: groups, shoots: shoots, mtabs: mtabs, mPhotos: mPhotos, mGroups: mGroups, shootCats: shoots.map(function (p) { return p.shootCat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }), gallery: gallery, marquee: marquee, hero: hero,
       portrait: PORTRAIT, heroBg: HEROBG, setHeroBg: self.heroBgRef,
+      cstrip: [0, 1, 2, 3, 5, 9].map(function (i) { return gallery[i]; }).filter(Boolean),
       galA: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 0; }); return g.concat(g, g, g); })(),
       galB: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 1; }); return g.concat(g, g, g); })(),
       galC: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 2; }); return g.concat(g, g, g); })(),

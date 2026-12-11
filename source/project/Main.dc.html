@@ -785,7 +785,7 @@ I live my life</a>
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
 <div class="reveal" style="position: relative; overflow: hidden; background: #7B2D3B; color: #FBF8F3; border-radius: 40px; padding: clamp(48px, 7vw, 96px) clamp(28px, 6vw, 80px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px">
 <div class="sun" aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #93404F; top: -260px; left: 50%; margin-left: -260px"></div>
-<div class="cstrip" aria-hidden="true"><sc-for list="{{gallery}}" as="g" hint-placeholder-count="6"><img src="{{g.src}}" alt="" loading="lazy"></sc-for></div>
+<div class="cstrip" aria-hidden="true"><sc-for list="{{cstrip}}" as="g" hint-placeholder-count="6"><img src="{{g.src}}" alt="" loading="lazy"></sc-for></div>
 
 
 <p style="position: relative; margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #EBD3B0">Contact</p>
@@ -2885,6 +2885,7 @@ class Component extends DCLogic {
       groups: groups, shoots: shoots, mtabs: mtabs, mPhotos: mPhotos, mGroups: mGroups, shootCats: shoots.map(function (p) { return p.shootCat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }), gallery: gallery, marquee: marquee, hero: hero,
       lang: langVals,
       portrait: PORTRAIT, heroBg: HEROBG, setHeroBg: self.heroBgRef,
+      cstrip: [0, 1, 2, 3, 5, 9].map(function (i) { return gallery[i]; }).filter(Boolean),
       galA: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 0; }); return g.concat(g, g, g); })(),
       galB: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 1; }); return g.concat(g, g, g); })(),
       galC: (function () { var g = gallery.filter(function (x, i) { return i % 3 === 2; }); return g.concat(g, g, g); })(),
