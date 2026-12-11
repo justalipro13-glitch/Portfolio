@@ -294,6 +294,17 @@ class Component extends DCLogic {
         g.toggle = function () { var m = Object.assign({}, self.state.more); m[key] = !m[key]; self.setState({ more: m }); };
       });
     })();
+    // Déc. 2026 : tous les shootings mélangés en une seule grille (plus de catégories, choix d'Alicia)
+    (function () {
+      var order = ['sh-aquabella', 'sh-nuno', 'sh-tennis', 'sh-beaute', 'sh-studio', 'sh-aix', 'sh-olfazeta', 'sh-bmw'];
+      var lists = order.map(function (id) { var p = shoots.filter(function (x) { return x.id === id; })[0]; return p ? p.img.map(function (u, k) { return { src: u, alt: p.name, sid: p.id, open: function () { self.openPlace(p.id, k); } }; }) : []; });
+      shoots.forEach(function (p) { if (order.indexOf(p.id) < 0) lists.push(p.img.map(function (u, k) { return { src: u, alt: p.name, sid: p.id, open: function () { self.openPlace(p.id, k); } }; })); });
+      var mixed = [], left = true;
+      while (left) { left = false; lists.forEach(function (l) { if (l.length) { var it = l.shift(); if (mixed.length && mixed[mixed.length - 1].sid === it.sid && l.length) { mixed.push(it); } else mixed.push(it); left = left || l.length > 0; } }); }
+      var W3 = (typeof window !== 'undefined' ? window.innerWidth : 1366), key = 'm-tout', open = !!s.more[key], lim = W3 <= 700 ? 12 : 18;
+      mGroups = [{ label: '', style: '', photos: open ? mixed : mixed.slice(0, lim), hasMore: !open && mixed.length > lim, hasLess: open && mixed.length > lim, total: '(' + mixed.length + ')',
+        toggle: function () { var m = Object.assign({}, self.state.more); m[key] = !m[key]; self.setState({ more: m }); } }];
+    })();
     var mPhotos = [];
     shoots.forEach(function (p) { if (s.mtab !== 'all' && p.shootCat !== s.mtab) return; p.img.forEach(function (u, k) { mPhotos.push({ src: u, alt: p.name, open: function () { self.openPlace(p.id, k); } }); }); });
 

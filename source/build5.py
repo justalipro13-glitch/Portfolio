@@ -380,3 +380,7 @@ h = h[:_s] + ('<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true
               '<circle cx="14" cy="14" r="5" stroke-width="1.1"></circle><circle cx="14" cy="14" r="2.2" fill="#D4A55A" stroke="none" opacity=".55"></circle>'
               '<g stroke-width=".9">' + _rays + '</g></svg>') + h[_e:]
 open("project/Main.dc.html", "w").write(h)
+# --- Modèle photo : plus d'onglets ni de titres de catégorie (grille unique mélangée) ---
+h = open("project/Main.dc.html").read()
+h = h.replace('</style>', '#modele [role="tablist"]{display:none!important}#modele .mgrid{margin-top:8px}#modele p:has(> span.serif:empty){display:none}</style>', 1)
+open("project/Main.dc.html", "w").write(h)
