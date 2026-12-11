@@ -88,7 +88,7 @@ _xp = ('<div class="xwrap reveal">'
  '<sc-for list="{{exps}}" as="e" hint-placeholder-count="10">'
  '<button class="xcard" onClick="{{e.open}}" aria-label="Voir : {{e.label}}"><img src="{{e.src}}" alt="" loading="lazy"><span class="xnum">{{e.num}}</span><span class="xlab">{{e.label}}</span></button>'
  '</sc-for></div></div>\n')
-h = h[:_bs] + h[_be:_moi_end] + _xp + h[_moi_end:]
+h = h[:_bs] + h[_be:]  # bloc « Ce que j'ai déjà vécu » supprimé à la demande d'Alicia
 _x = """
 .xwrap{max-width:1240px;margin:70px auto 0;padding:0 24px;position:relative;z-index:1}
 .xhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
