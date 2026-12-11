@@ -191,3 +191,63 @@ _z = """
 """
 h = h.replace('</style>', _z + '</style>', 1)
 open("project/Main.dc.html", "w").write(h)
+# --- pas de cadre intérieur sur les photos (demande d'Alicia) ---
+h = open("project/Main.dc.html").read()
+h = h.replace('</style>', '.ptile::after,.reel::after{display:none!important;content:none!important}</style>', 1)
+# l'accueil ne commence son zoom qu'après l'animation d'ouverture (raccord parfait)
+h = h.replace('</style>', 'html.intro-on .hmedia img{animation-play-state:paused}</style>', 1)
+open("project/Main.dc.html", "w").write(h)
+
+# --- Nouvelle animation d'ouverture : nom manuscrit + fenêtre photo qui s'ouvre sur l'accueil ---
+_cut = ["selina-0", "kanha-0", "cavaliers-0", "okuta-0", "aquabella-1"]
+_imgs = "".join('<img class="i2c" src="%s" alt="" style="--d: %.2fs">' % (ids[k], 0.75 + i * 0.36) for i, k in enumerate(_cut) if k in ids)
+_imgs += '<img class="i2c i2hero" src="/_blob/%s" alt="" style="--d: %.2fs">' % (HERO_ID, 0.75 + len(_cut) * 0.36)
+_name = '<span class="i2name">Alicia Bedu</span>'
+intro2 = ('<div id="intro" aria-hidden="true">'
+  '<div class="i2stage">' + _name + '<p class="i2kick">Créatrice de contenu · Voyage &amp; lifestyle</p></div>'
+  '<div class="i2win">' + _imgs + '<div class="i2shade"></div><div class="i2stage">' + _name.replace('i2name', 'i2name i2light') + '</div></div>'
+  '</div>\n'
+  '<script>(function(){var d=document.documentElement,el=document.getElementById("intro"),t;'
+  'try{if(sessionStorage.getItem("introSeen")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){return;}sessionStorage.setItem("introSeen","1");}catch(e){}'
+  'd.classList.add("intro-on");'
+  'function end(){if(d.classList.contains("intro-out"))return;clearTimeout(t);d.classList.add("intro-out");setTimeout(function(){d.classList.remove("intro-on");d.classList.remove("intro-out");},700);}'
+  't=setTimeout(end,4300);el.addEventListener("click",end);window.addEventListener("keydown",end);})();</script>\n')
+INTRO2_CSS = """<style>
+#intro{position:fixed;inset:0;z-index:9999;display:none;overflow:hidden;background:#F4EEE6;cursor:pointer}
+html.intro-on #intro{display:block}
+html.intro-on body{overflow:hidden}
+html.intro-out #intro{opacity:0;transition:opacity .65s ease}
+.i2stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.i2name{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(70px,13vw,210px);line-height:1.1;color:#7B2D3B;white-space:nowrap;padding:0 .2em;clip-path:inset(-20% 100% -20% 0);animation:i2write 1.5s .15s cubic-bezier(.45,.05,.2,1) forwards,i2fade .7s 3.05s ease forwards}
+.i2light{color:#FBF8F3;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+@keyframes i2write{to{clip-path:inset(-20% -5% -20% 0)}}
+@keyframes i2fade{to{opacity:0;transform:translateY(-18px) scale(1.04);filter:blur(6px)}}
+.i2kick{position:absolute;top:calc(50% + clamp(56px,8vw,130px));left:0;right:0;margin:0;font-family:'Oswald',sans-serif;font-size:clamp(11px,1vw,14px);letter-spacing:.32em;text-transform:uppercase;color:#7B2D3B;opacity:0;animation:i2k .9s 1.1s ease forwards,i2fade .6s 2.9s ease forwards}
+@keyframes i2k{from{opacity:0;letter-spacing:.6em}to{opacity:.85;letter-spacing:.32em}}
+.i2win{position:absolute;inset:0;clip-path:inset(50% calc(50vw - min(15vh,140px)) 50% calc(50vw - min(15vh,140px)) round 16px);animation:i2win 4.2s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes i2win{
+ 0%,12%{clip-path:inset(50% calc(50vw - min(15vh,140px)) 50% calc(50vw - min(15vh,140px)) round 16px)}
+ 30%,68%{clip-path:inset(calc(50vh - min(20vh,187px)) calc(50vw - min(15vh,140px)) calc(50vh - min(20vh,187px)) calc(50vw - min(15vh,140px)) round 16px)}
+ 100%{clip-path:inset(0 0 0 0 round 0)}}
+.i2c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0;transform:scale(1.22);animation:i2cut 2.2s var(--d) cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes i2cut{0%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1.18)}}
+.i2hero{animation:i2heroin 3s var(--d) cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes i2heroin{0%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1.12)}}
+.i2shade{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(24,18,14,.6) 0%,rgba(24,18,14,.12) 26%,rgba(24,18,14,.3) 55%,rgba(24,18,14,.82) 100%),radial-gradient(ellipse at center,rgba(24,18,14,.35),transparent 65%);animation:i2sh .9s 3.1s ease forwards}
+@keyframes i2sh{to{opacity:1}}
+@media (max-width:760px){.i2name{font-size:clamp(58px,17vw,90px)}}
+</style>
+"""
+open("project/intro.html", "w").write(INTRO2_CSS + intro2)
+# --- badges « Modèle photo » / « Passionnée de voyage » retirés du portrait (demande d'Alicia) ---
+h = open("project/Main.dc.html").read()
+for _lab in ["Modèle photo</span>", "Passionnée de voyage</span>"]:
+    _e = h.find(_lab)
+    while _e >= 0:
+        _s = h.rfind('<span class="float', 0, _e)
+        if _s >= 0 and _e - _s < 800:
+            h = h[:_s] + h[_e + len(_lab):]
+            _e = h.find(_lab, _s)
+        else:
+            _e = h.find(_lab, _e + 1)
+open("project/Main.dc.html", "w").write(h)

@@ -54,6 +54,8 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 - Mosaïque : le mélange des photos (`mosaicNb` dans p_script.js) simule la vraie disposition pour éviter deux photos d'Alicia ou du même lieu côte à côte. Si on change les règles de taille dans build4.py, changer aussi `mosaicNb`.
 - Mode 3D sans librairie (CSS + `fx3d.js`) : cartes qui s'inclinent, parallaxe des téléphones de l'accueil.
 
+- **Déc. 2026 (suite)** : cadres fins au survol retirés ; badges « Modèle photo » / « Passionnée de voyage » du portrait retirés (fin de build5.py) ; noms corrigés « Impérial Lexis » et « Clear Café Ubud ». Nouvelle **animation d'ouverture** (fin de build5.py, remplace celle de build3) : fond crème, « Alicia Bedu » écrit en script bordeaux, petite fenêtre photo qui enchaîne 5 lieux puis s'ouvre en plein écran sur la photo de l'accueil (raccord direct), ~4,3 s, une fois par visite, clic pour passer.
+
 ## Leçons techniques (Safari / iPhone)
 
 - Safari bloque si trop de `<video>` sont chargées en même temps : les vignettes vidéo des grilles sont des **images** ; la vidéo ne se charge qu'à l'ouverture.
