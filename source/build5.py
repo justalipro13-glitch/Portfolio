@@ -368,3 +368,15 @@ _s = h.rindex('<div class="reveal"', 0, _k)
 _e = h.index("</div>", _k) + len("</div>")
 h = h[:_s] + h[_e:]
 open("project/Main.dc.html", "w").write(h)
+# --- Soleil du menu plus fin et élégant (demande d'Alicia) ---
+h = open("project/Main.dc.html").read()
+_s = h.index('<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" class="spin slow">')
+_e = h.index('</svg>', _s) + 6
+import math as _m
+_rays = "".join('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f"%s></line>' % (
+    14 + 7.6 * _m.cos(a), 14 + 7.6 * _m.sin(a), 14 + (12.6 if i % 2 == 0 else 10.4) * _m.cos(a), 14 + (12.6 if i % 2 == 0 else 10.4) * _m.sin(a),
+    '' if i % 2 == 0 else ' opacity=".7"') for i in range(16) for a in [i * _m.pi / 8])
+h = h[:_s] + ('<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" class="spin slow" fill="none" stroke="#D4A55A" stroke-linecap="round">'
+              '<circle cx="14" cy="14" r="5" stroke-width="1.1"></circle><circle cx="14" cy="14" r="2.2" fill="#D4A55A" stroke="none" opacity=".55"></circle>'
+              '<g stroke-width=".9">' + _rays + '</g></svg>') + h[_e:]
+open("project/Main.dc.html", "w").write(h)
