@@ -547,8 +547,8 @@ def seg_flash(n, words, each):
 def seg_overflow(n):
     base = ["Alicia Bedu, 21 ans.", "BTS MCO en alternance.", "Recherche un emploi."]
     extra = ["Crée des sites web.", "Modèle photo, shootings payés.", "Cavalière depuis ses 3 ans.", "2 chevaux sous sa garde.",
-             "Fitness Park : vente, Insta.", "Commerciale auto, à son compte.", "Travel planner : Ali Travel.",
-             "Community manager certifiée.", "Créatrice de contenu.", "A monté son agence de com.", "Babysitting.",
+             "Fitness Park : vente, Insta.", "Commerciale auto, à son compte.",
+             "Community manager certifiée.", "A monté son agence de com.", "Babysitting.",
              "Vente d'olives au marché.", "Service traiteur.", "Biocoop.", "Le camping de ses parents.", "Stage vétérinaire."]
     t0, dt = .45, .1
     for k in range(len(extra)): emit("tick", t0 + k * dt, v=1.0); emit("tick", t0 + k * dt + .035, v=.6)
@@ -586,27 +586,18 @@ def qr_img():
     return img
 
 def seg_end(n):
-    qr = qr_img()
     for i in range(n):
         t = i / FPS
         im = bg()
         a = eout(t / .5)
-        text(im, "Alicia Bedu", "pin", 118, 130, BORD, maxw=700, wipe=ease(t / 1.0))
+        text(im, "Alicia Bedu", "pin", 118, 250, BORD, maxw=700, wipe=ease(t / 1.0))
         a = eout((t - .35) / .45)
-        yb = text(im, "CHOISISSEZ-MOI", "osw", 70, 350, INK, 600, alpha=a, dy=(1 - a) * 20)
+        yb = text(im, "CHOISISSEZ-MOI", "osw", 70, 470, INK, 600, alpha=a, dy=(1 - a) * 20)
         a = eout((t - .55) / .45)
         text(im, "pour qui je suis.", "pin", 100, yb - 28, BORD, alpha=a, dy=(1 - a) * 20)
-        a = eout((t - .85) / .5)
-        if a > 0:
-            card = Image.new("RGBA", (qr.width + P(28), qr.height + P(28)), (0, 0, 0, 0))
-            ImageDraw.Draw(card).rounded_rectangle((0, 0, card.width - 1, card.height - 1), P(16), fill=PAPER + (255,), outline=LINE + (255,), width=max(1, P(1.5)))
-            card.alpha_composite(qr, (P(14), P(14)))
-            paste(im, fade(card, a), (W - card.width) // 2, P(700) - card.height // 2 + int((1 - a) * P(20)))
-        a = eout((t - 1.0) / .5)
-        text(im, "Mon portfolio, fait par moi", "cori", 38, 862, GREY, 500, alpha=a)
         a = eout((t - 1.2) / .5)
-        text(im, "justali.pro13@gmail.com", "cor", 54, 952, INK, 600, alpha=a, dy=(1 - a) * 14)
-        text(im, "06 38 10 45 52", "cor", 54, 1017, INK, 600, alpha=a, dy=(1 - a) * 14)
+        text(im, "justali.pro13@gmail.com", "cor", 58, 800, INK, 600, alpha=a, dy=(1 - a) * 14)
+        text(im, "06 38 10 45 52", "cor", 58, 872, INK, 600, alpha=a, dy=(1 - a) * 14)
         yield im
 
 # ---------------- le scénario ----------------
@@ -620,8 +611,7 @@ SEGS = [
     Seg("hook", 10, seg_hook, xf=0),
     Seg("hero", 6, seg_hero, xf=10),
     op("op_site", "Compétences : Canva, CapCut.", "JE CRÉE DES", "sites web", 4),
-    Seg("site_ill", 4, seg_photo, ILL + "site.png", "Le soir, je conçois des sites internet.", z0=1.0, z1=1.08),
-    Seg("site", 7, seg_site),
+    Seg("site_ill", 6, seg_photo, ILL + "site.png", "Le soir, je conçois des sites internet.", "Du design aux textes : je fais tout de A à Z.", z0=1.0, z1=1.08),
     op("op_model", "Centres d'intérêt : photo.", "MODÈLE PHOTO,", "pas à pas"),
     Seg("stair", 13, seg_stair, [("m07.jpg", "Au début : des collabs, juste pour m'amuser."),
                                  ("m00.jpg", "Puis des photographes m'ont recontactée."),
@@ -645,12 +635,6 @@ SEGS = [
     Seg("auto_ill", 5, seg_photo, ILL + "auto.png", "À mon compte : pas de fixe.", "Pas de travail, pas d'argent.", z0=1.0, z1=1.08),
     Seg("auto_words", 6, seg_words, "AGENCES TRANSAKAUTO", ["PROSPECTER", "ESTIMER", "NÉGOCIER", "CONSEILLER"],
         "et surtout : la relation client", 2.75),
-    op("op_travel", "Loisirs : voyages.", "J'AI TOUJOURS TOUT", "organisé seule"),
-    Seg("travel_ill", 6, seg_photo, ILL + "travel.png", "Autour de moi, on me disait : « waouh ».", "Alors j'en ai fait un métier.", z0=1.0, z1=1.08),
-    Seg("ali", 7, seg_photo_card, ILL + "travel.png", [T("ALI", "osw", 120, CREAM, 600), T("Travel", "pin", 140, GOLD, gap=-30, at=.15),
-                                                       T("Vous partez. Je gère tout.", "cor", 60, CREAM, 600, gap=20, at=.5),
-                                                       T("Itinéraires sur mesure · hébergements · transports · activités · carnets de voyage",
-                                                         "cor", 42, CREAM, 500, gap=26, at=1.0, maxw=560)]),
     op("op_crea", "Compétences : réseaux sociaux.", "JE NE GÈRE PAS DES COMPTES, JE CRÉE DES", "univers", 4),
     Seg("diploma", 5, seg_diploma),
     Seg("stats", 4, seg_stats),
