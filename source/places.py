@@ -103,13 +103,13 @@ PORTRAIT = "portrait"
 def M(*ns): return [f"m:m{n:02d}" for n in ns]
 SHOOTS = [
  dict(id="sh-aquabella", shootCat="Hôtels & bars", name="Hôtel Aquabella", handle="", where="Aix-en-Provence",
-      line="Robe noire et gants en dentelle : le bar et l'ascenseur de l'hôtel deviennent un décor de film.", img=M(37,36,38,20,22,21,23,24)),
+      line="Robe noire et gants en dentelle : le bar et l'ascenseur de l'hôtel deviennent un décor de film.", img=M(36,37,38,20,22,21,23,24)),
  dict(id="sh-beaute", shootCat="Beauté & bien-être", name="DivaGlam", handle="", where="Beauté & bien-être",
       line="Bigoudis, pyjama rayé et tasse à cœurs : une mise en scène beauté douce, girly et naturelle.", img=M(35,32,33,34)),
- dict(id="sh-olfazeta", shootCat="Marques & produits", name="Olfazeta", handle="", where="Parfum",
-      line="Le flacon au centre de l'image, le regard et la bouche rouge pour le mettre en valeur.", img=M(25,26,27)),
  dict(id="sh-nuno", shootCat="Marques & produits", name="NUNO Signature", handle="", where="Marque de vêtements",
       line="La collection de T-shirts portée en Provence, puis dans une laverie pour un rendu plus urbain.", img=M(40,41,42,43,44,45,46,47)),
+ dict(id="sh-olfazeta", shootCat="Marques & produits", name="Olfazeta", handle="", where="Parfum",
+      line="Le flacon au centre de l'image, le regard et la bouche rouge pour le mettre en valeur.", img=M(25,26,27)),
  dict(id="sh-tennis", shootCat="Sport & lifestyle", name="Tennis Club Queirel", handle="", where="Club de tennis",
       line="Un shooting pour mettre en avant le terrain de tennis : tenue blanche, raquette et balles roses, entre sport et lifestyle.", img=M(31,30,29,28)),
  dict(id="sh-aix", shootCat="Mode & éditorial", name="Éditorial en ville", handle="", where="Aix-en-Provence",
