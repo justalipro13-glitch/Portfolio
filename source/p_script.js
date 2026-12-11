@@ -280,7 +280,7 @@ class Component extends DCLogic {
       // les vidéos « en plus » à la fin, intercalées pour varier
       var mk = function (isP, all) {
         var key = g + (isP ? '-p' : '-v'), open = s.tab !== 'all' || !!s.more[key];
-        var lim = isP ? (W <= 700 ? 6 : 9) : (W <= 700 ? 4 : vc);
+        var lim = isP ? (W <= 700 ? 6 : 9) : 10;
         var items = open ? all : all.slice(0, lim);
         return { isPhotos: isP, isVideos: !isP, title: isP ? 'Photos' : 'Vidéos', count: all.length, items: items,
           hasMore: !open && all.length > lim, hasLess: s.tab === 'all' && !!s.more[key] && all.length > lim, total: '(' + all.length + ')',

@@ -69,6 +69,7 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 
 - **Expériences** : photos mises en avant `PINNED` (p_script.js : singe Monkey Forest, buggy WLM avec Nathan) placées dans les 9 premières ; une grande photo en toute fin de liste redevient petite (CSS fin de build5.py + `mosaicNb`) pour éviter les trous.
 - **Bandeau photos du contact** : liste `cstrip` (p_script.js) = photos 0,1,2,3,5,9 de GALLERY (maillot Cretya à la place de la serviette, Bleu Mathis sans Alicia en dernier).
+- **Mes vidéos** : 10 vidéos visibles avant « Voir tout » (ordinateur et mobile).
 - **Galerie (3 bandes)** : photos entières, sans recadrage (hauteur fixe, largeur naturelle), nom du lieu toujours affiché en bas.
 
 ## Leçons techniques (Safari / iPhone)
