@@ -57,3 +57,9 @@
   }, { passive: true });
   document.addEventListener('pointerleave', stop);
 })();
+// --- Accueil : la photo se resserre en cadre au défilement ---
+(function(){
+  var root = document.documentElement, t = false;
+  function upd(){ t = false; var p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * .9))); root.style.setProperty('--hp', p.toFixed(3)); }
+  window.addEventListener('scroll', function(){ if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+})();

@@ -47,3 +47,4 @@ if '--rose:#E9CFC8' not in h:
     h = h.replace('</style>', CSS + '</style>', 1)
 open("project/Main.dc.html", "w").write(h)
 print("v6 ok", len(h))
+exec(open("build5.py").read())
