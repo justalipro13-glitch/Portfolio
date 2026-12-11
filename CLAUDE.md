@@ -67,6 +67,9 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 - **Soleil du menu** : dessin fin (cercle + 16 rayons fins, doré #D4A55A), fin de build5.py — Alicia trouvait l'ancien trop « emoji ».
 - **Animation d'ouverture v3** (11 déc. 2026, `source/intro3.py`, appelée dans build5.py) : galerie de souvenirs — 3 rangées de polaroïds (photos de `GALLERY` avec le nom du lieu) qui défilent en fond, teinte un peu rétro + grain, « Alicia Bedu » écrit à la main au centre ; ~6 s, « Toucher pour entrer ». Alicia n'aimait pas les gros zooms sur les photos de la v2.
 
+- **Expériences** : photos mises en avant `PINNED` (p_script.js : singe Monkey Forest, buggy WLM avec Nathan) placées dans les 9 premières ; une grande photo en toute fin de liste redevient petite (CSS fin de build5.py + `mosaicNb`) pour éviter les trous.
+- **Galerie (3 bandes)** : photos entières, sans recadrage (hauteur fixe, largeur naturelle), nom du lieu toujours affiché en bas.
+
 ## Leçons techniques (Safari / iPhone)
 
 - Safari bloque si trop de `<video>` sont chargées en même temps : les vignettes vidéo des grilles sont des **images** ; la vidéo ne se charge qu'à l'ouverture.

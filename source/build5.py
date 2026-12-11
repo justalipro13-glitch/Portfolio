@@ -395,3 +395,19 @@ for(var j=0;j<ws.length;j++){var o=parseFloat(ws[j].style.opacity||getComputedSt
 if(best){var r=best.offsetWidth;if(r&&window.__hw!==r){window.__hw=r;document.documentElement.style.setProperty('--hw',(r+2)+'px');}}}}
 setInterval(fit,150);addEventListener('resize',fit);})();</script>
 """)
+# --- Mosaïques : pas de grande photo en toute fin de liste (sinon trou) ---
+h = open("project/Main.dc.html").read()
+h = h.replace('</style>', '@media (min-width:761px){.pgrid>.ptile:nth-child(9n+1):not(:first-child):nth-last-child(-n+8),.pgrid>.ptile:nth-child(18n+10):nth-last-child(-n+8){grid-column:auto / span 1;grid-row:span 2}}'
+  '@media (max-width:760px){.pgrid>.ptile:nth-child(6n+1):not(:first-child):nth-last-child(-n+2){grid-column:auto / span 1;grid-row:span 2}}</style>', 1)
+open("project/Main.dc.html", "w").write(h)
+# --- Galerie : photos entières (plus de recadrage) + nom du lieu toujours visible ---
+h = open("project/Main.dc.html").read()
+_gs = h.index('<div class="gfilm g3rows">'); _ge = h.index('<p class="ghint">', _gs)
+h = h[:_gs] + h[_gs:_ge].replace('loading="lazy" draggable="false"', 'loading="eager" draggable="false"') + h[_ge:]
+h = h.replace('</style>', '.g3rows .gitem,.g3rows .gitem:nth-child(n),.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){width:auto!important;aspect-ratio:auto!important;height:clamp(200px,19vw,280px)}'
+  '.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){height:clamp(170px,15vw,230px)}'
+  '.g3rows .gitem img{width:auto!important;height:100%!important;object-fit:contain}'
+  '.g3rows .gitem:hover img{transform:scale(1.04)}'
+  '.g3rows .gitem span{opacity:1!important;padding:34px 12px 10px!important;font-size:15px;background:linear-gradient(0deg,rgba(30,18,16,.62),transparent)!important;white-space:normal;line-height:1.15}'
+  '@media (max-width:760px){.g3rows .gitem,.g3rows .gitem:nth-child(n){height:180px}.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){height:150px}.g3rows .gitem span{font-size:13px!important;padding:26px 9px 8px!important}}</style>', 1)
+open("project/Main.dc.html", "w").write(h)

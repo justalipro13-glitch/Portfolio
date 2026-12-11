@@ -1,4 +1,5 @@
 var SLOGAN = 'I live my life';
+var PINNED = ['monkeyforest-0', 'wlm-0'];
 var WORDS = ['hôtels', 'villas', 'restaurants', 'spas', 'activités', 'marques'];
 var CATS = {
   hotels: { label: 'Hôtels & hébergements' },
@@ -221,7 +222,7 @@ class Component extends DCLogic {
       var def = GROUP_DEF[g], pl = [], vl = [];
       PLACES.forEach(function (p) {
         if (p.cat === 'modele' || def.cats.indexOf(p.cat) < 0) return;
-        if (!def.onlyVideos) pl.push(p.img.map(function (u, k) { return { me: !!(p.imgMe && p.imgMe[k]), src: u, alt: p.name, open: function () { self.openPlace(p.id, k); } }; }));
+        if (!def.onlyVideos) pl.push(p.img.map(function (u, k) { return { pin: p.id + '-' + k, me: !!(p.imgMe && p.imgMe[k]), src: u, alt: p.name, open: function () { self.openPlace(p.id, k); } }; }));
         if (def.onlyVideos) vl.push(p.vid.map(function (v, k) { var key = p.id + '-' + k; return { me: !!v.me, src: v.src, poster: v.poster, ref: self.reelRef(key), open: function () { self.openPlace(p.id, p.img.length + k); } }; }));
       });
       // mélange harmonieux : on alterne les lieux (un de chaque, puis on recommence)
@@ -236,6 +237,7 @@ class Component extends DCLogic {
           var w = 1, h = 2, fixC = -1;
           if (mob ? (k % 6 === 1) : (k % 9 === 1)) { w = 2; h = 4; }
           if (!mob && k % 18 === 10) { w = 2; h = 4; fixC = 4; }
+          if (k > 1 && w === 2 && k > count - (mob ? 2 : 8)) { w = 1; h = 2; fixC = -1; }
           var placed = null;
           for (var r = 0; !placed && r < 999; r++) for (var c = (fixC >= 0 ? fixC : 0); c <= (fixC >= 0 ? fixC : C - w); c++) if (free(c, r, w, h)) { placed = [c, r]; break; }
           var cells = [];
@@ -260,6 +262,21 @@ class Component extends DCLogic {
       };
       var _np = pl.reduce(function (a, l) { return a + l.length; }, 0);
       var photos = mixL(pl, pc, mosaicNb(_np)), videos = mixL(vl, vc);
+      // photos mises en avant par Alicia (dans les premières, sans coller deux photos d'elle ni deux du même lieu)
+      (function () {
+        var nb = mosaicNb(photos.length), pid = function (x) { return x.pin.replace(/-\d+$/, ''); };
+        PINNED.forEach(function (key) {
+          var i = -1; photos.forEach(function (x, j) { if (x.pin === key) i = j; });
+          if (i < 0 || i < 9) return;
+          for (var t = 1; t < Math.min(9, photos.length); t++) {
+            if (PINNED.indexOf(photos[t].pin) >= 0) continue;
+            var a = photos.slice(); var tmp = a[t]; a[t] = a[i]; a[i] = tmp;
+            var ok = [t, i].every(function (p) { return (nb[p] || []).concat(nb.map(function (l, q) { return l.indexOf(p) >= 0 ? q : -1; }).filter(function (q) { return q >= 0; })).every(function (q) { return pid(a[q]) !== pid(a[p]) && !(a[q].me && a[p].me); }); });
+            if (ok) { photos = a; return; }
+          }
+          var a2 = photos.slice(); var it = a2.splice(i, 1)[0]; a2.splice(2, 0, it); photos = a2;
+        });
+      })();
       // les vidéos « en plus » à la fin, intercalées pour varier
       var mk = function (isP, all) {
         var key = g + (isP ? '-p' : '-v'), open = s.tab !== 'all' || !!s.more[key];

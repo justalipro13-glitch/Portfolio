@@ -380,7 +380,7 @@ section[aria-label="Mes chiffres"]{padding:30px 0 40px!important;background:#F4E
 .gswipe::after{content:"";position:absolute;inset:0;background:#F4EEE6;animation:gsw 1.8s ease-in-out infinite}
 @keyframes gsw{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 @media (max-width:760px){.g3rows{gap:10px}.g3rows .gitem,.g3rows .gitem:nth-child(n){width:124px;border-radius:12px}.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){width:168px}.g3rows .g2 .gtrack{padding-left:40px}.g3rows .gtrack{gap:10px}}
-#modele [role="tablist"]{display:none!important}#modele .mgrid{margin-top:8px}#modele p:has(> span.serif:empty){display:none}.iline{flex-wrap:nowrap!important;white-space:nowrap;font-size:clamp(17px,4.6vw,54px)!important}.iline .hwords{display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:var(--hw,auto);overflow-x:clip;overflow-y:visible;padding:0 .08em;transition:width .55s cubic-bezier(.4,0,.2,1)}.iline .hwords .word{white-space:nowrap;padding:.12em .34em .2em .42em}.iline .hwords{margin:-.12em -.3em -.2em -.36em}</style>
+#modele [role="tablist"]{display:none!important}#modele .mgrid{margin-top:8px}#modele p:has(> span.serif:empty){display:none}.iline{flex-wrap:nowrap!important;white-space:nowrap;font-size:clamp(17px,4.6vw,54px)!important}.iline .hwords{display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:var(--hw,auto);overflow-x:clip;overflow-y:visible;padding:0 .08em;transition:width .55s cubic-bezier(.4,0,.2,1)}.iline .hwords .word{white-space:nowrap;padding:.12em .34em .2em .42em}.iline .hwords{margin:-.12em -.3em -.2em -.36em}@media (min-width:761px){.pgrid>.ptile:nth-child(9n+1):not(:first-child):nth-last-child(-n+8),.pgrid>.ptile:nth-child(18n+10):nth-last-child(-n+8){grid-column:auto / span 1;grid-row:span 2}}@media (max-width:760px){.pgrid>.ptile:nth-child(6n+1):not(:first-child):nth-last-child(-n+2){grid-column:auto / span 1;grid-row:span 2}}.g3rows .gitem,.g3rows .gitem:nth-child(n),.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){width:auto!important;aspect-ratio:auto!important;height:clamp(200px,19vw,280px)}.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){height:clamp(170px,15vw,230px)}.g3rows .gitem img{width:auto!important;height:100%!important;object-fit:contain}.g3rows .gitem:hover img{transform:scale(1.04)}.g3rows .gitem span{opacity:1!important;padding:34px 12px 10px!important;font-size:15px;background:linear-gradient(0deg,rgba(30,18,16,.62),transparent)!important;white-space:normal;line-height:1.15}@media (max-width:760px){.g3rows .gitem,.g3rows .gitem:nth-child(n){height:180px}.g3rows .g2 .gitem,.g3rows .g2 .gitem:nth-child(n){height:150px}.g3rows .gitem span{font-size:13px!important;padding:26px 9px 8px!important}}</style>
 </helmet>
 
 <div id="top" style="position: relative; overflow-x: clip; background: #F5EFE6">
@@ -513,7 +513,7 @@ I live my life</a>
 <p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #7B2D3B">Galerie</p>
 <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04">Un aperçu de mon <em style="color: #7B2D3B">univers</em></h2>
 </div>
-<div class="gfilm g3rows"><div class="gmarq g1" data-gspeed="26"><div class="gtrack"><sc-for list="{{galA}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div><div class="gmarq g2" data-gspeed="-20"><div class="gtrack"><sc-for list="{{galB}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div><div class="gmarq g3" data-gspeed="32"><div class="gtrack"><sc-for list="{{galC}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div></div><p class="ghint">Faites glisser · touchez une photo pour l'agrandir</p>
+<div class="gfilm g3rows"><div class="gmarq g1" data-gspeed="26"><div class="gtrack"><sc-for list="{{galA}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="eager" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div><div class="gmarq g2" data-gspeed="-20"><div class="gtrack"><sc-for list="{{galB}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="eager" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div><div class="gmarq g3" data-gspeed="32"><div class="gtrack"><sc-for list="{{galC}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="eager" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div></div><p class="ghint">Faites glisser · touchez une photo pour l'agrandir</p>
 </div>
 </section>
 
@@ -1280,6 +1280,7 @@ var I18N = {
 
 
 var SLOGAN = 'I live my life';
+var PINNED = ['monkeyforest-0', 'wlm-0'];
 var WORDS = ['hôtels', 'villas', 'restaurants', 'spas', 'activités', 'marques'];
 var CATS = {
   hotels: { label: 'Hôtels & hébergements' },
@@ -2725,7 +2726,7 @@ class Component extends DCLogic {
       var def = GROUP_DEF[g], pl = [], vl = [];
       PLACES.forEach(function (p) {
         if (p.cat === 'modele' || def.cats.indexOf(p.cat) < 0) return;
-        if (!def.onlyVideos) pl.push(p.img.map(function (u, k) { return { me: !!(p.imgMe && p.imgMe[k]), src: u, alt: p.name, open: function () { self.openPlace(p.id, k); } }; }));
+        if (!def.onlyVideos) pl.push(p.img.map(function (u, k) { return { pin: p.id + '-' + k, me: !!(p.imgMe && p.imgMe[k]), src: u, alt: p.name, open: function () { self.openPlace(p.id, k); } }; }));
         if (def.onlyVideos) vl.push(p.vid.map(function (v, k) { var key = p.id + '-' + k; return { me: !!v.me, src: v.src, poster: v.poster, ref: self.reelRef(key), open: function () { self.openPlace(p.id, p.img.length + k); } }; }));
       });
       // mélange harmonieux : on alterne les lieux (un de chaque, puis on recommence)
@@ -2740,6 +2741,7 @@ class Component extends DCLogic {
           var w = 1, h = 2, fixC = -1;
           if (mob ? (k % 6 === 1) : (k % 9 === 1)) { w = 2; h = 4; }
           if (!mob && k % 18 === 10) { w = 2; h = 4; fixC = 4; }
+          if (k > 1 && w === 2 && k > count - (mob ? 2 : 8)) { w = 1; h = 2; fixC = -1; }
           var placed = null;
           for (var r = 0; !placed && r < 999; r++) for (var c = (fixC >= 0 ? fixC : 0); c <= (fixC >= 0 ? fixC : C - w); c++) if (free(c, r, w, h)) { placed = [c, r]; break; }
           var cells = [];
@@ -2764,6 +2766,21 @@ class Component extends DCLogic {
       };
       var _np = pl.reduce(function (a, l) { return a + l.length; }, 0);
       var photos = mixL(pl, pc, mosaicNb(_np)), videos = mixL(vl, vc);
+      // photos mises en avant par Alicia (dans les premières, sans coller deux photos d'elle ni deux du même lieu)
+      (function () {
+        var nb = mosaicNb(photos.length), pid = function (x) { return x.pin.replace(/-\d+$/, ''); };
+        PINNED.forEach(function (key) {
+          var i = -1; photos.forEach(function (x, j) { if (x.pin === key) i = j; });
+          if (i < 0 || i < 9) return;
+          for (var t = 1; t < Math.min(9, photos.length); t++) {
+            if (PINNED.indexOf(photos[t].pin) >= 0) continue;
+            var a = photos.slice(); var tmp = a[t]; a[t] = a[i]; a[i] = tmp;
+            var ok = [t, i].every(function (p) { return (nb[p] || []).concat(nb.map(function (l, q) { return l.indexOf(p) >= 0 ? q : -1; }).filter(function (q) { return q >= 0; })).every(function (q) { return pid(a[q]) !== pid(a[p]) && !(a[q].me && a[p].me); }); });
+            if (ok) { photos = a; return; }
+          }
+          var a2 = photos.slice(); var it = a2.splice(i, 1)[0]; a2.splice(2, 0, it); photos = a2;
+        });
+      })();
       // les vidéos « en plus » à la fin, intercalées pour varier
       var mk = function (isP, all) {
         var key = g + (isP ? '-p' : '-v'), open = s.tab !== 'all' || !!s.more[key];
