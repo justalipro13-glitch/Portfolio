@@ -32,7 +32,7 @@ Un recruteur voit d'habitude ma vie en **3 lignes de CV**. La vidéo s'ouvre sur
 | 1:40 | Babysitting | Dessin : sortie d'école, puis ma vraie vidéo (flou sur l'enfant), « J'adore apprendre des autres » |
 | 1:50 | Le marché | Ma vidéo au stand d'olives, « Ma première école de la vente » |
 | 2:00 | Traiteur et premières expériences | Dessins : service en événementiel ; Biocoop, camping, stage vétérinaire, « Tout ça m'a construite. » |
-| 2:08 | La fin | Le CV déborde, « Curieuse, créative, autonome, entreprenante », « Je cherche un endroit où grandir… », QR code et contact |
+| 2:08 | La fin | Le CV déborde, « Polyvalente, curieuse, créative, entreprenante », « Je cherche un endroit où grandir… », QR code et contact |
 
 ## À remplacer plus tard (si tu veux)
 
