@@ -251,3 +251,63 @@ for _lab in ["Modèle photo</span>", "Passionnée de voyage</span>"]:
         else:
             _e = h.find(_lab, _e + 1)
 open("project/Main.dc.html", "w").write(h)
+DIP_ID = "fa6db7042f32ce40139d3d34116df45c"
+# --- Texte « Qui suis-je » réécrit avec Alicia (11 déc. 2026) ---
+h = open("project/Main.dc.html").read()
+_a = h.index('<p style="margin: 0">Depuis toute petite')
+_b = h.index('naturelle et sincère.</p>', _a) + len('naturelle et sincère.</p>')
+_dev = '<strong class="serif" style="font-style: italic; font-weight: 500; color: #7B2D3B; font-size: 1.1em">I live my life</strong>'
+h = h[:_a] + ('<p style="margin: 0">Depuis toute petite, la photo fait partie de ma vie. Je suis devenue modèle photo, d\'abord par passion, puis pour des marques et des projets professionnels. Aujourd\'hui, je mets cette expérience au service des lieux que je découvre.</p>\n'
+  '<p style="margin: 0">En voyage, je réunis mes deux passions : poser et raconter. Hôtels, spas, restaurants, activités… Je vis chaque expérience pleinement, puis je la fais vivre à travers mes photos et mes vidéos. Je montre ce qu\'on ressent vraiment en arrivant chez vous : la chambre, la vue, le service, les détails qui donnent envie de réserver.</p>\n'
+  '<p style="margin: 0">Ma force, c\'est la sincérité. Je montre l\'expérience telle que je l\'ai vécue, sans en faire trop. C\'est pour ça que ma communauté me fait confiance, et que mes contenus donnent envie de vivre la même chose.</p>\n'
+  '<p style="margin: 0">Ma devise ? ' + _dev + ', tout simplement.</p>') + h[_b:]
+# --- Carte diplôme cliquable ---
+_c = h.index('Certifiée en community management</strong>')
+_d = h.rindex('<div class="reveal"', 0, _c)
+h = h[:_d] + '<div class="reveal dipcard" data-dip="1" role="button" tabindex="0" aria-label="Voir mon diplôme"' + h[_d + len('<div class="reveal"'):]
+_e = h.index('sur les réseaux.</span>', _d) + len('sur les réseaux.</span>')
+h = h[:_e] + '<span class="dipsee">Voir mon diplôme <span aria-hidden="true">→</span></span>' + h[_e:]
+h = h.replace('</style>', '.dipcard{cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}.dipcard:hover{transform:translateY(-3px)}.dipsee{display:inline-block;margin-top:6px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7B2D3B}</style>', 1)
+open("project/Main.dc.html", "w").write(h)
+
+# --- Fenêtre du diplôme : le papier se défroisse ---
+_C, _R = 6, 4
+_t = "".join('<i class="dt" style="left: %.4f%%; top: %.4f%%; background-position: %.4f%% %.4f%%"></i>' % (c * 100 / _C, r * 100 / _R, c * 100 / (_C - 1), r * 100 / (_R - 1)) for r in range(_R) for c in range(_C))
+DIP_HTML = ('<div id="dipm" aria-hidden="true" role="dialog" aria-label="Mon diplôme">'
+  '<div class="dipbg"></div><div class="dipp"><img class="dipfull" src="/_blob/' + DIP_ID + '" alt="Diplôme de community management Up&amp;Com — Alicia Bedu">' + _t +
+  '<div class="dipcr"></div></div><button class="dipx" type="button" aria-label="Fermer">×</button></div>\n'
+  '<style>'
+  '#dipm{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;perspective:1400px}'
+  '#dipm.on{display:flex}'
+  '.dipbg{position:absolute;inset:0;background:rgba(30,20,18,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .4s ease}'
+  '#dipm.go .dipbg{opacity:1}'
+  '.dipp{position:relative;width:min(92vw,calc(84vh * 1.388));aspect-ratio:2200/1585;transform-style:preserve-3d;transform:scale(.28) rotate(-14deg);opacity:0;transition:transform 1.15s cubic-bezier(.2,.9,.25,1.05),opacity .25s ease}'
+  '#dipm.go .dipp{transform:none;opacity:1}'
+  '.dipfull{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:4px;opacity:0;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}'
+  '#dipm.flat .dipfull{opacity:1}#dipm.flat .dt{visibility:hidden}'
+  '.dt{position:absolute;width:calc(100% / 6 + 1px);height:calc(25% + 1px);background-image:url(/_blob/' + DIP_ID + ');background-size:600% 400%;backface-visibility:hidden;'
+  'transform:translate3d(var(--x),var(--y),var(--z)) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz));filter:brightness(var(--b));'
+  'transition:transform 1.05s cubic-bezier(.22,1,.36,1) var(--dl),filter 1.05s ease var(--dl)}'
+  '#dipm.go .dt{transform:none;filter:none}'
+  '.dipcr{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.9;transition:opacity 1.6s ease .5s;'
+  'background:linear-gradient(118deg,transparent 30%,rgba(0,0,0,.13) 31%,transparent 33%),linear-gradient(64deg,transparent 52%,rgba(0,0,0,.11) 53%,transparent 55%),linear-gradient(170deg,transparent 46%,rgba(0,0,0,.1) 47%,transparent 49%),linear-gradient(15deg,transparent 70%,rgba(0,0,0,.09) 71%,transparent 73%),linear-gradient(95deg,transparent 18%,rgba(0,0,0,.08) 19%,transparent 21%)}'
+  '#dipm.go .dipcr{opacity:0}'
+  '.dipx{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#FBF8F3;color:#2B2420;font-size:26px;line-height:1;cursor:pointer;opacity:0;transition:opacity .4s ease .6s}'
+  '#dipm.go .dipx{opacity:1}'
+  '@media (prefers-reduced-motion: reduce){.dipp,.dt,.dipcr{transition:none!important}}'
+  '</style>\n'
+  '<script>(function(){var m=document.getElementById("dipm"),tm=[];'
+  'function open(){tm.forEach(clearTimeout);m.classList.remove("go","flat");'
+  'var ts=m.querySelectorAll(".dt");for(var i=0;i<ts.length;i++){var c=i%6,r=(i/6)|0,dx=c-2.5,dy=r-1.5,R=function(a){return (Math.random()*2-1)*a};'
+  'var s=ts[i].style;s.setProperty("--x",(-dx*18+R(14))+"%");s.setProperty("--y",(-dy*20+R(14))+"%");s.setProperty("--z",R(160)+"px");'
+  's.setProperty("--rx",R(75)+"deg");s.setProperty("--ry",R(75)+"deg");s.setProperty("--rz",R(25)+"deg");s.setProperty("--b",(.55+Math.random()*.5).toFixed(2));'
+  's.setProperty("--dl",((Math.abs(dx)+Math.abs(dy))*0.045+Math.random()*.08).toFixed(2)+"s");}'
+  'm.classList.add("on");m.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";'
+  'm.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add("go");});});'
+  'tm.push(setTimeout(function(){m.classList.add("flat");},1500));}'
+  'function close(){tm.forEach(clearTimeout);m.classList.remove("go","flat");m.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";tm.push(setTimeout(function(){m.classList.remove("on");},350));}'
+  'document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dip]");if(t){e.preventDefault();open();return;}'
+  'if(m.classList.contains("on")&&(e.target.closest(".dipx")||e.target.classList.contains("dipbg")))close();});'
+  'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("on"))close();'
+  'if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-dip]")){e.preventDefault();open();}});})();</script>\n')
+open("project/intro.html", "a").write(DIP_HTML)

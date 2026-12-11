@@ -56,6 +56,8 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 
 - **Déc. 2026 (suite)** : cadres fins au survol retirés ; badges « Modèle photo » / « Passionnée de voyage » du portrait retirés (fin de build5.py) ; noms corrigés « Impérial Lexis » et « Clear Café Ubud ». Nouvelle **animation d'ouverture** (fin de build5.py, remplace celle de build3) : fond crème, « Alicia Bedu » écrit en script bordeaux, petite fenêtre photo qui enchaîne 5 lieux puis s'ouvre en plein écran sur la photo de l'accueil (raccord direct), ~4,3 s, une fois par visite, clic pour passer.
 
+- **Texte « Qui suis-je »** réécrit avec Alicia le 11 déc. 2026 (fin de build5.py, traductions dans p_i18n.js). **Diplôme** : la carte « Certifiée en community management » est cliquable (`data-dip`) et ouvre le diplôme (media/diplome-cm.jpg, mis en paysage) avec un effet de papier qui se défroisse (code dans project/intro.html, écrit par build5.py).
+
 ## Leçons techniques (Safari / iPhone)
 
 - Safari bloque si trop de `<video>` sont chargées en même temps : les vignettes vidéo des grilles sont des **images** ; la vidéo ne se charge qu'à l'ouverture.

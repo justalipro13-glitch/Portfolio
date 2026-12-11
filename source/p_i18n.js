@@ -1,4 +1,10 @@
 var I18N_EN = {
+"Depuis toute petite, la photo fait partie de ma vie. Je suis devenue modèle photo, d'abord par passion, puis pour des marques et des projets professionnels. Aujourd'hui, je mets cette expérience au service des lieux que je découvre.": "Photography has been part of my life since I was a little girl. I became a photo model, first out of passion, then for brands and professional projects. Today, I put that experience to work for the places I discover.",
+"En voyage, je réunis mes deux passions : poser et raconter. Hôtels, spas, restaurants, activités… Je vis chaque expérience pleinement, puis je la fais vivre à travers mes photos et mes vidéos. Je montre ce qu'on ressent vraiment en arrivant chez vous : la chambre, la vue, le service, les détails qui donnent envie de réserver.": "When I travel, I bring my two passions together: posing and storytelling. Hotels, spas, restaurants, activities… I live every experience to the full, then bring it to life through my photos and videos. I show what it really feels like to arrive at your place: the room, the view, the service, the details that make people want to book.",
+"Ma force, c'est la sincérité. Je montre l'expérience telle que je l'ai vécue, sans en faire trop. C'est pour ça que ma communauté me fait confiance, et que mes contenus donnent envie de vivre la même chose.": "My strength is sincerity. I show the experience exactly as I lived it, without overdoing it. That's why my community trusts me, and why my content makes people want to live the same thing.",
+"Ma devise ?": "My motto?",
+", tout simplement.": ", simply.",
+"Voir mon diplôme": "See my diploma",
 "Mes chiffres · pourquoi ça compte": "My numbers · why they matter",
 "Mes vues vont bien au-delà de mes abonnés": "My views go far beyond my followers",
 "≈ 600": "≈ 600", "abonnés Instagram": "Instagram followers",
