@@ -39,7 +39,7 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 
 ## Décisions prises avec Alicia (à respecter)
 
-- **Ordre des sections** : Accueil → bandeau « Ils m'ont accueillie » → Qui suis-je → Expériences → Aperçu de mon univers (anneau 3D) → Petite communauté, grand impact → Ce que j'apporte → Ali Travel → Modèle photo → Mes chiffres + Mes réseaux → Comment on travaille → Contact.
+- **Ordre des sections** : Accueil → Accroche (« Je fais vivre vos… ») → « Ils m'ont accueillie » → Qui suis-je (+ bande « Ce que j'ai déjà vécu » en cartes photo) → Expériences → Aperçu de mon univers (deux bandes de photos qui défilent) → Ce que j'apporte → Ali Travel → Modèle photo → **bloc chiffres** : Petite communauté, grand impact (barres comparatives expliquées) + Mes chiffres + Mes réseaux → Comment on travaille → Contact (e-mail + WhatsApp seulement : les liens réseaux sont retirés du contact, à la demande d'Alicia).
 - **Expériences** : rangées par catégorie (Logements, Spas & bien-être, Activités & découvertes, Restaurants), **jamais par lieu**. Dans chaque catégorie : **toutes les photos puis toutes les vidéos** (même ordre partout). Pas de compteurs, pas de descriptions. Les noms de lieux n'apparaissent qu'à l'ouverture d'une photo. Lieux sans nom (restaurants inconnus) : rien n'est affiché.
 - Photos mélangées : jamais deux photos du même lieu côte à côte ou l'une au-dessus de l'autre, et jamais deux photos d'Alicia collées.
 - Sélection affichée (2 rangées de photos, 1 de vidéos) + bouton « Voir tout (N) » ; un onglet de catégorie montre tout.
@@ -52,7 +52,7 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 - Alicia **n'a pas aimé** : le diaporama plein écran « immersion » (supprimé), les dessins de palmiers, les éléments coupés au milieu de la page.
 - **Style (11 déc. 2026, actuel)** : inspiré des 4 vidéos de référence (crème, titres condensés + script, bordeaux, photos mises en scène) — voir build5.py. Ancien style : crème & sable (inspirations : portfolios UGC luxe épuré + animé). Titres en Cormorant Garamond. Animation d'ouverture ~3 s une fois par visite (cliquable pour passer). Accueil plein écran en 3 colonnes de photos verticales en fondu (photos verticales = floues en plein écran large) avec « ALICIA BEDU ». Menu transparent sur l'accueil puis crème.
 - Mosaïque : le mélange des photos (`mosaicNb` dans p_script.js) simule la vraie disposition pour éviter deux photos d'Alicia ou du même lieu côte à côte. Si on change les règles de taille dans build4.py, changer aussi `mosaicNb`.
-- Mode 3D sans librairie (CSS + `fx3d.js`) : anneau de photos glissable, cartes qui s'inclinent, parallaxe des téléphones de l'accueil.
+- Mode 3D sans librairie (CSS + `fx3d.js`) : cartes qui s'inclinent, parallaxe des téléphones de l'accueil.
 
 ## Leçons techniques (Safari / iPhone)
 

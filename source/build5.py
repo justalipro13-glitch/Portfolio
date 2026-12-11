@@ -76,3 +76,118 @@ if '/* --- build5' not in h:
     h = h.replace('</style>', CSS + '</style>', 1)
 open("project/Main.dc.html", "w").write(h)
 print("v7 ok", len(h))
+# --- « Ce que j'ai déjà vécu » : bande de cartes photo défilantes, pleine largeur ---
+h = open("project/Main.dc.html").read()
+_k = h.index("Ce que j'ai déjà vécu (clique pour voir)</p>")
+_bs = h.rindex('<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px">', 0, _k)
+_be = h.index('</sc-for>\n</div>\n</div>', _k) + len('</sc-for>\n</div>\n</div>')
+_moi_end = h.index('</section>', _be)
+_xp = ('<div class="xwrap reveal">'
+ '<div class="xhead"><h3 class="xtitle">Ce que j\'ai <em>déjà vécu</em></h3><p class="xhint">Faites glisser · cliquez pour voir</p></div>'
+ '<div class="xstrip">'
+ '<sc-for list="{{exps}}" as="e" hint-placeholder-count="10">'
+ '<button class="xcard" onClick="{{e.open}}" aria-label="Voir : {{e.label}}"><img src="{{e.src}}" alt="" loading="lazy"><span class="xnum">{{e.num}}</span><span class="xlab">{{e.label}}</span></button>'
+ '</sc-for></div></div>\n')
+h = h[:_bs] + h[_be:_moi_end] + _xp + h[_moi_end:]
+_x = """
+.xwrap{max-width:1240px;margin:70px auto 0;padding:0 24px;position:relative;z-index:1}
+.xhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.xtitle{margin:0;font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(28px,3.2vw,42px);line-height:1;color:#2A211C}
+.xtitle em{font-family:'Pinyon Script',cursive;font-style:normal;text-transform:none;font-weight:400;font-size:1.25em;color:var(--wine)}
+.xhint{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);opacity:.8}
+.xstrip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 18px;margin:0 -24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.xstrip::-webkit-scrollbar{display:none}
+.xcard{position:relative;flex:0 0 clamp(150px,17vw,220px);aspect-ratio:3/4.2;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;scroll-snap-align:start;background:#E6D9C7;box-shadow:0 18px 40px -26px rgba(42,33,28,.7);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.xcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.xcard::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(30,18,16,.72),rgba(30,18,16,0) 55%)}
+.xcard:hover{transform:translateY(-6px)}.xcard:hover img{transform:scale(1.07)}
+.xnum{position:absolute;top:12px;left:14px;z-index:2;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.14em;color:#FBF8F3;opacity:.9}
+.xlab{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;text-align:left;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,1.6vw,21px);line-height:1.15;color:#FBF8F3}
+"""
+h = h.replace('</style>', _x + '</style>', 1)
+open("project/Main.dc.html", "w").write(h)
+# --- Galerie : deux bandes de photos éditoriales qui défilent (remplace l'anneau 3D) ---
+h = open("project/Main.dc.html").read()
+_rs = h.index('<div class="ring-stage"'); _re = h.index('</p>', h.index('<p class="ring-hint">', _rs)) + 4
+def _row(lst, cls):
+    return ('<div class="gmarq ' + cls + '"><div class="gtrack">'
+            '<sc-for list="{{' + lst + '}}" as="g" hint-placeholder-count="10">'
+            '<button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy"><span>{{g.label}}</span></button>'
+            '</sc-for></div></div>')
+h = h[:_rs] + '<div class="gfilm">' + _row('galA', 'gleft') + _row('galB', 'gright') + '</div><p class="ghint">Cliquez sur une photo pour l\'agrandir</p>' + h[_re:]
+_g = """
+.gfilm{display:flex;flex-direction:column;gap:18px;margin:10px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gmarq{overflow:hidden}
+.gtrack{display:flex;align-items:flex-end;gap:16px;width:max-content;animation:gscroll 70s linear infinite}
+.gright .gtrack{align-items:flex-start;animation-direction:reverse;animation-duration:80s}
+.gmarq:hover .gtrack{animation-play-state:paused}
+@keyframes gscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gitem{position:relative;flex:0 0 auto;width:clamp(150px,15vw,210px);aspect-ratio:3/4;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:#E6D9C7}
+.gitem:nth-child(3n+2){width:clamp(130px,12vw,170px)}
+.gitem:nth-child(4n+3){aspect-ratio:4/5.6}
+.gitem img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gitem:hover img{transform:scale(1.06)}
+.gitem span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;text-align:left;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;color:#FBF8F3;background:linear-gradient(0deg,rgba(30,18,16,.6),transparent);opacity:0;transition:opacity .4s}
+.gitem:hover span{opacity:1}
+@media (hover:none){.gitem span{opacity:1;font-size:14px}}
+.ghint{margin:14px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);opacity:.75}
+@media (max-width:760px){.gtrack{gap:10px}.gitem{width:128px}.gitem:nth-child(3n+2){width:108px}}
+@media (prefers-reduced-motion:reduce){.gtrack{animation:none}}
+"""
+h = h.replace('</style>', _g + '</style>', 1)
+open("project/Main.dc.html", "w").write(h)
+# --- Bloc unique « chiffres » : impact + mes chiffres + mes réseaux ---
+h = open("project/Main.dc.html").read()
+_is = h.index('<section id="impact"'); _isb = h.rfind('<!--', 0, _is)
+_isb = _isb if h[h.index('-->', _isb)+3:_is].strip() == '' else _is
+_ie = h.index('</section>', _is) + len('</section>')
+_new = open('p_proof.html').read()
+h = h[:_isb] + h[_ie:]
+_ms = h.index('<section aria-label="Mes chiffres"'); _msb = h.rfind('<!--', 0, _ms)
+_msb = _msb if h[h.index('-->', _msb)+3:_ms].strip() == '' else _ms
+h = h[:_msb] + _new + '\n' + h[_msb:]
+_p = """
+.proof2{background:#F4EEE6;padding:clamp(90px,10vw,140px) 0 50px;position:relative}
+.pwrap{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:40px}
+.phead{max-width:780px;display:flex;flex-direction:column;gap:14px}
+.pkick{margin:0;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+.phead h2{margin:0;font-size:clamp(40px,5vw,68px)!important;color:#2A211C}
+.pintro{margin:0;font-size:18px;line-height:1.6;color:#4A3F37}
+.pgrid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.pc{background:#FBF8F3;border:1px solid rgba(42,33,28,.1);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.pc-main{grid-row:span 2;background:#3E1A21;color:#FBF8F3;border:0}
+.pc p{margin:0}
+.plab{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:500;font-size:clamp(20px,1.9vw,26px);line-height:1.1;letter-spacing:.01em}
+.ptxt{font-size:16px;line-height:1.6;color:#4A3F37}.pc-main .ptxt{color:#EBD8D3}
+.ptxt strong{color:var(--wine)}.pc-main .ptxt strong{color:#F1CFC6}
+.pdef{font-size:14px;font-style:italic;opacity:.85}
+.pplat{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-top:4px!important}
+.psrc2{margin-top:auto!important;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.pbars{display:flex;flex-direction:column;gap:14px;margin:8px 0}
+.pbars-sm{gap:8px;margin:0}
+.pbar{position:relative;display:flex;align-items:baseline;gap:10px;padding-bottom:12px}
+.pbar i{position:absolute;left:0;bottom:0;height:6px;border-radius:6px;background:rgba(42,33,28,.18);transform-origin:left;animation:pgrow 1.4s cubic-bezier(.2,.7,.2,1) both}
+.pc-main .pbar i{background:rgba(251,248,243,.25)}
+.pbar-hi i{background:var(--wine)}.pc-main .pbar-hi i{background:#F1CFC6}
+@keyframes pgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pbn{font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(26px,2.6vw,38px);line-height:1}
+.pc-main .pbn{font-size:clamp(34px,4vw,56px)}
+.pbars-sm .pbn{font-size:22px}
+.pbt{font-size:14px;opacity:.85}
+.ppeople{display:flex;gap:8px;flex-wrap:wrap}
+.ppeople i{width:22px;height:30px;border-radius:11px 11px 6px 6px;background:rgba(42,33,28,.15);position:relative}
+.ppeople i::before{content:"";position:absolute;left:5px;top:-14px;width:12px;height:12px;border-radius:50%;background:inherit}
+.ppeople i{margin-top:14px}.ppeople i.on{background:var(--wine)}
+section[aria-label="Mes chiffres"]{padding:30px 0 40px!important;background:#F4EEE6}
+#reseaux{background:#F4EEE6;padding-top:60px!important}
+@media (max-width:860px){.pgrid2{grid-template-columns:1fr}.pc-main{grid-row:auto}}
+"""
+h = h.replace('</style>', _p + '</style>', 1)
+open("project/Main.dc.html", "w").write(h)
+h = open("project/Main.dc.html").read()
+_z = """
+#contact a.clink[href*="instagram.com"],#contact a.clink[href*="tiktok.com"]{display:none!important}
+.pbn{white-space:nowrap}
+"""
+h = h.replace('</style>', _z + '</style>', 1)
+open("project/Main.dc.html", "w").write(h)

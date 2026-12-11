@@ -297,6 +297,76 @@ section[aria-label="Mes chiffres"] .serif{font-family:'Oswald',sans-serif!import
 h2.serif em{line-height:1!important}
 #contact h2.serif em,.proof h2.serif em,#alitravel h2.serif em{color:#F1CFC6!important}
 @media (prefers-reduced-motion:reduce){.hmedia img{animation:none}.hmedia,.hshade{transform:none}}
+
+.xwrap{max-width:1240px;margin:70px auto 0;padding:0 24px;position:relative;z-index:1}
+.xhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.xtitle{margin:0;font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(28px,3.2vw,42px);line-height:1;color:#2A211C}
+.xtitle em{font-family:'Pinyon Script',cursive;font-style:normal;text-transform:none;font-weight:400;font-size:1.25em;color:var(--wine)}
+.xhint{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);opacity:.8}
+.xstrip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 18px;margin:0 -24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.xstrip::-webkit-scrollbar{display:none}
+.xcard{position:relative;flex:0 0 clamp(150px,17vw,220px);aspect-ratio:3/4.2;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;scroll-snap-align:start;background:#E6D9C7;box-shadow:0 18px 40px -26px rgba(42,33,28,.7);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.xcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.xcard::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(30,18,16,.72),rgba(30,18,16,0) 55%)}
+.xcard:hover{transform:translateY(-6px)}.xcard:hover img{transform:scale(1.07)}
+.xnum{position:absolute;top:12px;left:14px;z-index:2;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.14em;color:#FBF8F3;opacity:.9}
+.xlab{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;text-align:left;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,1.6vw,21px);line-height:1.15;color:#FBF8F3}
+
+.gfilm{display:flex;flex-direction:column;gap:18px;margin:10px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gmarq{overflow:hidden}
+.gtrack{display:flex;align-items:flex-end;gap:16px;width:max-content;animation:gscroll 70s linear infinite}
+.gright .gtrack{align-items:flex-start;animation-direction:reverse;animation-duration:80s}
+.gmarq:hover .gtrack{animation-play-state:paused}
+@keyframes gscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gitem{position:relative;flex:0 0 auto;width:clamp(150px,15vw,210px);aspect-ratio:3/4;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:#E6D9C7}
+.gitem:nth-child(3n+2){width:clamp(130px,12vw,170px)}
+.gitem:nth-child(4n+3){aspect-ratio:4/5.6}
+.gitem img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gitem:hover img{transform:scale(1.06)}
+.gitem span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;text-align:left;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;color:#FBF8F3;background:linear-gradient(0deg,rgba(30,18,16,.6),transparent);opacity:0;transition:opacity .4s}
+.gitem:hover span{opacity:1}
+@media (hover:none){.gitem span{opacity:1;font-size:14px}}
+.ghint{margin:14px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);opacity:.75}
+@media (max-width:760px){.gtrack{gap:10px}.gitem{width:128px}.gitem:nth-child(3n+2){width:108px}}
+@media (prefers-reduced-motion:reduce){.gtrack{animation:none}}
+
+.proof2{background:#F4EEE6;padding:clamp(90px,10vw,140px) 0 50px;position:relative}
+.pwrap{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:40px}
+.phead{max-width:780px;display:flex;flex-direction:column;gap:14px}
+.pkick{margin:0;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+.phead h2{margin:0;font-size:clamp(40px,5vw,68px)!important;color:#2A211C}
+.pintro{margin:0;font-size:18px;line-height:1.6;color:#4A3F37}
+.pgrid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.pc{background:#FBF8F3;border:1px solid rgba(42,33,28,.1);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.pc-main{grid-row:span 2;background:#3E1A21;color:#FBF8F3;border:0}
+.pc p{margin:0}
+.plab{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:500;font-size:clamp(20px,1.9vw,26px);line-height:1.1;letter-spacing:.01em}
+.ptxt{font-size:16px;line-height:1.6;color:#4A3F37}.pc-main .ptxt{color:#EBD8D3}
+.ptxt strong{color:var(--wine)}.pc-main .ptxt strong{color:#F1CFC6}
+.pdef{font-size:14px;font-style:italic;opacity:.85}
+.pplat{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-top:4px!important}
+.psrc2{margin-top:auto!important;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.pbars{display:flex;flex-direction:column;gap:14px;margin:8px 0}
+.pbars-sm{gap:8px;margin:0}
+.pbar{position:relative;display:flex;align-items:baseline;gap:10px;padding-bottom:12px}
+.pbar i{position:absolute;left:0;bottom:0;height:6px;border-radius:6px;background:rgba(42,33,28,.18);transform-origin:left;animation:pgrow 1.4s cubic-bezier(.2,.7,.2,1) both}
+.pc-main .pbar i{background:rgba(251,248,243,.25)}
+.pbar-hi i{background:var(--wine)}.pc-main .pbar-hi i{background:#F1CFC6}
+@keyframes pgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pbn{font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(26px,2.6vw,38px);line-height:1}
+.pc-main .pbn{font-size:clamp(34px,4vw,56px)}
+.pbars-sm .pbn{font-size:22px}
+.pbt{font-size:14px;opacity:.85}
+.ppeople{display:flex;gap:8px;flex-wrap:wrap}
+.ppeople i{width:22px;height:30px;border-radius:11px 11px 6px 6px;background:rgba(42,33,28,.15);position:relative}
+.ppeople i::before{content:"";position:absolute;left:5px;top:-14px;width:12px;height:12px;border-radius:50%;background:inherit}
+.ppeople i{margin-top:14px}.ppeople i.on{background:var(--wine)}
+section[aria-label="Mes chiffres"]{padding:30px 0 40px!important;background:#F4EEE6}
+#reseaux{background:#F4EEE6;padding-top:60px!important}
+@media (max-width:860px){.pgrid2{grid-template-columns:1fr}.pc-main{grid-row:auto}}
+
+#contact a.clink[href*="instagram.com"],#contact a.clink[href*="tiktok.com"]{display:none!important}
+.pbn{white-space:nowrap}
 </style>
 
 <style>*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.herobg{animation:none!important}[class*=shade] img,[class*=shade]{will-change:transform}</style>
@@ -320,7 +390,7 @@ html.intro-out #intro{transform:translateY(-100%);transition:transform 1s cubic-
 .ibar i{display:block;height:100%;background:#EBD7B6;transform-origin:left;animation:ibar 3s cubic-bezier(.6,0,.2,1) both}
 @keyframes ibar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
-<div id="intro" aria-hidden="true"><div class="icard" style="--x: -34vw; --y: -17vh; --r: -8deg; --dl: .25s"><img src="media/majorelle-0.jpg?v=12111735" alt=""></div><div class="icard" style="--x: 31vw; --y: -21vh; --r: 7deg; --dl: .4s"><img src="media/cretya-1.jpg?v=12111735" alt=""></div><div class="icard" style="--x: -27vw; --y: 23vh; --r: 6deg; --dl: .55s"><img src="media/aquabella-1.jpg?v=12111735" alt=""></div><div class="icard" style="--x: 33vw; --y: 21vh; --r: -5deg; --dl: .7s"><img src="media/atlas-1.jpg?v=12111735" alt=""></div><div class="icard" style="--x: 1vw; --y: -35vh; --r: 3deg; --dl: .85s"><img src="media/hana-0.jpg?v=12111735" alt=""></div><div class="imark"><span class="iname">Alicia Bedu</span><span class="isub">I live my life</span></div><div class="ibar"><i></i></div></div>
+<div id="intro" aria-hidden="true"><div class="icard" style="--x: -34vw; --y: -17vh; --r: -8deg; --dl: .25s"><img src="media/majorelle-0.jpg?v=12111743" alt=""></div><div class="icard" style="--x: 31vw; --y: -21vh; --r: 7deg; --dl: .4s"><img src="media/cretya-1.jpg?v=12111743" alt=""></div><div class="icard" style="--x: -27vw; --y: 23vh; --r: 6deg; --dl: .55s"><img src="media/aquabella-1.jpg?v=12111743" alt=""></div><div class="icard" style="--x: 33vw; --y: 21vh; --r: -5deg; --dl: .7s"><img src="media/atlas-1.jpg?v=12111743" alt=""></div><div class="icard" style="--x: 1vw; --y: -35vh; --r: 3deg; --dl: .85s"><img src="media/hana-0.jpg?v=12111743" alt=""></div><div class="imark"><span class="iname">Alicia Bedu</span><span class="isub">I live my life</span></div><div class="ibar"><i></i></div></div>
 <script>(function(){var d=document.documentElement,el=document.getElementById("intro"),t;try{if(sessionStorage.getItem("introSeen")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){return;}sessionStorage.setItem("introSeen","1");}catch(e){}d.classList.add("intro-on");function end(){if(d.classList.contains("intro-out"))return;clearTimeout(t);d.classList.add("intro-out");setTimeout(function(){d.classList.remove("intro-on");d.classList.remove("intro-out");},1100);}t=setTimeout(end,3300);el.addEventListener("click",end);window.addEventListener("keydown",end);})();</script>
 <div id="app"></div>
 <template id="tpl">
@@ -349,7 +419,7 @@ I live my life</a>
 
 <!-- ============ HERO ============ -->
 <section aria-label="Couverture" class="hero2">
-<div class="hmedia" aria-hidden="true"><img src="media/hero-scape.jpg?v=12111735" alt="" loading="eager"></div>
+<div class="hmedia" aria-hidden="true"><img src="media/hero-scape.jpg?v=12111743" alt="" loading="eager"></div>
 <div class="hshade" aria-hidden="true"></div>
 <div class="hcontent">
 <p class="heyebrow hx">Créatrice de contenu UGC · Voyage &amp; lifestyle</p>
@@ -380,7 +450,7 @@ I live my life</a>
 
 
 <!-- ============ QUI SUIS-JE ============ -->
-<section id="moi" style="padding: 130px 0 110px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .22; left: 0; top: 40px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12.5s; animation-delay: -4s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111735" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
+<section id="moi" style="padding: 130px 0 110px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .22; left: 0; top: 40px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12.5s; animation-delay: -4s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111743" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 72px">
 <div class="reveal" style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
 <div style="position: relative; width: min(420px, 100%); aspect-ratio: 1 / 1">
@@ -410,23 +480,15 @@ Passionnée de voyage</span>
 </div>
 <p class="aboutsig reveal" aria-hidden="true">Alicia</p>
 <div class="reveal" style="display: flex; align-items: center; gap: 16px; max-width: 600px; background: #FBF8F3; border: 1.5px solid rgba(142,97,60,.28); border-radius: 22px; padding: 18px 20px; box-shadow: 0 18px 40px -30px rgba(42,33,28,.55)"><span style="flex: 0 0 52px; width: 52px; height: 52px; border-radius: 16px; background: #7B2D3B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 L12 4 L22 9 L12 14 Z"></path><path d="M6 11 V16 C 6 17.5, 9 19, 12 19 C 15 19, 18 17.5, 18 16 V11"></path><path d="M22 9 V14"></path></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px; color: #2A211C">Certifiée en community management</strong><span style="font-size: 14px; line-height: 1.55; color: #4E433B">Certification « Développer son activité avec le community management » (Up&amp;Com, enregistrée auprès de France Compétences), obtenue en 2026. Je sais donc aussi comment faire vivre vos contenus sur les réseaux.</span></span></div>
-<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px">
-<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #7B2D3B">
-<svg class="tap" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11 V5.5 a1.5 1.5 0 0 1 3 0 V11 M12 10 V8.5 a1.5 1.5 0 0 1 3 0 V11 M15 10.5 a1.5 1.5 0 0 1 3 0 V15 a6 6 0 0 1 -6 6 h-1 a6 6 0 0 1 -5 -2.7 L4 15.5 a1.5 1.5 0 0 1 2.4 -1.8 L9 16"></path></svg>
-Ce que j'ai déjà vécu (clique pour voir)</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<sc-for list="{{exps}}" as="e" hint-placeholder-count="14">
-<button class="chip exp" onClick="{{e.open}}" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; min-height: 44px; border: 0; border-radius: 999px; background: {{e.bg}}; color: #2A211C; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px -14px rgba(42,33,28,.6); animation-delay: {{e.delay}}">{{e.label}}<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"></path></svg></button>
-</sc-for>
-</div>
-</div>
+
 
 </div>
 </div>
+<div class="xwrap reveal"><div class="xhead"><h3 class="xtitle">Ce que j'ai <em>déjà vécu</em></h3><p class="xhint">Faites glisser · cliquez pour voir</p></div><div class="xstrip"><sc-for list="{{exps}}" as="e" hint-placeholder-count="10"><button class="xcard" onClick="{{e.open}}" aria-label="Voir : {{e.label}}"><img src="{{e.src}}" alt="" loading="lazy"><span class="xnum">{{e.num}}</span><span class="xlab">{{e.label}}</span></button></sc-for></div></div>
 </section>
 
 <!-- ============ EXPÉRIENCES ============ -->
-<section id="experiences" style="padding: 90px 0 130px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .26; right: 0; top: 60px"><div class="gust" style="transform-origin: 100% 25%; animation-duration: 11s; animation-delay: 0s"><img loading="lazy" decoding="async" src="media/sh_palm_r.webp?v=12111735" alt="" class="flutter" style="width: 600px; max-width: 60vw; height: auto; display: block; transform-origin: 100% 25%"></div></div><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .2; left: 0; top: 1400px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12s; animation-delay: -3s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111735" alt="" class="flutter" style="width: 520px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
+<section id="experiences" style="padding: 90px 0 130px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .26; right: 0; top: 60px"><div class="gust" style="transform-origin: 100% 25%; animation-duration: 11s; animation-delay: 0s"><img loading="lazy" decoding="async" src="media/sh_palm_r.webp?v=12111743" alt="" class="flutter" style="width: 600px; max-width: 60vw; height: auto; display: block; transform-origin: 100% 25%"></div></div><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .2; left: 0; top: 1400px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12s; animation-delay: -3s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111743" alt="" class="flutter" style="width: 520px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 40px">
 <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
@@ -468,34 +530,17 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 <p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #7B2D3B">Galerie</p>
 <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04">Un aperçu de mon <em style="color: #7B2D3B">univers</em></h2>
 </div>
-<div class="ring-stage" aria-label="Galerie en 3D : faites glisser pour tourner"><div class="ring3d"><sc-for list="{{gallery}}" as="g" hint-placeholder-count="12"><button class="ring-item" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}" style="transform: {{g.tf}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy" draggable="false"><span>{{g.label}}</span></button></sc-for></div></div><p class="ring-hint">Faites glisser pour explorer · cliquez pour agrandir</p>
+<div class="gfilm"><div class="gmarq gleft"><div class="gtrack"><sc-for list="{{galA}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy"><span>{{g.label}}</span></button></sc-for></div></div><div class="gmarq gright"><div class="gtrack"><sc-for list="{{galB}}" as="g" hint-placeholder-count="10"><button class="gitem" onClick="{{g.open}}" aria-label="Agrandir : {{g.label}}"><img src="{{g.src}}" alt="{{g.label}}" loading="lazy"><span>{{g.label}}</span></button></sc-for></div></div></div><p class="ghint">Cliquez sur une photo pour l'agrandir</p>
 </div>
 </section>
 
 <!-- ============ VLOGS VOIX OFF ============ -->
 
-<!-- ============ PREUVE MICRO-INFLUENCE ============ -->
-<section id="impact" aria-label="Pourquoi une petite créatrice" class="proof">
-<div class="proof-glow" aria-hidden="true"></div>
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; position: relative; display: flex; flex-direction: column; gap: 44px">
-<div class="reveal" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #D9BB8E">Pourquoi une petite créatrice ?</p>
-<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(38px, 4.8vw, 64px); line-height: 1.04; color: #FBF8F3">Petite communauté, <em style="color: #D9BB8E">grand impact.</em></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E0D2C1">Le nombre d'abonnés ne fait pas tout. Ce qui compte pour votre établissement, c'est l'attention réelle, la confiance et des contenus que vous pouvez réutiliser partout.</p>
-</div>
-<div class="proof-grid">
-<div class="pcard tilt3d" data-3d=""><p class="pnum serif">×16</p><p class="ptitle">Mes posts vus bien au-delà de ma communauté</p><p class="ptext">Plus de 114 000 vues sur mes 12 derniers posts Instagram, pour environ 600 abonnés : chaque post est vu en moyenne 16 fois plus que mon nombre d'abonnés.</p><p class="psrc">Mes statistiques Instagram</p></div>
-<div class="pcard tilt3d" data-3d=""><p class="pnum serif">8,7 %</p><p class="ptitle">d'engagement moyen chez les micro-créateurs sur TikTok</p><p class="ptext">Sur TikTok, plus le compte est petit, plus le taux d'engagement est élevé : 10,3 % chez les nano-influenceurs, 8,7 % chez les micro-influenceurs.</p><p class="psrc">Influencer Marketing Hub, 2024</p></div>
-<div class="pcard tilt3d" data-3d=""><p class="pnum serif">×3</p><p class="ptitle">plus d'engagement que les très gros comptes sur Instagram</p><p class="ptext">Les micro-influenceurs atteignent 3,86 % d'engagement, contre 1,21 % pour les méga-influenceurs.</p><p class="psrc">Sociallyin, 2025</p></div>
-<div class="pcard tilt3d" data-3d=""><p class="pnum serif">60 %</p><p class="ptitle">des consommateurs jugent le contenu UGC le plus authentique</p><p class="ptext">Un contenu tourné par une vraie personne qui vit l'expérience inspire davantage confiance qu'une publicité classique.</p><p class="psrc">Stackla, enquête consommateurs</p></div>
-<div class="pcard pcard-wide tilt3d" data-3d=""><p class="pnum serif">∞</p><p class="ptitle">Des contenus qui travaillent pour vous, longtemps</p><p class="ptext">Mes photos et vidéos ne vivent pas que sur mes réseaux : vous pouvez les publier sur votre Instagram, votre site, vos publicités ou vos réservations. La portée ne dépend plus de ma communauté, mais de la vôtre.</p><p class="psrc">Droits d'utilisation inclus selon l'accord</p></div>
-</div>
-</div>
-</section>
+
 
 
 <!-- ============ CE QUE J'APPORTE ============ -->
-<section id="services" style="padding: 120px 0; background: #EBDFCF; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .22; right: 0; top: 40px"><div class="gust" style="transform-origin: 100% 25%; animation-duration: 10s; animation-delay: -1s"><img loading="lazy" decoding="async" src="media/sh_palm_r.webp?v=12111735" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 100% 25%"></div></div>
+<section id="services" style="padding: 120px 0; background: #EBDFCF; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .22; right: 0; top: 40px"><div class="gust" style="transform-origin: 100% 25%; animation-duration: 10s; animation-delay: -1s"><img loading="lazy" decoding="async" src="media/sh_palm_r.webp?v=12111743" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 100% 25%"></div></div>
 
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 48px; position: relative">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
@@ -551,7 +596,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 <!-- ============ ALI TRAVEL (sous l'eau) ============ -->
 <section id="alitravel" style="padding: 150px 0; background: linear-gradient(180deg, #0B6E80 0%, #06485E 45%, #032838 100%); color: #FBF8F3; position: relative; overflow: hidden">
 
-<img loading="lazy" decoding="async" src="media/sunset_ali.webp?v=12111735" alt="" aria-hidden="true" class="sunsetbg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,18,40,.78) 0%, rgba(8,18,40,.5) 45%, rgba(8,18,40,.08) 75%), linear-gradient(180deg, rgba(8,18,40,.45), transparent 25%)"></div>
+<img loading="lazy" decoding="async" src="media/sunset_ali.webp?v=12111743" alt="" aria-hidden="true" class="sunsetbg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,18,40,.78) 0%, rgba(8,18,40,.5) 45%, rgba(8,18,40,.08) 75%), linear-gradient(180deg, rgba(8,18,40,.45), transparent 25%)"></div>
 <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
 <div class="reveal" style="flex: 1 1 460px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #D9BB8E">Ali Travel · mon bonus</p>
@@ -566,7 +611,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 
 <!-- ============ MODÈLE PHOTO ============ -->
 <section id="modele" aria-label="Modèle photo" style="padding: 130px 0; background: #F8F3EC; position: relative; overflow: hidden">
-<div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .26; left: 0; top: 40px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12s; animation-delay: 0s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111735" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
+<div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .26; left: 0; top: 40px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 12s; animation-delay: 0s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111743" alt="" class="flutter" style="width: 560px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
 <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 44px">
 <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 700px">
@@ -592,6 +637,54 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 <sc-if value="{{mg.hasMore}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{mg.toggle}}"><span>Voir tout</span> <span>{{mg.total}}</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if><sc-if value="{{mg.hasLess}}" hint-placeholder-val="{{false}}"><button class="morebtn" onClick="{{mg.toggle}}"><span>Réduire</span><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11 L9 6 L14 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if>
 </div>
 </sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ PREUVE MICRO-INFLUENCE ============ -->
+<section id="impact" aria-label="Pourquoi une petite créatrice" class="proof2">
+<div class="pwrap">
+<div class="phead reveal">
+<p class="pkick">Mes chiffres · pourquoi ça compte</p>
+<h2 class="serif">Petite communauté, <em>grand impact.</em></h2>
+<p class="pintro">Le nombre d'abonnés ne fait pas tout. Ce qui compte pour votre établissement, c'est l'attention réelle, la confiance et des contenus que vous pouvez réutiliser partout.</p>
+</div>
+<div class="pgrid2">
+<div class="pc pc-main reveal">
+<p class="plab">Mes vues vont bien au-delà de mes abonnés</p>
+<div class="pbars">
+<div class="pbar"><span class="pbn">≈ 600</span><span class="pbt">abonnés Instagram</span><i style="width: 6.5%"></i></div>
+<div class="pbar pbar-hi"><span class="pbn">≈ 9 500</span><span class="pbt">vues en moyenne par post</span><i style="width: 100%"></i></div>
+</div>
+<p class="ptxt">114 000 vues sur mes 12 derniers posts Instagram : chaque post est vu en moyenne <strong>16 fois plus</strong> que mon nombre d'abonnés. L'algorithme montre mon contenu bien au-delà de ma communauté.</p>
+<p class="psrc2">Source : mes statistiques Instagram</p>
+</div>
+<div class="pc reveal">
+<p class="plab">Les petits comptes engagent davantage</p>
+<p class="ptxt pdef">Taux d'engagement = part des personnes qui aiment, commentent ou partagent après avoir vu un post.</p>
+<p class="pplat">Instagram</p>
+<div class="pbars pbars-sm">
+<div class="pbar pbar-hi"><span class="pbn">3,86 %</span><span class="pbt">micro-influenceurs</span><i style="width: 100%"></i></div>
+<div class="pbar"><span class="pbn">1,21 %</span><span class="pbt">méga-influenceurs</span><i style="width: 31%"></i></div>
+</div>
+<p class="pplat">TikTok</p>
+<div class="pbars pbars-sm">
+<div class="pbar pbar-hi"><span class="pbn">8,7 %</span><span class="pbt">micro-influenceurs</span><i style="width: 84%"></i></div>
+<div class="pbar"><span class="pbn">7,5 %</span><span class="pbt">comptes moyens</span><i style="width: 73%"></i></div>
+</div>
+<p class="psrc2">Sources : Sociallyin 2025 · Influencer Marketing Hub 2024</p>
+</div>
+<div class="pc reveal">
+<p class="plab">La confiance avant tout</p>
+<div class="ppeople" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<p class="ptxt"><strong>6 consommateurs sur 10</strong> jugent le contenu créé par de vraies personnes (UGC) plus authentique qu'une publicité classique.</p>
+<p class="psrc2">Source : Stackla, enquête consommateurs</p>
+</div>
+<div class="pc reveal">
+<p class="plab">Des contenus qui travaillent pour vous</p>
+<p class="ptxt">Mes photos et vidéos ne vivent pas que sur mes réseaux : vous pouvez les publier sur votre Instagram, votre site, vos publicités ou vos pages de réservation. La portée ne dépend plus de ma communauté, mais de la vôtre.</p>
+<p class="psrc2">Droits d'utilisation inclus selon l'accord</p>
+</div>
 </div>
 </div>
 </section>
@@ -670,7 +763,7 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 </section>
 
 <!-- ============ PROCESS ============ -->
-<section aria-label="Comment on travaille ensemble" style="padding: 130px 0 110px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .2; left: 0; top: 20px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 11.5s; animation-delay: -6s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111735" alt="" class="flutter" style="width: 360px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
+<section aria-label="Comment on travaille ensemble" style="padding: 130px 0 110px; position: relative; overflow: hidden"><div aria-hidden="true" class="shade" style="position: absolute; pointer-events: none; z-index: 0; opacity: .2; left: 0; top: 20px"><div class="gust" style="transform-origin: 0% 25%; animation-duration: 11.5s; animation-delay: -6s"><img loading="lazy" decoding="async" src="media/sh_palm_l.webp?v=12111743" alt="" class="flutter" style="width: 360px; max-width: 60vw; height: auto; display: block; transform-origin: 0% 25%"></div></div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 56px">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
 <p style="margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #7B2D3B">Comment on travaille ensemble</p>
@@ -854,6 +947,29 @@ Ce que j'ai déjà vécu (clique pour voir)</p>
 <script>
 
 var I18N_EN = {
+"Mes chiffres · pourquoi ça compte": "My numbers · why they matter",
+"Mes vues vont bien au-delà de mes abonnés": "My views go far beyond my followers",
+"≈ 600": "≈ 600", "abonnés Instagram": "Instagram followers",
+"≈ 9 500": "≈ 9,500", "vues en moyenne par post": "average views per post",
+"114 000 vues sur mes 12 derniers posts Instagram : chaque post est vu en moyenne": "114,000 views on my last 12 Instagram posts: each post is seen on average",
+"16 fois plus": "16 times more",
+"que mon nombre d'abonnés. L'algorithme montre mon contenu bien au-delà de ma communauté.": "than my follower count. The algorithm shows my content far beyond my community.",
+"Source : mes statistiques Instagram": "Source: my Instagram stats",
+"Les petits comptes engagent davantage": "Smaller accounts engage more",
+"Taux d'engagement = part des personnes qui aiment, commentent ou partagent après avoir vu un post.": "Engagement rate = share of people who like, comment or share after seeing a post.",
+"micro-influenceurs": "micro-influencers", "méga-influenceurs": "mega-influencers", "comptes moyens": "mid-size accounts",
+"Sources : Sociallyin 2025 · Influencer Marketing Hub 2024": "Sources: Sociallyin 2025 · Influencer Marketing Hub 2024",
+"La confiance avant tout": "Trust comes first",
+"6 consommateurs sur 10": "6 in 10 consumers",
+"jugent le contenu créé par de vraies personnes (UGC) plus authentique qu'une publicité classique.": "find content created by real people (UGC) more authentic than a classic ad.",
+"Source : Stackla, enquête consommateurs": "Source: Stackla, consumer survey",
+"Des contenus qui travaillent pour vous": "Content that works for you",
+"Mes photos et vidéos ne vivent pas que sur mes réseaux : vous pouvez les publier sur votre Instagram, votre site, vos publicités ou vos pages de réservation. La portée ne dépend plus de ma communauté, mais de la vôtre.": "My photos and videos don't only live on my accounts: you can post them on your Instagram, website, ads or booking pages. Reach no longer depends on my community, but on yours.",
+"Mes chiffres": "My numbers",
+"Cliquez sur une photo pour l'agrandir": "Click a photo to enlarge it",
+"Ce que j'ai": "What I've",
+"déjà vécu": "already lived",
+"Faites glisser · cliquez pour voir": "Swipe · click to see",
 "Créatrice de contenu UGC · Voyage & lifestyle": "UGC content creator · Travel & lifestyle",
 "UGC · Photo · Vidéo · Modèle photo": "UGC · Photo · Video · Photo model",
 "Pourquoi une petite créatrice ?": "Why a small creator?",
@@ -1213,13 +1329,13 @@ var PLACES = [
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/selina-0.jpg?v=12111735",
-"media/selina-1.jpg?v=12111735",
-"media/selina-3.jpg?v=12111735",
-"media/selina-4.jpg?v=12111735",
-"media/selina-5.jpg?v=12111735",
-"media/selina-6.jpg?v=12111735",
-"media/selina-8.jpg?v=12111735"
+"media/selina-0.jpg?v=12111743",
+"media/selina-1.jpg?v=12111743",
+"media/selina-3.jpg?v=12111743",
+"media/selina-4.jpg?v=12111743",
+"media/selina-5.jpg?v=12111743",
+"media/selina-6.jpg?v=12111743",
+"media/selina-8.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1242,14 +1358,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/kanha-0.jpg?v=12111735",
-"media/kanha-1.jpg?v=12111735",
-"media/kanha-2.jpg?v=12111735",
-"media/kanha-3.jpg?v=12111735",
-"media/kanha-4.jpg?v=12111735",
-"media/kanha-5.jpg?v=12111735",
-"media/kanha-6.jpg?v=12111735",
-"media/kb0.jpg?v=12111735"
+"media/kanha-0.jpg?v=12111743",
+"media/kanha-1.jpg?v=12111743",
+"media/kanha-2.jpg?v=12111743",
+"media/kanha-3.jpg?v=12111743",
+"media/kanha-4.jpg?v=12111743",
+"media/kanha-5.jpg?v=12111743",
+"media/kanha-6.jpg?v=12111743",
+"media/kb0.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1263,14 +1379,14 @@ false
 ],
 "vid": [
 {
-"src": "media/e07.mp4?v=12111735",
-"poster": "media/e07.jpg?v=12111735",
+"src": "media/e07.mp4?v=12111743",
+"poster": "media/e07.jpg?v=12111743",
 "me": true,
 "sound": true
 },
 {
-"src": "media/e11.mp4?v=12111735",
-"poster": "media/e11.jpg?v=12111735",
+"src": "media/e11.mp4?v=12111743",
+"poster": "media/e11.jpg?v=12111743",
 "me": true,
 "sound": true
 }
@@ -1286,12 +1402,12 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/lexus-0.jpg?v=12111735",
-"media/lexus-1.jpg?v=12111735",
-"media/lexus-2.jpg?v=12111735",
-"media/lexus-3.jpg?v=12111735",
-"media/lexus-4.jpg?v=12111735",
-"media/lx0.jpg?v=12111735"
+"media/lexus-0.jpg?v=12111743",
+"media/lexus-1.jpg?v=12111743",
+"media/lexus-2.jpg?v=12111743",
+"media/lexus-3.jpg?v=12111743",
+"media/lexus-4.jpg?v=12111743",
+"media/lx0.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1303,8 +1419,8 @@ false
 ],
 "vid": [
 {
-"src": "media/e03.mp4?v=12111735",
-"poster": "media/e03.jpg?v=12111735",
+"src": "media/e03.mp4?v=12111743",
+"poster": "media/e03.jpg?v=12111743",
 "me": false,
 "sound": true
 }
@@ -1320,11 +1436,11 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/minimes-0.jpg?v=12111735",
-"media/minimes-1.jpg?v=12111735",
-"media/minimes-2.jpg?v=12111735",
-"media/minimes-3.jpg?v=12111735",
-"media/minimes-4.jpg?v=12111735"
+"media/minimes-0.jpg?v=12111743",
+"media/minimes-1.jpg?v=12111743",
+"media/minimes-2.jpg?v=12111743",
+"media/minimes-3.jpg?v=12111743",
+"media/minimes-4.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1335,14 +1451,14 @@ false
 ],
 "vid": [
 {
-"src": "media/minimes-0.mp4?v=12111735",
-"poster": "media/minimes-0-1.jpg?v=12111735",
+"src": "media/minimes-0.mp4?v=12111743",
+"poster": "media/minimes-0-1.jpg?v=12111743",
 "me": false,
 "sound": true
 },
 {
-"src": "media/e12.mp4?v=12111735",
-"poster": "media/e12.jpg?v=12111735",
+"src": "media/e12.mp4?v=12111743",
+"poster": "media/e12.jpg?v=12111743",
 "me": true,
 "sound": true
 }
@@ -1358,14 +1474,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/scape-0.jpg?v=12111735",
-"media/scape-1.jpg?v=12111735",
-"media/scape-2.jpg?v=12111735",
-"media/scape-3.jpg?v=12111735",
-"media/scape-4.jpg?v=12111735",
-"media/scape-5.jpg?v=12111735",
-"media/scape-6.jpg?v=12111735",
-"media/sv0.jpg?v=12111735"
+"media/scape-0.jpg?v=12111743",
+"media/scape-1.jpg?v=12111743",
+"media/scape-2.jpg?v=12111743",
+"media/scape-3.jpg?v=12111743",
+"media/scape-4.jpg?v=12111743",
+"media/scape-5.jpg?v=12111743",
+"media/scape-6.jpg?v=12111743",
+"media/sv0.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1379,8 +1495,8 @@ true
 ],
 "vid": [
 {
-"src": "media/e10.mp4?v=12111735",
-"poster": "media/e10.jpg?v=12111735",
+"src": "media/e10.mp4?v=12111743",
+"poster": "media/e10.jpg?v=12111743",
 "me": false,
 "sound": true
 }
@@ -1396,11 +1512,11 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/cretya-0.jpg?v=12111735",
-"media/cretya-1.jpg?v=12111735",
-"media/cretya-2.jpg?v=12111735",
-"media/cretya-3.jpg?v=12111735",
-"media/cretya-4.jpg?v=12111735"
+"media/cretya-0.jpg?v=12111743",
+"media/cretya-1.jpg?v=12111743",
+"media/cretya-2.jpg?v=12111743",
+"media/cretya-3.jpg?v=12111743",
+"media/cretya-4.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1421,9 +1537,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/cavaliers-0.jpg?v=12111735",
-"media/cavaliers-1.jpg?v=12111735",
-"media/cavaliers-2.jpg?v=12111735"
+"media/cavaliers-0.jpg?v=12111743",
+"media/cavaliers-1.jpg?v=12111743",
+"media/cavaliers-2.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1442,10 +1558,10 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/okuta-0.jpg?v=12111735",
-"media/okuta-1.jpg?v=12111735",
-"media/okuta-2.jpg?v=12111735",
-"media/okuta-3.jpg?v=12111735"
+"media/okuta-0.jpg?v=12111743",
+"media/okuta-1.jpg?v=12111743",
+"media/okuta-2.jpg?v=12111743",
+"media/okuta-3.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1465,10 +1581,10 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/seaesta-0.jpg?v=12111735",
-"media/seaesta-1.jpg?v=12111735",
-"media/seaesta-2.jpg?v=12111735",
-"media/seaesta-3.jpg?v=12111735"
+"media/seaesta-0.jpg?v=12111743",
+"media/seaesta-1.jpg?v=12111743",
+"media/seaesta-2.jpg?v=12111743",
+"media/seaesta-3.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1488,12 +1604,12 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/bleumathis-0.jpg?v=12111735",
-"media/bleumathis-1.jpg?v=12111735",
-"media/bleumathis-2.jpg?v=12111735",
-"media/bleumathis-3.jpg?v=12111735",
-"media/bleumathis-4.jpg?v=12111735",
-"media/bm0.jpg?v=12111735"
+"media/bleumathis-0.jpg?v=12111743",
+"media/bleumathis-1.jpg?v=12111743",
+"media/bleumathis-2.jpg?v=12111743",
+"media/bleumathis-3.jpg?v=12111743",
+"media/bleumathis-4.jpg?v=12111743",
+"media/bm0.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1515,10 +1631,10 @@ false
 "vlog": "Vlog en voix off",
 "vlogDur": "54 s",
 "img": [
-"media/begude-0.jpg?v=12111735",
-"media/begude-1.jpg?v=12111735",
-"media/begude-2.jpg?v=12111735",
-"media/bg0.jpg?v=12111735"
+"media/begude-0.jpg?v=12111743",
+"media/begude-1.jpg?v=12111743",
+"media/begude-2.jpg?v=12111743",
+"media/bg0.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1528,14 +1644,14 @@ false
 ],
 "vid": [
 {
-"src": "media/begude-entier.mp4?v=12111735",
-"poster": "media/begude-full.jpg?v=12111735",
+"src": "media/begude-entier.mp4?v=12111743",
+"poster": "media/begude-full.jpg?v=12111743",
 "me": true,
 "sound": true
 },
 {
-"src": "media/e01.mp4?v=12111735",
-"poster": "media/e01.jpg?v=12111735",
+"src": "media/e01.mp4?v=12111743",
+"poster": "media/e01.jpg?v=12111743",
 "me": false,
 "sound": true
 }
@@ -1551,13 +1667,13 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/atlas-0.jpg?v=12111735",
-"media/atlas-1.jpg?v=12111735",
-"media/atlas-2.jpg?v=12111735",
-"media/atlas-3.jpg?v=12111735",
-"media/atlas-4.jpg?v=12111735",
-"media/atlas-5.jpg?v=12111735",
-"media/at1.jpg?v=12111735"
+"media/atlas-0.jpg?v=12111743",
+"media/atlas-1.jpg?v=12111743",
+"media/atlas-2.jpg?v=12111743",
+"media/atlas-3.jpg?v=12111743",
+"media/atlas-4.jpg?v=12111743",
+"media/atlas-5.jpg?v=12111743",
+"media/at1.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1580,9 +1696,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/aquabella-0.jpg?v=12111735",
-"media/aquabella-1.jpg?v=12111735",
-"media/aquabella-2.jpg?v=12111735"
+"media/aquabella-0.jpg?v=12111743",
+"media/aquabella-1.jpg?v=12111743",
+"media/aquabella-2.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1601,9 +1717,9 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/majorelle-0.jpg?v=12111735",
-"media/majorelle-1.jpg?v=12111735",
-"media/majorelle-2.jpg?v=12111735"
+"media/majorelle-0.jpg?v=12111743",
+"media/majorelle-1.jpg?v=12111743",
+"media/majorelle-2.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1622,9 +1738,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ouzoud-0.jpg?v=12111735",
-"media/ouzoud-1.jpg?v=12111735",
-"media/ouzoud-2.jpg?v=12111735"
+"media/ouzoud-0.jpg?v=12111743",
+"media/ouzoud-1.jpg?v=12111743",
+"media/ouzoud-2.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1643,8 +1759,8 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/riad-1.jpg?v=12111735",
-"media/riad-2.jpg?v=12111735"
+"media/riad-1.jpg?v=12111743",
+"media/riad-2.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1662,9 +1778,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/dromadaire-0.jpg?v=12111735",
-"media/dromadaire-1.jpg?v=12111735",
-"media/selina-2.jpg?v=12111735"
+"media/dromadaire-0.jpg?v=12111743",
+"media/dromadaire-1.jpg?v=12111743",
+"media/selina-2.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1683,7 +1799,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/wlm-0.jpg?v=12111735"
+"media/wlm-0.jpg?v=12111743"
 ],
 "imgMe": [
 true
@@ -1700,9 +1816,9 @@ true
 "vlog": "Vlog en voix off",
 "vlogDur": "54 s",
 "img": [
-"media/aizu-0.jpg?v=12111735",
-"media/aizu-1.jpg?v=12111735",
-"media/aizu-2.jpg?v=12111735"
+"media/aizu-0.jpg?v=12111743",
+"media/aizu-1.jpg?v=12111743",
+"media/aizu-2.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1711,8 +1827,8 @@ true
 ],
 "vid": [
 {
-"src": "media/aizu-vlog.mp4?v=12111735",
-"poster": "media/aizu-vlog.jpg?v=12111735",
+"src": "media/aizu-vlog.mp4?v=12111743",
+"poster": "media/aizu-vlog.jpg?v=12111743",
 "me": true,
 "sound": true
 }
@@ -1728,7 +1844,7 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/clean-0.jpg?v=12111735"
+"media/clean-0.jpg?v=12111743"
 ],
 "imgMe": [
 false
@@ -1745,7 +1861,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/hana-0.jpg?v=12111735"
+"media/hana-0.jpg?v=12111743"
 ],
 "imgMe": [
 true
@@ -1762,7 +1878,7 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/te0.jpg?v=12111735"
+"media/te0.jpg?v=12111743"
 ],
 "imgMe": [
 false
@@ -1779,7 +1895,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/vieuxmoulin.jpg?v=12111735"
+"media/vieuxmoulin.jpg?v=12111743"
 ],
 "imgMe": [
 false
@@ -1796,8 +1912,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/so0.jpg?v=12111735",
-"media/so1.jpg?v=12111735"
+"media/so0.jpg?v=12111743",
+"media/so1.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1815,13 +1931,13 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ol4.jpg?v=12111735",
-"media/ol3.jpg?v=12111735",
-"media/ol8.jpg?v=12111735",
-"media/ol9.jpg?v=12111735",
-"media/ol0.jpg?v=12111735",
-"media/ol1.jpg?v=12111735",
-"media/ol5.jpg?v=12111735"
+"media/ol4.jpg?v=12111743",
+"media/ol3.jpg?v=12111743",
+"media/ol8.jpg?v=12111743",
+"media/ol9.jpg?v=12111743",
+"media/ol0.jpg?v=12111743",
+"media/ol1.jpg?v=12111743",
+"media/ol5.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1844,8 +1960,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/fr0.jpg?v=12111735",
-"media/fr1.jpg?v=12111735"
+"media/fr0.jpg?v=12111743",
+"media/fr1.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1863,18 +1979,18 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/rs0.jpg?v=12111735",
-"media/rs1.jpg?v=12111735",
-"media/rs2.jpg?v=12111735",
-"media/rs3.jpg?v=12111735",
-"media/rs4.jpg?v=12111735",
-"media/rd0.jpg?v=12111735",
-"media/rd1.jpg?v=12111735",
-"media/rd2.jpg?v=12111735",
-"media/rd3.jpg?v=12111735",
-"media/rd4.jpg?v=12111735",
-"media/rd5.jpg?v=12111735",
-"media/rd6.jpg?v=12111735"
+"media/rs0.jpg?v=12111743",
+"media/rs1.jpg?v=12111743",
+"media/rs2.jpg?v=12111743",
+"media/rs3.jpg?v=12111743",
+"media/rs4.jpg?v=12111743",
+"media/rd0.jpg?v=12111743",
+"media/rd1.jpg?v=12111743",
+"media/rd2.jpg?v=12111743",
+"media/rd3.jpg?v=12111743",
+"media/rd4.jpg?v=12111743",
+"media/rd5.jpg?v=12111743",
+"media/rd6.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1902,7 +2018,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/mk0.jpg?v=12111735"
+"media/mk0.jpg?v=12111743"
 ],
 "imgMe": [
 false
@@ -1919,9 +2035,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/tc2.jpg?v=12111735",
-"media/tc1.jpg?v=12111735",
-"media/tc0.jpg?v=12111735"
+"media/tc2.jpg?v=12111743",
+"media/tc1.jpg?v=12111743",
+"media/tc0.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -1940,8 +2056,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/nb0.jpg?v=12111735",
-"media/nb1.jpg?v=12111735"
+"media/nb0.jpg?v=12111743",
+"media/nb1.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1959,11 +2075,11 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ez0.jpg?v=12111735",
-"media/ez1.jpg?v=12111735",
-"media/ez2.jpg?v=12111735",
-"media/ez3.jpg?v=12111735",
-"media/ez4.jpg?v=12111735"
+"media/ez0.jpg?v=12111743",
+"media/ez1.jpg?v=12111743",
+"media/ez2.jpg?v=12111743",
+"media/ez3.jpg?v=12111743",
+"media/ez4.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -1984,9 +2100,9 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ch0.jpg?v=12111735",
-"media/ch1.jpg?v=12111735",
-"media/ch2.jpg?v=12111735"
+"media/ch0.jpg?v=12111743",
+"media/ch1.jpg?v=12111743",
+"media/ch2.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -2005,14 +2121,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/kc0.jpg?v=12111735",
-"media/kc1.jpg?v=12111735",
-"media/kc2.jpg?v=12111735",
-"media/kc3.jpg?v=12111735",
-"media/kc4.jpg?v=12111735",
-"media/kc5.jpg?v=12111735",
-"media/kc6.jpg?v=12111735",
-"media/kc7.jpg?v=12111735"
+"media/kc0.jpg?v=12111743",
+"media/kc1.jpg?v=12111743",
+"media/kc2.jpg?v=12111743",
+"media/kc3.jpg?v=12111743",
+"media/kc4.jpg?v=12111743",
+"media/kc5.jpg?v=12111743",
+"media/kc6.jpg?v=12111743",
+"media/kc7.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -2036,8 +2152,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ds0.jpg?v=12111735",
-"media/ds1.jpg?v=12111735"
+"media/ds0.jpg?v=12111743",
+"media/ds1.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -2055,12 +2171,12 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/vr0.jpg?v=12111735",
-"media/vr1.jpg?v=12111735",
-"media/vr2.jpg?v=12111735",
-"media/vr3.jpg?v=12111735",
-"media/vr5.jpg?v=12111735",
-"media/vr6.jpg?v=12111735"
+"media/vr0.jpg?v=12111743",
+"media/vr1.jpg?v=12111743",
+"media/vr2.jpg?v=12111743",
+"media/vr3.jpg?v=12111743",
+"media/vr5.jpg?v=12111743",
+"media/vr6.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -2072,8 +2188,8 @@ true
 ],
 "vid": [
 {
-"src": "media/e02.mp4?v=12111735",
-"poster": "media/e02.jpg?v=12111735",
+"src": "media/e02.mp4?v=12111743",
+"poster": "media/e02.jpg?v=12111743",
 "me": false,
 "sound": true
 }
@@ -2089,9 +2205,9 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/lm0.jpg?v=12111735",
-"media/lm1.jpg?v=12111735",
-"media/lm2.jpg?v=12111735"
+"media/lm0.jpg?v=12111743",
+"media/lm1.jpg?v=12111743",
+"media/lm2.jpg?v=12111743"
 ],
 "imgMe": [
 true,
@@ -2110,7 +2226,7 @@ true
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/gm0.jpg?v=12111735"
+"media/gm0.jpg?v=12111743"
 ],
 "imgMe": [
 false
@@ -2127,8 +2243,8 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/ol2.jpg?v=12111735",
-"media/ol7.jpg?v=12111735"
+"media/ol2.jpg?v=12111743",
+"media/ol7.jpg?v=12111743"
 ],
 "imgMe": [
 false,
@@ -2146,7 +2262,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/mb1.jpg?v=12111735"
+"media/mb1.jpg?v=12111743"
 ],
 "imgMe": [
 false
@@ -2163,7 +2279,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/gm1.jpg?v=12111735"
+"media/gm1.jpg?v=12111743"
 ],
 "imgMe": [
 false
@@ -2180,7 +2296,7 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/riad-0.jpg?v=12111735"
+"media/riad-0.jpg?v=12111743"
 ],
 "imgMe": [
 false
@@ -2200,8 +2316,8 @@ false
 "imgMe": [],
 "vid": [
 {
-"src": "media/e04.mp4?v=12111735",
-"poster": "media/e04.jpg?v=12111735",
+"src": "media/e04.mp4?v=12111743",
+"poster": "media/e04.jpg?v=12111743",
 "me": false,
 "sound": true
 }
@@ -2220,8 +2336,8 @@ false
 "imgMe": [],
 "vid": [
 {
-"src": "media/e05.mp4?v=12111735",
-"poster": "media/e05.jpg?v=12111735",
+"src": "media/e05.mp4?v=12111743",
+"poster": "media/e05.jpg?v=12111743",
 "me": true,
 "sound": true
 }
@@ -2240,8 +2356,8 @@ false
 "imgMe": [],
 "vid": [
 {
-"src": "media/e08.mp4?v=12111735",
-"poster": "media/e08.jpg?v=12111735",
+"src": "media/e08.mp4?v=12111743",
+"poster": "media/e08.jpg?v=12111743",
 "me": true,
 "sound": true
 }
@@ -2260,8 +2376,8 @@ false
 "imgMe": [],
 "vid": [
 {
-"src": "media/e09.mp4?v=12111735",
-"poster": "media/e09.jpg?v=12111735",
+"src": "media/e09.mp4?v=12111743",
+"poster": "media/e09.jpg?v=12111743",
 "me": true,
 "sound": true
 }
@@ -2278,14 +2394,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m37.jpg?v=12111735",
-"media/m36.jpg?v=12111735",
-"media/m38.jpg?v=12111735",
-"media/m20.jpg?v=12111735",
-"media/m22.jpg?v=12111735",
-"media/m21.jpg?v=12111735",
-"media/m23.jpg?v=12111735",
-"media/m24.jpg?v=12111735"
+"media/m37.jpg?v=12111743",
+"media/m36.jpg?v=12111743",
+"media/m38.jpg?v=12111743",
+"media/m20.jpg?v=12111743",
+"media/m22.jpg?v=12111743",
+"media/m21.jpg?v=12111743",
+"media/m23.jpg?v=12111743",
+"media/m24.jpg?v=12111743"
 ],
 "vid": []
 },
@@ -2300,10 +2416,10 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m35.jpg?v=12111735",
-"media/m32.jpg?v=12111735",
-"media/m33.jpg?v=12111735",
-"media/m34.jpg?v=12111735"
+"media/m35.jpg?v=12111743",
+"media/m32.jpg?v=12111743",
+"media/m33.jpg?v=12111743",
+"media/m34.jpg?v=12111743"
 ],
 "vid": []
 },
@@ -2318,9 +2434,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m25.jpg?v=12111735",
-"media/m26.jpg?v=12111735",
-"media/m27.jpg?v=12111735"
+"media/m25.jpg?v=12111743",
+"media/m26.jpg?v=12111743",
+"media/m27.jpg?v=12111743"
 ],
 "vid": []
 },
@@ -2335,14 +2451,14 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m40.jpg?v=12111735",
-"media/m41.jpg?v=12111735",
-"media/m42.jpg?v=12111735",
-"media/m43.jpg?v=12111735",
-"media/m44.jpg?v=12111735",
-"media/m45.jpg?v=12111735",
-"media/m46.jpg?v=12111735",
-"media/m47.jpg?v=12111735"
+"media/m40.jpg?v=12111743",
+"media/m41.jpg?v=12111743",
+"media/m42.jpg?v=12111743",
+"media/m43.jpg?v=12111743",
+"media/m44.jpg?v=12111743",
+"media/m45.jpg?v=12111743",
+"media/m46.jpg?v=12111743",
+"media/m47.jpg?v=12111743"
 ],
 "vid": []
 },
@@ -2357,10 +2473,10 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m31.jpg?v=12111735",
-"media/m30.jpg?v=12111735",
-"media/m29.jpg?v=12111735",
-"media/m28.jpg?v=12111735"
+"media/m31.jpg?v=12111743",
+"media/m30.jpg?v=12111743",
+"media/m29.jpg?v=12111743",
+"media/m28.jpg?v=12111743"
 ],
 "vid": []
 },
@@ -2375,9 +2491,9 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m00.jpg?v=12111735",
-"media/m01.jpg?v=12111735",
-"media/m02.jpg?v=12111735"
+"media/m00.jpg?v=12111743",
+"media/m01.jpg?v=12111743",
+"media/m02.jpg?v=12111743"
 ],
 "vid": []
 },
@@ -2392,15 +2508,15 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m07.jpg?v=12111735",
-"media/m05.jpg?v=12111735",
-"media/m04.jpg?v=12111735",
-"media/m06.jpg?v=12111735",
-"media/m09.jpg?v=12111735",
-"media/m08.jpg?v=12111735",
-"media/m10.jpg?v=12111735",
-"media/m11.jpg?v=12111735",
-"media/m12.jpg?v=12111735"
+"media/m07.jpg?v=12111743",
+"media/m05.jpg?v=12111743",
+"media/m04.jpg?v=12111743",
+"media/m06.jpg?v=12111743",
+"media/m09.jpg?v=12111743",
+"media/m08.jpg?v=12111743",
+"media/m10.jpg?v=12111743",
+"media/m11.jpg?v=12111743",
+"media/m12.jpg?v=12111743"
 ],
 "vid": []
 },
@@ -2415,20 +2531,20 @@ false
 "vlog": "",
 "vlogDur": "",
 "img": [
-"media/m14.jpg?v=12111735",
-"media/m17.jpg?v=12111735",
-"media/m13.jpg?v=12111735"
+"media/m14.jpg?v=12111743",
+"media/m17.jpg?v=12111743",
+"media/m13.jpg?v=12111743"
 ],
 "vid": []
 }
 ];
 var GALLERY = [["selina", 0], ["kanha", 0], ["lexus", 2], ["minimes", 2], ["scape", 1], ["cretya", 2], ["cavaliers", 0], ["okuta", 0], ["seaesta", 1], ["bleumathis", 0], ["begude", 0], ["atlas", 1], ["aquabella", 1], ["majorelle", 0], ["ouzoud", 0], ["riad", 1], ["dromadaire", 0], ["wlm", 0], ["aizu", 1], ["clean", 0], ["hana", 0]];
-var HERO = [{"place": "scape", "vi": 0, "src": "media/e10.mp4?v=12111735", "poster": "media/e10.jpg?v=12111735"}, {"place": "minimes", "vi": 0, "src": "media/minimes-0.mp4?v=12111735", "poster": "media/minimes-0-1.jpg?v=12111735"}, {"place": "lexus", "vi": 0, "src": "media/e03.mp4?v=12111735", "poster": "media/e03.jpg?v=12111735"}];
-var HEROBG = {"src": "media/kanha-0-m.mp4?v=12111735", "poster": "media/kanha-0-1.jpg?v=12111735"};
+var HERO = [{"place": "scape", "vi": 0, "src": "media/e10.mp4?v=12111743", "poster": "media/e10.jpg?v=12111743"}, {"place": "minimes", "vi": 0, "src": "media/minimes-0.mp4?v=12111743", "poster": "media/minimes-0-1.jpg?v=12111743"}, {"place": "lexus", "vi": 0, "src": "media/e03.mp4?v=12111743", "poster": "media/e03.jpg?v=12111743"}];
+var HEROBG = {"src": "media/kanha-0-m.mp4?v=12111743", "poster": "media/kanha-0-1.jpg?v=12111743"};
 var COUNTRIES = ['France', 'Maroc', 'Indonésie', 'Malaisie', 'Singapour', 'Sénégal', 'Croatie', 'Grèce', 'Italie', 'Portugal', 'Espagne', 'Angleterre', 'Albanie'];
-var SOCIAL_IMGS = ["media/selina-1.jpg?v=12111735", "media/kanha-1.jpg?v=12111735", "media/lexus-1.jpg?v=12111735", "media/scape-1.jpg?v=12111735", "media/cretya-1.jpg?v=12111735", "media/minimes-1.jpg?v=12111735", "media/okuta-0.jpg?v=12111735", "media/cavaliers-0.jpg?v=12111735", "media/majorelle-0.jpg?v=12111735", "media/atlas-0.jpg?v=12111735", "media/seaesta-0.jpg?v=12111735", "media/bleumathis-0.jpg?v=12111735", "media/aquabella-0.jpg?v=12111735", "media/ouzoud-0.jpg?v=12111735", "media/riad-0.jpg?v=12111735"];
-var TK_TILES = [{"src": "media/tk_t00.jpg?v=12111735", "v": "18,6k"}, {"src": "media/tk_t01.jpg?v=12111735", "v": "5 042"}, {"src": "media/tk_t02.jpg?v=12111735", "v": "967"}, {"src": "media/tk_t03.jpg?v=12111735", "v": "3 060"}, {"src": "media/tk_t04.jpg?v=12111735", "v": "873"}, {"src": "media/tk_t05.jpg?v=12111735", "v": "792"}, {"src": "media/tk_t06.jpg?v=12111735", "v": "801"}, {"src": "media/tk_t07.jpg?v=12111735", "v": "936"}, {"src": "media/tk_t08.jpg?v=12111735", "v": "49,9k"}, {"src": "media/tk_t09.jpg?v=12111735", "v": "1 557"}, {"src": "media/tk_t10.jpg?v=12111735", "v": "4 696"}, {"src": "media/tk_t11.jpg?v=12111735", "v": "1 462"}];
-var IG_TILES = [{"src": "media/ig_t0.jpg?v=12111735", "v": "17,6k"}, {"src": "media/ig_t1.jpg?v=12111735", "v": "2 328"}, {"src": "media/ig_t2.jpg?v=12111735", "v": "11,4k"}, {"src": "media/ig_t3.jpg?v=12111735", "v": "2 911"}, {"src": "media/ig_t4.jpg?v=12111735", "v": "597"}, {"src": "media/ig_t5.jpg?v=12111735", "v": "15,9k"}, {"src": "media/ig_t6.jpg?v=12111735", "v": "14,3k"}, {"src": "media/ig_t7.jpg?v=12111735", "v": "1 333"}, {"src": "media/ig_t8.jpg?v=12111735", "v": "20,2k"}, {"src": "media/ig_t9.jpg?v=12111735", "v": "10,4k"}, {"src": "media/ig_t10.jpg?v=12111735", "v": "14,6k"}, {"src": "media/ig_t11.jpg?v=12111735", "v": "2 533"}];
+var SOCIAL_IMGS = ["media/selina-1.jpg?v=12111743", "media/kanha-1.jpg?v=12111743", "media/lexus-1.jpg?v=12111743", "media/scape-1.jpg?v=12111743", "media/cretya-1.jpg?v=12111743", "media/minimes-1.jpg?v=12111743", "media/okuta-0.jpg?v=12111743", "media/cavaliers-0.jpg?v=12111743", "media/majorelle-0.jpg?v=12111743", "media/atlas-0.jpg?v=12111743", "media/seaesta-0.jpg?v=12111743", "media/bleumathis-0.jpg?v=12111743", "media/aquabella-0.jpg?v=12111743", "media/ouzoud-0.jpg?v=12111743", "media/riad-0.jpg?v=12111743"];
+var TK_TILES = [{"src": "media/tk_t00.jpg?v=12111743", "v": "18,6k"}, {"src": "media/tk_t01.jpg?v=12111743", "v": "5 042"}, {"src": "media/tk_t02.jpg?v=12111743", "v": "967"}, {"src": "media/tk_t03.jpg?v=12111743", "v": "3 060"}, {"src": "media/tk_t04.jpg?v=12111743", "v": "873"}, {"src": "media/tk_t05.jpg?v=12111743", "v": "792"}, {"src": "media/tk_t06.jpg?v=12111743", "v": "801"}, {"src": "media/tk_t07.jpg?v=12111743", "v": "936"}, {"src": "media/tk_t08.jpg?v=12111743", "v": "49,9k"}, {"src": "media/tk_t09.jpg?v=12111743", "v": "1 557"}, {"src": "media/tk_t10.jpg?v=12111743", "v": "4 696"}, {"src": "media/tk_t11.jpg?v=12111743", "v": "1 462"}];
+var IG_TILES = [{"src": "media/ig_t0.jpg?v=12111743", "v": "17,6k"}, {"src": "media/ig_t1.jpg?v=12111743", "v": "2 328"}, {"src": "media/ig_t2.jpg?v=12111743", "v": "11,4k"}, {"src": "media/ig_t3.jpg?v=12111743", "v": "2 911"}, {"src": "media/ig_t4.jpg?v=12111743", "v": "597"}, {"src": "media/ig_t5.jpg?v=12111743", "v": "15,9k"}, {"src": "media/ig_t6.jpg?v=12111743", "v": "14,3k"}, {"src": "media/ig_t7.jpg?v=12111743", "v": "1 333"}, {"src": "media/ig_t8.jpg?v=12111743", "v": "20,2k"}, {"src": "media/ig_t9.jpg?v=12111743", "v": "10,4k"}, {"src": "media/ig_t10.jpg?v=12111743", "v": "14,6k"}, {"src": "media/ig_t11.jpg?v=12111743", "v": "2 533"}];
 var EXPS = [
   ['Nuit dans le désert', 'selina'], ['Snorkeling avec les raies manta', 'kanha'], ['Balade à cheval', 'cavaliers'], ['Balade à dos de dromadaire', 'dromadaire'],
   ['Spa L\u2019Occitane', 'minimes'], ['Spa au château', 'begude'], ['Buggy dans la palmeraie', 'wlm'], ['Baignade aux cascades', 'ouzoud'], ['Croisière à Komodo', 'kanha'],
@@ -2436,8 +2552,8 @@ var EXPS = [
   ['Paddle dans une crique', 'hana'], ['Île secrète', 'bleumathis'], ['Dîner face au volcan', 'okuta'], ['Nager avec une tortue', 'kanha']
 ];
 var EXP_BG = ['#D9BF98', '#E5D7BF', '#F2D9A6', '#E3CFAE', '#EBDFCF', '#F6C9B4'];
-var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['impact', 'Pourquoi moi'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
-var PORTRAIT = "media/portrait.jpg?v=12111735";
+var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['impact', 'Mes chiffres'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
+var PORTRAIT = "media/portrait.jpg?v=12111743";
 
 class Component extends DCLogic {
   constructor(props) {
@@ -2751,7 +2867,11 @@ class Component extends DCLogic {
       groups: groups, shoots: shoots, mtabs: mtabs, mPhotos: mPhotos, mGroups: mGroups, shootCats: shoots.map(function (p) { return p.shootCat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }), gallery: gallery, marquee: marquee, hero: hero,
       lang: langVals,
       portrait: PORTRAIT, heroBg: HEROBG, setHeroBg: self.heroBgRef,
-      exps: EXPS.map(function (e, i) { return { label: e[0], bg: EXP_BG[i % EXP_BG.length], delay: (-(i * 0.7) % 5) + 's', open: function () { self.openPlace(e[1], 0); } }; }),
+      galA: (function () { var g = gallery.filter(function (x, i) { return i % 2 === 0; }); return g.concat(g); })(),
+      galB: (function () { var g = gallery.filter(function (x, i) { return i % 2 === 1; }); return g.concat(g); })(),
+      exps: (function () { var cnt = {}, by = {}; PLACES.forEach(function (p) { by[p.id] = p; });
+        return EXPS.map(function (e, i) { var p = by[e[1]], k = cnt[e[1]] = (cnt[e[1]] === undefined ? 0 : cnt[e[1]] + 1), n = p && p.img.length ? k % p.img.length : 0;
+          return { label: e[0], bg: EXP_BG[i % EXP_BG.length], delay: (-(i * 0.7) % 5) + 's', num: (i < 9 ? '0' : '') + (i + 1), src: p && p.img.length ? p.img[n] : '', open: function () { self.openPlace(e[1], n); } }; }); })(),
       igGrid: IG_TILES,
       tkGrid: TK_TILES,
       vlogs: PLACES.filter(function (p) { return !!p.vlog; }).map(function (p, i) { var v = p.vid[0]; return { name: p.name, where: p.where, src: v.src, poster: v.poster, dur: p.vlogDur || '1 min', ref: self.vlogRefs[i % 6], open: function () { self.openPlace(p.id, p.img.length); } }; }),

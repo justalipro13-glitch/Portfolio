@@ -42,7 +42,7 @@ var EXPS = [
   ['Paddle dans une crique', 'hana'], ['Île secrète', 'bleumathis'], ['Dîner face au volcan', 'okuta'], ['Nager avec une tortue', 'kanha']
 ];
 var EXP_BG = ['#9FDCD5', '#CDE5C4', '#F2D9A6', '#B8E0C2', '#DCEEE6', '#F6C9B4'];
-var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['impact', 'Pourquoi moi'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
+var SECTIONS = [['top', 'Accueil'], ['moi', 'Qui suis-je'], ['experiences', 'Expériences'], ['services', 'Ce que j\u2019apporte'], ['alitravel', 'Ali Travel'], ['modele', 'Modèle photo'], ['impact', 'Mes chiffres'], ['reseaux', 'Mes réseaux'], ['contact', 'Contact']];
 var PORTRAIT = __PORTRAIT__;
 
 class Component extends DCLogic {
@@ -352,7 +352,11 @@ class Component extends DCLogic {
       openMentions: function () { self.setState({ legal: 'm' }); }, openPrivacy: function () { self.setState({ legal: 'p' }); }, openRights: function () { self.setState({ legal: 'r' }); }, closeLegal: function () { self.setState({ legal: '' }); },
       groups: groups, shoots: shoots, mtabs: mtabs, mPhotos: mPhotos, mGroups: mGroups, shootCats: shoots.map(function (p) { return p.shootCat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }), gallery: gallery, marquee: marquee, hero: hero,
       portrait: PORTRAIT, heroBg: HEROBG, setHeroBg: self.heroBgRef,
-      exps: EXPS.map(function (e, i) { return { label: e[0], bg: EXP_BG[i % EXP_BG.length], delay: (-(i * 0.7) % 5) + 's', open: function () { self.openPlace(e[1], 0); } }; }),
+      galA: (function () { var g = gallery.filter(function (x, i) { return i % 2 === 0; }); return g.concat(g); })(),
+      galB: (function () { var g = gallery.filter(function (x, i) { return i % 2 === 1; }); return g.concat(g); })(),
+      exps: (function () { var cnt = {}, by = {}; PLACES.forEach(function (p) { by[p.id] = p; });
+        return EXPS.map(function (e, i) { var p = by[e[1]], k = cnt[e[1]] = (cnt[e[1]] === undefined ? 0 : cnt[e[1]] + 1), n = p && p.img.length ? k % p.img.length : 0;
+          return { label: e[0], bg: EXP_BG[i % EXP_BG.length], delay: (-(i * 0.7) % 5) + 's', num: (i < 9 ? '0' : '') + (i + 1), src: p && p.img.length ? p.img[n] : '', open: function () { self.openPlace(e[1], n); } }; }); })(),
       igGrid: IG_TILES,
       tkGrid: TK_TILES,
       vlogs: PLACES.filter(function (p) { return !!p.vlog; }).map(function (p, i) { var v = p.vid[0]; return { name: p.name, where: p.where, src: v.src, poster: v.poster, dur: p.vlogDur || '1 min', ref: self.vlogRefs[i % 6], open: function () { self.openPlace(p.id, p.img.length); } }; }),
