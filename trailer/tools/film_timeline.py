@@ -175,6 +175,11 @@ TEXTS = [
     ("p1", 10.5, 11.7, "word", "VÉLO · MON CHIEN", {"pos": "high", "small": True}),
     ("p1", 12.2, 13.4, "word", "CUISINER", {"pos": "high", "small": True}),
     ("p1", 13.5, 14.7, "word", "DANSER · EN FAMILLE", {"pos": "high", "small": True}),
+    ("p2", 0.2, 2.8, "word", "ESCAPE GAME", {"pos": "high", "small": True}),
+    ("p2", 3.2, 5.8, "word", "PATINOIRE", {"pos": "high", "small": True}),
+    ("p2", 6.2, 9.2, "word", "FÊTE FORAINE", {"pos": "high", "small": True}),
+    ("p2", 9.5, 12.2, "word", "MUSÉES", {"pos": "high", "small": True}),
+    ("p2", 12.5, 14.8, "word", "ÉVÉNEMENTS AUTO", {"pos": "high", "small": True}),
     ("ph", 0.2, 2.3, "word", "CHEVAL", {"pos": "high", "small": True}),
 
     # X
