@@ -9,6 +9,8 @@ html,body{margin:0;background:transparent;overflow:hidden}
 #stage{position:relative;overflow:hidden}
 .el{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
 .word{font-family:Osw;font-weight:700;color:#FFF8EE;text-shadow:0 0.03em 0.12em rgba(20,8,4,.75),0 0.04em 0.5em rgba(20,8,4,.6);padding:40px 0 50px;background:radial-gradient(ellipse 55% 50% at 50% 50%,rgba(18,9,5,.42),rgba(18,9,5,0) 100%)}
+.word .g{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);color:transparent;-webkit-text-stroke:3px rgba(255,248,238,.45);font-size:1.9em;letter-spacing:.06em;white-space:nowrap;text-shadow:none;pointer-events:none}
+.word .c{display:inline-block;white-space:pre}
 .word .rule{display:block;margin:0.18em auto 0;height:3px;background:#D4A55A;border-radius:2px}
 .title{font-family:Osw;font-weight:600;color:#FFF8EE;letter-spacing:.35em;text-shadow:0 0.05em 0.4em rgba(30,10,0,.5)}
 .title .s{display:block;font-family:Pin;font-weight:400;letter-spacing:0;color:#F3D9A4;margin-top:-0.25em}
@@ -37,15 +39,18 @@ function setup(items,vertical){
   V=vertical; W=V?1080:1920; H=V?1920:1080; ITEMS=items;
   const st=document.getElementById('stage'); st.style.width=W+'px'; st.style.height=H+'px';
   document.body.style.width=W+'px'; document.body.style.height=H+'px';
-  const u=V?1.0:1.0;
+  const u=V?1.0:1.0; let WI=0, WI2=0, HI=0;
   for(const it of items){
     const d=document.createElement('div'); d.className='el '+it.kind; it.d=d;
     const k=it.kind, o=it.opt||{};
     if(k==='word'){
-      let fs=(o.small?(V?92:120):(V?118:170))*(o.fast?1.05:1); if(o.fs) fs=o.fs; fs=Math.min(fs,(V?1500:2600)/Math.max(1,it.text.length));
+      let fs=(o.small?(V?100:150):(V?118:170))*(o.fast?1.05:1); if(o.fs) fs=o.fs; fs=Math.min(fs,(V?1500:2700)/Math.max(1,it.text.length));
       d.style.fontSize=fs+'px';
-      d.innerHTML=`<span class="w">${it.text}</span><span class="rule"></span>`;
-      // zone : en 9:16 les mots vont dans les bandes au-dessus / au-dessous de l'image
+      const STY=['punch','slide','letters','wipe','outline'];
+      it.sty = o.sty || (o.fast ? ['punch','slide','wipe','letters'][(HI++)%4] : STY[(WI++)%STY.length]);
+      it.gold = (WI2++)%2===1;
+      const txt = it.sty==='letters' ? [...it.text].map(ch=>`<span class="c">${ch}</span>`).join('') : it.text;
+      d.innerHTML=(it.sty==='outline'?`<span class="g">${it.text}</span>`:'')+`<span class="w" style="position:relative;color:${it.gold?'#F3D9A4':'#FFF8EE'}">${txt}</span><span class="rule"></span>`;
       let top;
       if(V) top = (o.pos==='low')? 1500 : (o.pos==='mid'? 1560: 250);
       else  top = (o.pos==='low')? 720 : (o.pos==='mid'? 390 : 40);
@@ -82,16 +87,39 @@ function render(t){
     const d=it.d, a=it.start, b=it.end, k=it.kind;
     if(t<a-0.01||t>b+0.01){d.style.display='none';continue}
     d.style.display=(k==='end')?'flex':'block';
-    const fi=(k==='word'&&it.opt.fast)?0.12:0.45, fo=(k==='word'&&it.opt.fast)?0.12:0.4;
+    const fi=(k==='label'||k==='tag')?0.25:0.45, fo=(k==='label'||k==='tag')?0.2:0.4;
     const p=(t-a)/(b-a);
     let op=Math.min(ease((t-a)/fi), ease((b-t)/fo));
     if(k==='word'){
-      const ls=0.04+0.12*easeIO(p); d.querySelector('.w').style.letterSpacing=ls+'em';
-      const r=d.querySelector('.rule'); r.style.width=(ease((t-a)/0.8)*(V?260:360))+'px';
-      const sc=it.opt.fast?(1.12-0.12*ease((t-a)/0.3)):(1.0+0.05*p);
-      const y=(1-ease((t-a)/0.6))*18;
-      d.style.transform=`translateY(${y}px) scale(${sc})`;
-      d.style.filter=`blur(${(1-ease((t-a)/fi))*8}px)`;
+      const dt=t-a, rem=b-t, sty=it.sty, w=d.querySelector('.w');
+      const r=d.querySelector('.rule'); r.style.width=(ease((dt-0.1)/0.4)*(V?260:420))+'px';
+      w.style.letterSpacing='0.06em';
+      let tf='', bl=0;
+      op=Math.min(ease(dt/0.08), ease(rem/0.16));
+      const ex=1-ease(rem/0.18);               // sortie : petit zoom + flou
+      if(sty==='punch'){
+        const sc=1+0.85*(1-ease(dt/0.2))+0.04*Math.min(1,dt/(b-a))+0.1*ex;
+        const sh=Math.sin(dt*70)*7*Math.max(0,1-dt/0.4);
+        tf=`translateX(${sh}px) scale(${sc})`; bl=(1-ease(dt/0.16))*10+ex*8;
+      } else if(sty==='slide'){
+        const x=-(W*0.4)*(1-ease(dt/0.28)) + (W*0.3)*Math.pow(ex,2);
+        const sk=16*(1-ease(dt/0.32)) - 16*ex;
+        tf=`translateX(${x}px) skewX(${sk}deg)`; bl=(1-ease(dt/0.2))*6;
+      } else if(sty==='letters'){
+        const cs=d.querySelectorAll('.c');
+        cs.forEach((c,i)=>{const q=ease((dt-i*0.03)/0.16); c.style.opacity=q; c.style.transform=`translateY(${(1-q)*-50}px) scale(${1.4-0.4*q})`;});
+        tf=`scale(${1+0.03*Math.min(1,dt/(b-a))+0.1*ex})`; bl=ex*8;
+      } else if(sty==='wipe'){
+        const q=ease(dt/0.32);
+        w.style.clipPath=`inset(-20% ${(1-q)*100}% -20% 0)`;
+        w.style.display='inline-block';
+        tf=`scale(${1.02+0.04*Math.min(1,dt/(b-a))+0.1*ex})`; bl=ex*8;
+      } else if(sty==='outline'){
+        const g=d.querySelector('.g');
+        g.style.transform=`translateY(-50%) scale(${1.25+0.25*Math.min(1,dt/(b-a))})`; g.style.opacity=0.9*ease(dt/0.3);
+        tf=`scale(${1+0.4*(1-ease(dt/0.22))+0.1*ex})`; bl=(1-ease(dt/0.18))*8+ex*8;
+      }
+      d.style.transform=tf; d.style.filter=`blur(${bl}px)`;
     } else if(k==='title'){
       d.style.letterSpacing=(0.2+0.25*easeIO(p))+'em';
       d.style.transform=`scale(${1.08-0.08*ease(p*1.4)})`;
@@ -100,10 +128,10 @@ function render(t){
     } else if(k==='line'){
       d.style.transform=`translateY(${(1-ease((t-a)/0.8))*20}px)`;
     } else if(k==='tag'){
-      const x=(1-ease((t-a)/0.7))*-40; d.style.transform=`translateX(${x}px)`;
+      const x=(1-ease((t-a)/0.35))*-120; d.style.transform=`translateX(${x}px)`;
       d.querySelector('.bar').style.width=(ease((t-a-0.2)/0.8)*(V?380:420))+'px';
     } else if(k==='label'){
-      const x=(1-ease((t-a)/0.7))*-30; d.style.transform=`translateX(${x}px)`;
+      const x=(1-ease((t-a)/0.3))*-90; d.style.transform=`translateX(${x}px)`;
       d.querySelector('.bar').style.width=(ease((t-a-0.15)/0.7)*(V?300:340))+'px';
     } else if(k==='quote'){
       const qa=d.querySelector('.qa'), qb=d.querySelector('.qb');

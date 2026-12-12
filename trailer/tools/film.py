@@ -67,7 +67,31 @@ def norm(seg, vertical):
         vf = (f"{vf},split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.12:saturation=1.1[bg];"
               f"[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1,format=yuv420p")
     else:
-        vf += ",scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,unsharp=5:5:0.4,setsar=1,format=yuv420p"
+        vf += ",scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080"
+        kb = o.get('kb')
+        D = max(0.3, b - a)
+        if kb == 'punch':      # gros plan qui se pose vite (accroche)
+            z = f"(1.0+0.16*max(0,1-t/0.35)+0.05*t/{D})"
+        elif kb == 'in':
+            z = f"(1.0+0.12*t/{D})"
+        elif kb == 'out':
+            z = f"(1.12-0.12*t/{D})"
+        elif kb in ('left', 'right', 'up'):
+            z = "1.12"
+        else:
+            z = None
+        if z:
+            if kb == 'left':
+                cx, cy = f"(iw-1920)*(1-t/{D})", "(ih-1080)/2"
+            elif kb == 'right':
+                cx, cy = f"(iw-1920)*t/{D}", "(ih-1080)/2"
+            elif kb == 'up':
+                cx, cy = "(iw-1920)/2", f"(ih-1080)*(1-t/{D})"
+            else:
+                cx, cy = "(iw-1920)/2", "(ih-1080)/2"
+            vf += (f",scale=w='trunc(1920*{z}/2)*2':h=-2:eval=frame:flags=bicubic,"
+                   f"crop=1920:1080:'{cx}':'{cy}'")
+        vf += ",unsharp=5:5:0.4,setsar=1,format=yuv420p"
     amb = o.get('amb', 0)
     d = b - a
     args = ['ffmpeg', '-v', 'error', '-y', '-i', src(f), '-f', 'lavfi', '-t', f'{d}', '-i', 'anullsrc=r=48000:cl=stereo']
