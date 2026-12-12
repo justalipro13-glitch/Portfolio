@@ -162,7 +162,7 @@ def build(vertical):
     fl.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,afade=t=out:st={total-2.5}:d=2.4,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[aout]")
     out = os.path.join(ROOT, f"Alicia-court-metrage-{'9x16' if vertical else '16x9'}.mp4")
     args += ['-filter_complex', ';'.join(fl), '-map', '[vout]', '-map', '[aout]', '-t', f'{total:.3f}',
-             '-c:v', 'libx264', '-preset', 'slow', '-crf', os.environ.get('CRF', '25'), '-maxrate', '3M', '-bufsize', '6M',
+             '-c:v', 'libx264', '-preset', 'slow', '-crf', os.environ.get('CRF', '25'), '-maxrate', os.environ.get('MAXRATE', '1900k'), '-bufsize', '3800k',
              '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out]
     run(args)
     print(out, round(total, 2), 's', round(os.path.getsize(out) / 1e6, 1), 'Mo')

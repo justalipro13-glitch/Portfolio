@@ -42,7 +42,8 @@ SEGMENTS = [
     # ---------- III. FITNESS PARK ----------
     ("f1", "n/f1.mp4", 0.0, 15.0, {"x": "fadeblack", "amb": 0.5}),
     ("f0", "c/s3.mp4", 3.2, 6.6, {"x": "cut"}),
-    ("f3", "n/f3.mp4", 0.0, 15.0, {"x": "fade", "amb": 0.5}),
+    ("f3", "n/f3.mp4", 0.0, 9.0, {"x": "fade", "amb": 0.5}),
+    ("f3b", "n/f3.mp4", 12.0, 15.0, {"x": "fade", "xd": 0.4, "amb": 0.5}),
     ("f5", "n/f5.mp4", 0.0, 15.0, {"x": "fade", "amb": 0.5}),
 
     # ---------- IV. LES MARCHÉS ----------
@@ -120,7 +121,7 @@ TEXTS = [
     ("f1", 4.2, 8.4, "label", "Vente & communication", {"d": "Alternance puis CDI · Orléans & Montauban · 2023-2025"}),
     ("f1", 9.0, 11.6, "word", "RELATIONNEL", {"pos": "high", "small": True}),
     ("f3", 3.4, 6.0, "word", "ORGANISATION", {"pos": "high", "small": True}),
-    ("f3", 9.2, 11.8, "word", "POLYVALENCE", {"pos": "high", "small": True}),
+    ("f3", 6.4, 8.8, "word", "POLYVALENCE", {"pos": "high", "small": True}),
     ("f5", 0.6, 4.6, "label", "L'ouverture d'un club", {"d": "Photos, vidéos et réseaux sociaux"}),
     ("f5", 8.6, 11.4, "word", "COMMUNICATION", {"pos": "high", "small": True}),
 
@@ -170,8 +171,10 @@ TEXTS = [
     ("p1", 0.3, 3.0, "tag", "Tout m'intéresse", {"cap": "Chapitre IX"}),
     ("p1", 3.2, 5.7, "word", "SNORKELING", {"pos": "high", "small": True}),
     ("p1", 6.2, 8.7, "word", "LIRE AU SOLEIL", {"pos": "high", "small": True}),
-    ("p1", 9.2, 11.7, "word", "CHAMPIGNONS · VÉLO · MON CHIEN", {"pos": "high", "small": True}),
-    ("p1", 12.2, 14.7, "word", "CUISINER · DANSER · EN FAMILLE", {"pos": "high", "small": True}),
+    ("p1", 9.2, 10.4, "word", "CHAMPIGNONS", {"pos": "high", "small": True}),
+    ("p1", 10.5, 11.7, "word", "VÉLO · MON CHIEN", {"pos": "high", "small": True}),
+    ("p1", 12.2, 13.4, "word", "CUISINER", {"pos": "high", "small": True}),
+    ("p1", 13.5, 14.7, "word", "DANSER · EN FAMILLE", {"pos": "high", "small": True}),
     ("ph", 0.2, 2.3, "word", "CHEVAL", {"pos": "high", "small": True}),
 
     # X
