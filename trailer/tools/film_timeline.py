@@ -72,8 +72,7 @@ SEGMENTS = [
     # ---------- IX. PASSIONS (montage rapide) ----------
     ("p1", "n/p1.mp4", 0.0, 15.0, {"x": "fadewhite", "amb": 0.45}),
     ("p2", "n/p2.mp4", 0.0, 15.0, {"x": "cut", "amb": 0.45}),
-    ("ph", "c/s7.mp4", 7.4, 9.6, {"x": "cut"}),
-    ("p3", "n/p3.mp4", 0.0, 15.0, {"x": "cut", "amb": 0.45}),
+    ("ph", "c/s7.mp4", 7.4, 9.8, {"x": "cut"}),
 
     # ---------- X. CONCLUSION ----------
     ("z2", "c/s8.mp4", 0.0, 15.0, {"x": "fadeblack", "xd": 1.0}),
@@ -146,6 +145,18 @@ TEXTS = [
 
     # VII (noms des pays : à caler sur les plans de v1 / v2 une fois générés)
     ("v1", 0.3, 3.0, "tag", "Mes voyages", {"cap": "Chapitre VII"}),
+    ("v1", 0.25, 2.8, "label", "Grèce", {"d": "Santorin"}),
+    ("v1", 3.25, 5.8, "label", "Croatie", {"d": "Dubrovnik"}),
+    ("v1", 6.25, 8.8, "label", "Albanie", {"d": "Ksamil"}),
+    ("v1", 9.25, 11.8, "label", "Italie", {"d": "Rome"}),
+    ("v1", 12.25, 14.8, "label", "Espagne", {"d": "Barcelone"}),
+    ("v2", 0.25, 2.8, "label", "Portugal", {"d": "Lisbonne"}),
+    ("v2", 3.25, 5.8, "label", "Royaume-Uni", {"d": "Londres"}),
+    ("v2", 6.25, 8.8, "label", "Sénégal", {"d": "Dakar"}),
+    ("v2", 9.25, 11.8, "label", "Maroc", {"d": "Marrakech"}),
+    ("v2", 12.25, 14.8, "label", "Malaisie", {"d": "Kuala Lumpur"}),
+    ("v3", 0.2, 4.6, "label", "Indonésie", {"d": "Bali · Komodo"}),
+    ("v4", 0.2, 4.6, "label", "Singapour", {"d": "Gardens by the Bay"}),
     ("a1", 0.4, 3.4, "tag", "Ali Travel", {"cap": "Et puis…"}),
     ("a1", 3.6, 7.6, "label", "Fondatrice & travel planner", {"d": "Voyages sur mesure · depuis 2025"}),
     ("a1", 11.2, 14.0, "word", "SUR MESURE", {"pos": "high", "small": True}),
