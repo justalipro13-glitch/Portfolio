@@ -1,0 +1,165 @@
+"""Montage du court-métrage : python3 film.py [h|v|both]
+Images : clips/ (anciens plans, muets) + clips2/ (nouveaux plans, ambiance gardée).
+Son : ambiance des plans + musique (audio/music.wav) + voix (audio/voix/*.mp3 placés par audio/voix.json)
+      avec baisse automatique de la musique sous la voix.
+"""
+import json, subprocess, sys, os, shutil, hashlib
+sys.path.insert(0, os.path.dirname(__file__))
+from film_timeline import SEGMENTS, TEXTS, END_HOLD
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+DIRS = {'c': os.path.join(ROOT, 'clips'), 'n': os.path.join(ROOT, 'clips2')}
+AUD = os.path.join(ROOT, 'audio')
+SCR = os.environ.get('SCR', '/tmp/claude-0/s/076361459566/scratchpad/film')
+os.makedirs(SCR, exist_ok=True)
+XD = 0.6
+
+
+def run(a):
+    subprocess.run(a, check=True)
+
+
+def dur(f):
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
+
+
+def src(f):
+    d, n = f.split('/')
+    return os.path.join(DIRS[d], n)
+
+
+segs = [s for s in SEGMENTS if os.path.exists(src(s[1]))]
+missing = [s[0] for s in SEGMENTS if not os.path.exists(src(s[1]))]
+if missing:
+    print('ATTENTION plans manquants, ignorés :', missing)
+
+# ---- temps de chaque segment dans le film ----
+starts, acc = {}, 0.0
+plan = []
+for i, (sid, f, a, b, o) in enumerate(segs):
+    x = o.get('x', 'fade') if i else 'cut'
+    xd = 0.0 if x == 'cut' else o.get('xd', XD)
+    acc -= xd
+    starts[sid] = acc
+    plan.append((sid, f, a, b, o, x, xd, acc))
+    acc += (b - a)
+total = acc + END_HOLD
+
+items = []
+for sid, a, b, kind, text, opt in TEXTS:
+    if sid not in starts:
+        continue
+    s0 = starts[sid]
+    items.append(dict(start=round(s0 + a, 3), end=round(total if b is None else s0 + b, 3), kind=kind, text=text, opt=opt))
+
+
+def norm(seg, vertical):
+    sid, f, a, b, o = seg[:5]
+    key = hashlib.md5(json.dumps([f, a, b, o, vertical, os.path.getmtime(src(f))]).encode()).hexdigest()[:10]
+    out = os.path.join(SCR, f"seg_{'v' if vertical else 'h'}_{sid}_{key}.mp4")
+    if os.path.exists(out):
+        return out
+    vf = f"trim={a}:{b},setpts=PTS-STARTPTS,fps=30"
+    if 'crop' in o:
+        x, y, w, h = o['crop']
+        vf += f",crop={w}:{h}:{x}:{y}"
+    if vertical:
+        vf = (f"{vf},split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.12:saturation=1.1[bg];"
+              f"[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1,format=yuv420p")
+    else:
+        vf += ",scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,unsharp=5:5:0.4,setsar=1,format=yuv420p"
+    amb = o.get('amb', 0)
+    d = b - a
+    args = ['ffmpeg', '-v', 'error', '-y', '-i', src(f), '-f', 'lavfi', '-t', f'{d}', '-i', 'anullsrc=r=48000:cl=stereo']
+    if amb > 0:
+        af = f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={amb},afade=t=in:d=0.15,afade=t=out:st={max(0, d-0.2)}:d=0.2,apad[ao]"
+    else:
+        af = "[1:a]anull[ao]"
+    args += ['-filter_complex', f"[0:v]{vf}[vo];{af}", '-map', '[vo]', '-map', '[ao]', '-t', f'{d}',
+             '-c:v', 'libx264', '-preset', 'fast', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', out.replace('.mp4', '.mkv')]
+    run(args)
+    os.rename(out.replace('.mp4', '.mkv'), out)
+    return out
+
+
+def build(vertical):
+    tag = 'v' if vertical else 'h'
+    files = [norm(p, vertical) for p in plan]
+    # 1) enchaînement image + ambiance
+    args = ['ffmpeg', '-v', 'error', '-stats', '-y']
+    for f in files:
+        args += ['-f', 'matroska', '-i', f] if False else ['-i', f]
+    fl = [f"[{i}:v]fps=30,settb=1/30,setpts=N/30/TB,format=yuv420p[iv{i}];[{i}:a]aresample=48000,asetpts=N/SR/TB[ia{i}]" for i in range(len(plan))]
+    pv, pa, length = 'iv0', 'ia0', plan[0][3] - plan[0][2]
+    for i in range(1, len(plan)):
+        sid, f, a, b, o, x, xd, st = plan[i]
+        if x == 'cut':
+            fl.append(f"[{pv}][{pa}][iv{i}][ia{i}]concat=n=2:v=1:a=1[xc{i}][y{i}];[xc{i}]settb=1/30[x{i}]")
+        else:
+            fl.append(f"[{pv}][iv{i}]xfade=transition={x}:duration={xd}:offset={length - xd:.3f}[x{i}]")
+            fl.append(f"[{pa}][ia{i}]acrossfade=d={xd}:c1=tri:c2=tri[y{i}]")
+        length += (b - a) - xd
+        pv, pa = f'x{i}', f'y{i}'
+    fl.append(f"[{pv}]tpad=stop_mode=add:stop_duration={END_HOLD}:color=black[vo]")
+    fl.append(f"[{pa}]apad=pad_dur={END_HOLD}[ao]")
+    base = os.path.join(SCR, f'base_{tag}.mkv')
+    run(args + ['-filter_complex', ';'.join(fl), '-map', '[vo]', '-map', '[ao]', '-t', f'{total:.3f}',
+                '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', base])
+
+    # 2) textes animés
+    ij = os.path.join(SCR, f'items_{tag}.json')
+    json.dump(dict(items=items, duration=total), open(ij, 'w'), ensure_ascii=False)
+    fr = os.path.join(SCR, f'frames_{tag}')
+    shutil.rmtree(fr, ignore_errors=True)
+    run(['node', os.path.join(ROOT, 'tools', 'render_overlay.js'), ij, fr, '1' if vertical else '0'])
+
+    # 3) son : ambiance + musique (baissée sous la voix) + voix
+    args = ['ffmpeg', '-v', 'error', '-stats', '-y', '-i', base, '-framerate', '30', '-i', os.path.join(fr, '%05d.png')]
+    fl = ["[1:v]format=rgba[ov]",
+          f"[0:v][ov]overlay=0:0:format=auto,fade=t=in:st=0:d=0.5,fade=t=out:st={total-1.6}:d=1.5,format=yuv420p[vout]",
+          "[0:a]volume=1.0[amb]"]
+    mix = ['[amb]']
+    n = 2
+    music = os.path.join(AUD, 'music.wav')
+    vj = os.path.join(AUD, 'voix.json')
+    voices = json.load(open(vj)) if os.path.exists(vj) else []
+    voices = [v for v in voices if v['seg'] in starts and os.path.exists(os.path.join(AUD, 'voix', v['file']))]
+    if voices:
+        parts = []
+        for v in voices:
+            args += ['-i', os.path.join(AUD, 'voix', v['file'])]
+            ms = int((starts[v['seg']] + v['t']) * 1000)
+            fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v.get('gain', 1.0)},adelay={ms}|{ms}[vo{n}]")
+            parts.append(f'[vo{n}]')
+            n += 1
+        fl.append(f"{''.join(parts)}amix=inputs={len(parts)}:normalize=0,apad,atrim=0:{total:.3f},asplit=2[voice][vkey]")
+    if os.path.exists(music):
+        args += ['-stream_loop', '-1', '-i', music]
+        fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},volume=0.55,afade=t=out:st={total-3.5}:d=3.5[mus]")
+        if voices:
+            fl.append("[mus][vkey]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600:makeup=1[musd]")
+            mix.append('[musd]')
+        else:
+            mix.append('[mus]')
+        n += 1
+    if voices:
+        mix.append('[voice]')
+    fl.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,afade=t=out:st={total-2.5}:d=2.4,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[aout]")
+    out = os.path.join(ROOT, f"Alicia-court-metrage-{'9x16' if vertical else '16x9'}.mp4")
+    args += ['-filter_complex', ';'.join(fl), '-map', '[vout]', '-map', '[aout]', '-t', f'{total:.3f}',
+             '-c:v', 'libx264', '-preset', 'slow', '-crf', os.environ.get('CRF', '25'), '-maxrate', '3M', '-bufsize', '6M',
+             '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out]
+    run(args)
+    print(out, round(total, 2), 's', round(os.path.getsize(out) / 1e6, 1), 'Mo')
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'both'
+    print('durée totale', round(total, 2), 's')
+    if mode == 'starts':
+        for k, v in starts.items():
+            print(k, round(v, 2))
+    if mode in ('h', 'both'):
+        build(False)
+    if mode in ('v', 'both'):
+        build(True)

@@ -19,6 +19,10 @@ html,body{margin:0;background:transparent;overflow:hidden}
 .tag .bar{height:2px;background:#D4A55A;margin-top:.1em}
 .quote{font-family:Cor;font-style:italic;color:#FFF8EE;text-shadow:0 3px 20px rgba(40,10,0,.7);line-height:1.15}
 .end{color:#FFF8EE}
+.label{text-align:left}
+.label .k{font-family:Osw;font-weight:600;letter-spacing:.28em;color:#FFF8EE;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.label .d{font-family:Cor;font-style:italic;color:#F3E6D0;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+.label .bar{height:2px;background:#D4A55A;margin:.25em 0 .2em}
 .end .n{font-family:Osw;font-weight:600;letter-spacing:.42em}
 .end .sub{font-family:Cor;font-style:italic;color:#F3E6D0}
 .end .sig{font-family:Pin;color:#E8C27A}
@@ -55,6 +59,9 @@ function setup(items,vertical){
     } else if(k==='tag'){
       d.style.left=(V?70:110)+'px'; d.style.right='auto'; d.style.top=(V?260:90)+'px';
       d.innerHTML=`<div class="cap" style="font-size:${V?30:30}px">${(o.cap||'').toUpperCase()}</div><div class="t" style="font-size:${V?120:128}px">${it.text}</div><div class="bar"></div>`;
+    } else if(k==='label'){
+      d.style.left=(V?70:110)+'px'; d.style.right='auto'; d.style.top=(V?1580:880)+'px';
+      d.innerHTML=`<div class="k" style="font-size:${V?44:46}px">${it.text.toUpperCase()}</div><div class="bar"></div><div class="d" style="font-size:${V?40:40}px">${o.d||''}</div>`;
     } else if(k==='quote'){
       const [a,b]=it.text.split('|');
       d.style.fontSize=(V?70:84)+'px'; d.style.top=(V?1450:790)+'px'; d.style.padding='0 50px';
@@ -63,8 +70,8 @@ function setup(items,vertical){
       d.style.top='0'; d.style.height=H+'px'; d.style.display='flex'; d.style.flexDirection='column';
       d.style.justifyContent='center'; d.style.alignItems='center';
       d.innerHTML=`<div class="n" style="font-size:${V?140:190}px">${it.text}</div>
-        <div class="sub" style="font-size:${V?52:58}px;margin-top:${V?20:10}px;padding:0 60px">Des expériences différentes.<br>Une seule ambition : continuer à grandir.</div>
-        <div class="sig" style="font-size:${V?84:88}px;margin-top:${V?70:46}px">Et si la suite commençait avec vous ?</div>`;
+        <div class="sub" style="font-size:${V?52:58}px;margin-top:${V?20:10}px;padding:0 60px">${o.sub||''}</div>
+        <div class="sig" style="font-size:${V?84:88}px;margin-top:${V?70:46}px;padding:0 40px">${o.sig||''}</div>`;
     }
     st.appendChild(d);
   }
@@ -94,6 +101,9 @@ function render(t){
     } else if(k==='tag'){
       const x=(1-ease((t-a)/0.7))*-40; d.style.transform=`translateX(${x}px)`;
       d.querySelector('.bar').style.width=(ease((t-a-0.2)/0.8)*(V?380:420))+'px';
+    } else if(k==='label'){
+      const x=(1-ease((t-a)/0.7))*-30; d.style.transform=`translateX(${x}px)`;
+      d.querySelector('.bar').style.width=(ease((t-a-0.15)/0.7)*(V?300:340))+'px';
     } else if(k==='quote'){
       const qa=d.querySelector('.qa'), qb=d.querySelector('.qb');
       qa.style.opacity=ease((t-a)/0.6); qb.style.opacity=ease((t-a-1.6)/0.7);

@@ -23,7 +23,7 @@ const fs = require('fs'), path = require('path');
         await page.evaluate(t => render(t), -100);
         await page.screenshot({ path: blank, omitBackground: true });
       }
-      fs.copyFileSync(blank, f); continue;
+      fs.linkSync(blank, f); continue;
     }
     await page.evaluate(t => render(t), t);
     await page.screenshot({ path: f, omitBackground: true });
