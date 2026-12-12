@@ -42,7 +42,7 @@ function setup(items,vertical){
     const d=document.createElement('div'); d.className='el '+it.kind; it.d=d;
     const k=it.kind, o=it.opt||{};
     if(k==='word'){
-      const fs=(o.small?(V?92:120):(V?118:170))*(o.fast?1.05:1);
+      let fs=(o.small?(V?92:120):(V?118:170))*(o.fast?1.05:1); if(o.fs) fs=o.fs; fs=Math.min(fs,(V?1500:2600)/Math.max(1,it.text.length));
       d.style.fontSize=fs+'px';
       d.innerHTML=`<span class="w">${it.text}</span><span class="rule"></span>`;
       // zone : en 9:16 les mots vont dans les bandes au-dessus / au-dessous de l'image
@@ -61,7 +61,8 @@ function setup(items,vertical){
       d.innerHTML=`<div class="cap" style="font-size:${V?30:30}px">${(o.cap||'').toUpperCase()}</div><div class="t" style="font-size:${V?120:128}px">${it.text}</div><div class="bar"></div>`;
     } else if(k==='label'){
       d.style.left=(V?70:110)+'px'; d.style.right='auto'; d.style.top=(V?1580:880)+'px';
-      d.innerHTML=`<div class="k" style="font-size:${V?44:46}px">${it.text.toUpperCase()}</div><div class="bar"></div><div class="d" style="font-size:${V?40:40}px">${o.d||''}</div>`;
+      d.innerHTML=`<div class="k" style="font-size:${V?44:46}px">${it.text.toUpperCase()}</div><div class="bar"></div>`+(o.d?`<div class="d" style="font-size:${V?40:40}px">${o.d}</div>`:'');
+      if(!o.d) d.style.top=(V?1620:930)+'px';
     } else if(k==='quote'){
       const [a,b]=it.text.split('|');
       d.style.fontSize=(V?70:84)+'px'; d.style.top=(V?1450:790)+'px'; d.style.padding='0 50px';
