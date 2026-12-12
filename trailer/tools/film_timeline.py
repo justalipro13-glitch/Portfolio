@@ -92,7 +92,7 @@ SEGMENTS = [
 
     # ---------- X. CONCLUSION ----------
     ("z1", "c/s8.mp4", 0.0, 4.4, {"x": "fadeblack", "xd": 1.0}),
-    ("z2", "c/s8.mp4", 9.0, 15.0, {"x": "fade", "xd": 0.8}),
+    ("z2", "c/s8.mp4", 12.2, 15.0, {"x": "fade", "xd": 0.8}),
 ]
 
 END_HOLD = 4.0
@@ -210,5 +210,5 @@ TEXTS = [
 
     # X
     ("z1", 0.4, 4.4, "quote", "Je n'ai pas suivi un seul chemin.|J'ai construit le mien.", {}),
-    ("z2", 2.4, None, "end", "ALICIA", {"sub": "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.", "sig": "La suite s'écrit maintenant."}),
+    ("z2", 0.6, None, "end", "ALICIA", {"sub": "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.", "sig": "La suite s'écrit maintenant."}),
 ]
