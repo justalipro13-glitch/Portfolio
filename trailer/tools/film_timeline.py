@@ -70,7 +70,8 @@ SEGMENTS = [
     ("k1b", "n/k1.mp4", 3.1, 5.9, {"x": "cut", "kb": "out", "amb": 0.5}),
     ("k1c", "n/k1.mp4", 6.1, 9.3, {"x": "cut", "kb": "right", "amb": 0.5}),
     ("k1d", "n/k1.mp4", 9.5, 11.9, {"x": "cut", "kb": "in", "amb": 0.5}),
-    ("k1e", "n/k1.mp4", 12.1, 14.8, {"x": "cut", "kb": "out", "amb": 0.5}),
+    ("k1e", "n/k3.mp4", 1.0, 4.2, {"x": "fadewhite", "xd": 0.25, "kb": "in", "amb": 0.5}),
+    ("k1f", "n/k3.mp4", 5.8, 10.0, {"x": "cut", "kb": "out", "amb": 0.5}),
 
     # ---------- VII. MES VOYAGES : montage éclair ----------
     ("v01", "n/v1.mp4", 0.6, 1.1, {"x": "fadewhite", "xd": 0.25, "kb": "punch", "amb": 0.45}),
@@ -182,7 +183,8 @@ TEXTS = [
     ("k1b", 0.1, 2.7, "word", "CANVA · CAPCUT · META", W),
     ("k1c", 0.1, 3.1, "word", "À L'AISE FACE CAMÉRA", W),
     ("k1d", 0.1, 2.3, "word", "PLANIFICATION", W),
-    ("k1e", 0.1, 2.6, "word", "STRATÉGIE", W),
+    ("k1e", 0.2, 3.0, "word", "CRÉATIVITÉ", W),
+    ("k1f", 0.2, 4.0, "word", "STRATÉGIE", {"pos": "high", "small": True, "sty": "outline"}),
 
     # VII
     ("v01", 0.05, 1.5, "tag", "Mes voyages", {"cap": "Chapitre VII"}),
