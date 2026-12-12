@@ -3,3 +3,4 @@ f2: garder 3-8 s et 11-15 s seulement (la cliente ressemble à Alicia dans 0-3 s
 f4: 10-13 s, recadrer vers le bas (enseigne avec lettres parasites en haut)
 t2: plaques et un logo de voiture minuscules (9 s) — à flouter si visible
 r1b: 0-3 s, recadrer vers le bas (enseigne avec lettres parasites sur la cabane)
+t3: garder 7-15 s (deux Alicia à l'image avant)

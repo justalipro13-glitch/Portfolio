@@ -50,7 +50,7 @@ SEGMENTS = [
 
     # ---------- V. TRANSAKAUTO ----------
     ("t1", "n/t1.mp4", 4.0, 15.0, {"x": "fadeblack", "amb": 0.5}),
-    ("t3", "n/t3.mp4", 0.0, 15.0, {"x": "fade", "amb": 0.5}),
+    ("t3", "n/t3.mp4", 7.0, 15.0, {"x": "fade", "amb": 0.5}),
     ("t2", "n/t2.mp4", 3.0, 15.0, {"x": "fade", "amb": 0.5}),
     ("t4", "c/s4.mp4", 2.0, 13.6, {"x": "fade"}),
 
@@ -134,7 +134,7 @@ TEXTS = [
     ("t1", 0.3, 3.3, "tag", "TransakAuto", {"cap": "Chapitre V"}),
     ("t1", 3.6, 7.6, "label", "Agente commerciale indépendante", {"d": "Véhicules d'occasion · Aix-en-Provence · depuis 2025"}),
     ("t1", 7.6, 10.2, "word", "PROSPECTION", {"pos": "high", "small": True}),
-    ("t3", 5.0, 7.6, "word", "ESTIMATION", {"pos": "high", "small": True}),
+    ("t3", 0.6, 3.2, "word", "PHOTOS & ANNONCES", {"pos": "high", "small": True}),
     ("t2", 6.8, 9.6, "word", "NÉGOCIATION", {"pos": "high", "small": True}),
     ("t4", 7.6, 10.4, "word", "CONFIANCE", {"pos": "high", "small": True}),
 
