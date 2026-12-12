@@ -85,26 +85,41 @@ def norm(seg, vertical):
 def build(vertical):
     tag = 'v' if vertical else 'h'
     files = [norm(p, vertical) for p in plan]
-    # 1) enchaînement image + ambiance
-    args = ['ffmpeg', '-v', 'error', '-stats', '-y']
-    for f in files:
-        args += ['-f', 'matroska', '-i', f] if False else ['-i', f]
-    fl = [f"[{i}:v]fps=30,settb=1/30,setpts=N/30/TB,format=yuv420p[iv{i}];[{i}:a]aresample=48000,asetpts=N/SR/TB[ia{i}]" for i in range(len(plan))]
-    pv, pa, length = 'iv0', 'ia0', plan[0][3] - plan[0][2]
-    for i in range(1, len(plan)):
-        sid, f, a, b, o, x, xd, st = plan[i]
-        if x == 'cut':
-            fl.append(f"[{pv}][{pa}][iv{i}][ia{i}]concat=n=2:v=1:a=1[xc{i}][y{i}];[xc{i}]settb=1/30[x{i}]")
-        else:
-            fl.append(f"[{pv}][iv{i}]xfade=transition={x}:duration={xd}:offset={length - xd:.3f}[x{i}]")
-            fl.append(f"[{pa}][ia{i}]acrossfade=d={xd}:c1=tri:c2=tri[y{i}]")
-        length += (b - a) - xd
-        pv, pa = f'x{i}', f'y{i}'
-    fl.append(f"[{pv}]tpad=stop_mode=add:stop_duration={END_HOLD}:color=black[vo]")
-    fl.append(f"[{pa}]apad=pad_dur={END_HOLD}[ao]")
+    # 1) enchaînement image + ambiance, par morceaux (mémoire limitée)
+    def chain(entries, out):
+        # entries : liste de (fichier, durée, transition, durée_transition) ; la 1re transition est ignorée
+        args = ['ffmpeg', '-v', 'error', '-y']
+        for e in entries:
+            args += ['-i', e[0]]
+        fl = [f"[{i}:v]fps=30,settb=1/30,setpts=N/30/TB,format=yuv420p[iv{i}];[{i}:a]aresample=48000,asetpts=N/SR/TB[ia{i}]" for i in range(len(entries))]
+        pv, pa, length = 'iv0', 'ia0', entries[0][1]
+        for i in range(1, len(entries)):
+            _, d, x, xd = entries[i]
+            if x == 'cut':
+                fl.append(f"[{pv}][{pa}][iv{i}][ia{i}]concat=n=2:v=1:a=1[xc{i}][y{i}];[xc{i}]settb=1/30[x{i}]")
+            else:
+                fl.append(f"[{pv}][iv{i}]xfade=transition={x}:duration={xd}:offset={length - xd:.3f}[x{i}]")
+                fl.append(f"[{pa}][ia{i}]acrossfade=d={xd}:c1=tri:c2=tri[y{i}]")
+            length += d - xd
+            pv, pa = f'x{i}', f'y{i}'
+        run(args + ['-filter_complex', ';'.join(fl), '-map', f'[{pv}]', '-map', f'[{pa}]', '-t', f'{length:.3f}',
+                    '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', out])
+        return length
+    K = 6
+    chunks = []
+    for c in range(0, len(plan), K):
+        part = plan[c:c + K]
+        ent = [(files[c + j], p[3] - p[2], p[5], p[6]) for j, p in enumerate(part)]
+        cf = os.path.join(SCR, f'chunk_{tag}_{c // K:02d}.mkv')
+        L = chain(ent, cf)
+        chunks.append((cf, L, part[0][5], part[0][6]))
+        print('morceau', c // K, round(L, 2), flush=True)
+    base0 = os.path.join(SCR, f'base0_{tag}.mkv')
+    L = chain(chunks, base0)
     base = os.path.join(SCR, f'base_{tag}.mkv')
-    run(args + ['-filter_complex', ';'.join(fl), '-map', '[vo]', '-map', '[ao]', '-t', f'{total:.3f}',
-                '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', base])
+    run(['ffmpeg', '-v', 'error', '-y', '-i', base0, '-vf', f'tpad=stop_mode=add:stop_duration={END_HOLD}:color=black',
+         '-af', f'apad=pad_dur={END_HOLD}', '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'fast', '-crf', '15',
+         '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', base])
 
     # 2) textes animés
     ij = os.path.join(SCR, f'items_{tag}.json')

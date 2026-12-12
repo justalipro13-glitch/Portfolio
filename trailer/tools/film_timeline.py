@@ -23,7 +23,7 @@ SEGMENTS = [
     ("h11", "n/f1.mp4", 13.0, 13.8, {"x": "cut"}),
     ("h12", "n/p2.mp4", 7.0, 7.7, {"x": "cut"}),
     ("h13", "n/a1.mp4", 12.6, 13.6, {"x": "cut"}),
-    ("h14", "c/s8.mp4", 9.4, 12.4, {"x": "fadewhite", "xd": 0.4}),
+    ("h14", "n/k2.mp4", 10.6, 14.6, {"x": "fadewhite", "xd": 0.4, "amb": 0.5}),
 
     # ---------- OUVERTURE ----------
     ("o1", "c/s1.mp4", 0.0, 12.25, {"x": "fadeblack", "xd": 0.8}),
@@ -76,8 +76,7 @@ SEGMENTS = [
     ("p3", "n/p3.mp4", 0.0, 15.0, {"x": "cut", "amb": 0.45}),
 
     # ---------- X. CONCLUSION ----------
-    ("z1", "n/z1.mp4", 0.0, 15.0, {"x": "fadeblack", "xd": 1.0, "amb": 0.4}),
-    ("z2", "c/s8.mp4", 4.0, 15.0, {"x": "fade"}),
+    ("z2", "c/s8.mp4", 0.0, 15.0, {"x": "fadeblack", "xd": 1.0}),
 ]
 
 END_HOLD = 4.0
@@ -160,6 +159,6 @@ TEXTS = [
     ("p1", 0.3, 3.0, "tag", "Tout m'intéresse", {"cap": "Chapitre IX"}),
 
     # X
-    ("z2", 0.4, 5.6, "quote", "Je n'ai pas suivi un seul chemin.|J'ai construit le mien.", {}),
-    ("z2", 7.2, None, "end", "ALICIA", {"sub": "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.", "sig": "La suite s'écrit maintenant."}),
+    ("z2", 4.6, 9.0, "quote", "Je n'ai pas suivi un seul chemin.|J'ai construit le mien.", {}),
+    ("z2", 10.6, None, "end", "ALICIA", {"sub": "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.", "sig": "La suite s'écrit maintenant."}),
 ]
