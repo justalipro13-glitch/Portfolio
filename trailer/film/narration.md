@@ -10,7 +10,7 @@ tout ce qui n'est pas dans ce message n'est pas raconté.
 
 ---
 
-## 0. Ouverture — Paris s'éveille (plan existant s1)
+## 0. Accroche — flashs rapides de tous les univers, puis titre ; ensuite Paris s'éveille (s1)
 [calme, un peu mystérieux, proche du micro]
 On m'a souvent demandé ce que je voulais faire, plus tard.
 … Et si la vraie réponse, c'était : un peu de tout. Mais à fond.
@@ -32,10 +32,10 @@ Le goûter, les jeux, les devoirs… et surtout, la confiance de ses parents.
 [simple, sincère]
 Un stage en clinique vétérinaire, aussi. Observer, apprendre, être là pour les animaux.
 
-### 1d. Bac STMG — Vierzon, 2022, puis BTS MCO — AFTEC Orléans
-[l'élan revient]
-Un bac STMG en poche, à Vierzon… puis un BTS en alternance, à Orléans.
-Les cours d'un côté. Le terrain de l'autre. Et moi, entre les deux.
+### 1d. Bac STMG — Vierzon, 2022, puis BTS MCO — AFTEC Orléans, 2023-2024
+[simple, sans emphase]
+Un bac STMG à Vierzon. Puis un BTS en alternance, à Orléans.
+J'ai suivi mon chemin à l'école, discrètement. C'est sur le terrain que je me suis vraiment révélée.
 
 ## 2. Le commerce de proximité et le service
 
@@ -51,81 +51,65 @@ On installe, on accueille… et quand le rythme s'accélère, on garde le sourir
 
 ## 3. Fitness Park — 2023-2025
 
-### 3a. Arrivée et accueil (plan existant s3 + nouveaux plans)
+### 3a. Arrivée et accueil (nouveau plan f1 + plan existant s3)
 [dynamique, enthousiaste, naturel]
 Fitness Park. Deux clubs en alternance, à Fleury-les-Aubrais et à Saint-Jean-de-la-Ruelle.
-Accueillir, conseiller, vendre des abonnements… mais pas seulement.
+Accueillir, conseiller, fidéliser les adhérents… mais pas seulement.
 
-### 3b. La gestion du club
+### 3b. La gestion du club (f3)
 [plus posé, fier sans en faire trop]
 Mon manager était aussi mon tuteur. Alors j'ai découvert les coulisses :
-les réunions d'équipe, le recrutement, les stocks, les plannings des cours…
+les réunions d'équipe, les stocks, les plannings des cours…
 ouvrir le club le matin. Le fermer le soir.
 
-### 3c. L'ouverture d'un club
+### 3c. L'ouverture d'un club (f5 : Alicia filme et photographie)
 [montée, émotion contenue]
 Et puis il y a eu ce moment rare : l'ouverture d'un club.
-Les travaux, les premières machines, les préventes…
-et le jour de l'inauguration, les premiers adhérents qui passent la porte.
+Les travaux, l'arrivée des machines, l'inauguration… et moi, téléphone en main, pour tout raconter sur les réseaux.
 
 ### 3d. Montauban
 [sobre]
 J'ai ensuite continué en CDI, à Montauban.
 
-## 4. TransakAuto (plan existant s4 conservé + nouveaux plans)
+## 3 bis. Les marchés (mk1)
+[spontané, souriant]
+Et les marchés. Se lever tôt, monter le stand, lancer la conversation…
+La vente, la vraie, en direct avec les gens.
+
+## 4. TransakAuto (t1 sans le parking, t3 showroom, t2 sans la photo dehors, s4 conservé)
 [vivant, professionnel, assuré]
-Changement de décor : l'automobile, avec TransakAuto, autour d'Aix-en-Provence.
-Trouver les véhicules. Les estimer. Les photographier, les mettre en ligne…
+Changement de décor : l'automobile, avec TransakAuto, à Aix-en-Provence. En indépendante.
+Trouver les véhicules. Les estimer. Les photographier dans le showroom, créer les annonces…
 [un temps]
 Négocier, rassurer, accompagner chaque dossier jusqu'au bout.
 Jusqu'à ce moment que je préfère : la remise des clés.
 
-## 5. La communication — un chapitre à part
-
-### 5a. Création de contenu
-[curieux, inspiré]
+## 5. La communication (k1 — c'est ici que mes compétences sont mises en avant)
+[curieux, inspiré, assuré]
 En parallèle, une passion prenait de plus en plus de place : la communication.
-Un visuel sur Canva, un montage sur CapCut, une story, un calendrier…
+Un visuel sur Canva, un montage sur CapCut, une story, un calendrier éditorial…
+Et derrière chaque publication, une vraie réflexion : à qui on parle, ce qui fonctionne, ce qu'on peut améliorer.
 
-### 5b. Stratégie
-[réfléchi]
-Et derrière chaque publication, une réflexion : à qui on parle, ce qui fonctionne, ce qu'on peut améliorer.
-
-### 5c. JUSTALI
-[affirmé, élégant]
-C'est devenu JustAli. Parce que pour moi, la communication, ce n'est pas gérer des comptes.
-C'est créer des univers.
-
-### 5d. Formation
-[simple]
-Et pour aller plus loin, je me forme au community management, avec Senza Formation, à Aix-en-Provence.
-
-## 6. Ali Travel — depuis 2025
-[enthousiaste, évocateur]
-Le voyage, lui, est devenu un métier : Ali Travel.
-Je compose des voyages sur mesure. Les destinations, les adresses, les activités, l'itinéraire jour par jour…
-[plus bas, rêveur]
-Thaïlande, Bali, Maroc, Singapour… Chaque carnet, c'est déjà un peu le voyage.
+## 6. Mes voyages (v1, v2, a2, a3) puis Ali Travel (a1)
+[enthousiaste, évocateur — laisser respirer les images]
+Grèce, Croatie, Albanie, Italie, Espagne, Portugal, Londres…
+Le Sénégal, le Maroc, l'Indonésie, la Malaisie, Singapour…
+[plus posé]
+Alors le voyage est devenu un métier : Ali Travel.
+Je compose des voyages sur mesure : les destinations, les hébergements, les activités, l'itinéraire jour par jour…
+Chaque carnet, c'est déjà un peu le voyage.
 
 ## 7. Modèle photo — depuis septembre 2025
 [élégant, assuré]
 Devant l'objectif, aussi. Mode, beauté, lifestyle…
 Préparer une séance, chercher la bonne pose, la bonne lumière. Construire mon image.
 
-## 8. Les passions
-
-### 8a. Équitation — depuis l'âge de 3 ans
-[intime, apaisé]
-Et puis il y a ce qui ne s'apprend pas en entreprise.
-Je monte à cheval depuis l'âge de trois ans. La patience, c'est lui qui me l'a apprise.
-
-### 8b. Musculation
-[énergique, court]
-La salle, la régularité. Se dépasser, un peu plus chaque jour.
-
-### 8c. Photographie
-[doux]
-Et toujours, un appareil photo pas très loin. Pour garder les détails.
+## 8. Les passions (p1, p2, p3 + cheval de s7 — montage très rapide)
+[léger, joyeux, rapide]
+Et quand je ne travaille pas ? Je fais… tout.
+Paddle, snorkeling, vélo, cheval, escape game, patinoire, fête foraine, musées, événements automobiles…
+un bon livre, la cuisine, la danse, mon chien, la famille.
+J'aime tout essayer.
 
 ## 9. Conclusion (plan existant s8 + nouveaux plans)
 [sincère, posé, sans emphase]

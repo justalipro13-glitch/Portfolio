@@ -2,3 +2,4 @@ r4: secondes 1-4, recadrer sur la moitié gauche (lettres parasites sur le panne
 f2: garder 3-8 s et 11-15 s seulement (la cliente ressemble à Alicia dans 0-3 s et 8-11 s)
 f4: 10-13 s, recadrer vers le bas (enseigne avec lettres parasites en haut)
 t2: plaques et un logo de voiture minuscules (9 s) — à flouter si visible
+r1b: 0-3 s, recadrer vers le bas (enseigne avec lettres parasites sur la cabane)

@@ -5,28 +5,30 @@ Séquences générées **sans voix ni musique** (bruits d'ambiance seulement) :
 la voix, la musique continue et les bruitages sont ajoutés au montage.
 Plans existants réutilisés (image seulement) : s1 ouverture, s3 Fitness Park, s4 TransakAuto, s5 JUSTALI/Ali Travel, s6 voyage, s7 modèle + cheval, s8 final.
 
-| Code | Chapitre | Contenu |
-|---|---|---|
-| r1 | Racines | Camping Paradis Nature : accueil des vacanciers, organisation, quotidien |
-| r2 | Racines | Garde d'enfants : sortie d'école, goûter, jeux (enfant de dos, âge non précisé) |
-| r3 | Racines | Stage clinique vétérinaire : découverte, observation (aucun acte médical) |
-| r4 | Racines | Études : lycée (bac STMG) puis BTS MCO en alternance |
-| c1 | Commerce | Biocoop : conseil, caisse, réception, mise en rayon |
-| c2 | Commerce | Traiteur : installation de la salle, invités, service, coordination |
-| f1 | Fitness Park | Découverte du club, accueil, renseignements |
-| f2 | Fitness Park | Ventes d'abonnements, inscriptions, clôture de caisse |
-| f3 | Fitness Park | Gestion : réunion d'équipe, planning des cours, stock, machine, ouverture/fermeture |
-| f4 | Fitness Park | Ouverture d'un club : travaux → matériel → préventes → inauguration |
-| t1 | TransakAuto | Prospection (annonces, appels) + estimation avec le propriétaire |
-| t2 | TransakAuto | Photos, mise en ligne, visite, négociation (puis s4 : remise des clés) |
-| k1 | Communication | Création de contenu : visuels, montage, stories, calendrier |
-| k2 | Communication | Stratégie : statistiques, ligne éditoriale |
-| k3 | Communication | JUSTALI : « créer des univers » |
-| k4 | Communication | Formation community manager (Aix-en-Provence) |
-| a1 | Ali Travel | Préparation : carte, hébergements, itinéraire, carnet |
-| a2 | Ali Travel | Paysages : Thaïlande, Bali, Indonésie |
-| a3 | Ali Travel | Paysages : Maroc, Singapour, Malaisie |
-| m1 | Modèle photo | Préparation, changement de tenue, lumières, poses |
-| p1 | Passions | Équitation : préparer le cheval, monter, balade |
-| p2 | Passions | Musculation + photographie |
-| z1 | Conclusion | Tous ses univers autour d'elle, horizon ouvert |
+| Code | Chapitre | Contenu | État |
+|---|---|---|---|
+| (montage) | Accroche | flashs rapides de toutes les scènes + titre | montage |
+| s1 | Ouverture | Paris au lever du soleil | existant |
+| r1b | Racines | Camping familial, Alicia ado (~15-16 ans) | remplace r1 |
+| r2 | Racines | Garde d'enfant | fait |
+| r3 | Racines | Stage clinique vétérinaire (aucun acte médical) | fait |
+| r4 | Racines | Études : classe puis départ (pas la scène de joie) | fait, 4-15 s |
+| c1 | Commerce | Biocoop | fait |
+| c2 | Commerce | Traiteur | fait |
+| f1 | Fitness Park | Découverte, accueil | fait |
+| f3 | Fitness Park | Gestion du club | fait |
+| f5 | Fitness Park | Alicia filme/photographie le nouveau club : travaux, machines, inauguration | à faire |
+| mk1 | Marchés | Alicia fait les marchés | à faire |
+| t1 | TransakAuto | Appels + estimation (sans le parking : à partir de 4 s) | fait |
+| t3 | TransakAuto | Photos de la voiture dans le showroom | à faire |
+| t2 | TransakAuto | Annonce, visite, négociation (sans la photo dehors : à partir de 3 s) | fait |
+| s4 | TransakAuto | Remise des clés | existant |
+| k1 | Communication | Création de contenu + stratégie (compétences mises en avant ici) | fait |
+| v1, v2 | Mes voyages | Monuments : Grèce, Croatie, Albanie, Italie, Espagne / Portugal, Londres, Sénégal, Maroc, Malaisie | à faire |
+| a2, a3 | Mes voyages | Indonésie, Singapour (extraits) | fait |
+| a1 | Ali Travel | Préparation sur mesure | fait |
+| m1 + s7 | Modèle photo | Préparation, poses | fait / existant |
+| p1, p2, p3 + s7 | Passions | Montage très rapide de toutes les activités | à faire |
+| z1 + s8 | Conclusion | Tous ses univers, horizon ouvert | à faire / existant |
+
+Retirés à la demande d'Alicia : f2 (ventes), f4 (travaux/déballage), k2 (JUSTALI), k3 (formation), parking TransakAuto, scène musculation/photo/équitation.
