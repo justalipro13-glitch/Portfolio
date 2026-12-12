@@ -11,7 +11,7 @@ LEFT = (0, 60, 1180, 664)      # recadrage qui retire la droite
 SEGMENTS = [
     # ---------- ACCROCHE : tous les métiers, un par un ----------
     ("h01", "n/r1b.mp4", 4.4, 5.5, {"x": "cut", "amb": 0.4}),
-    ("h02", "n/r5.mp4", 1.6, 2.7, {"x": "cut", "amb": 0.4}),
+    ("h02", "n/r6.mp4", 1.6, 2.7, {"x": "cut", "amb": 0.4}),
     ("h03", "n/r5.mp4", 6.2, 7.3, {"x": "cut", "amb": 0.4}),
     ("h04", "n/c1.mp4", 1.0, 2.1, {"x": "cut", "amb": 0.4}),
     ("h05", "n/c2.mp4", 5.0, 6.1, {"x": "cut", "amb": 0.4}),
@@ -27,8 +27,7 @@ SEGMENTS = [
     ("r1", "n/r1b.mp4", 0.0, 3.0, {"x": "fadeblack", "xd": 0.8, "crop": TOP, "amb": 0.5}),
     ("r1b", "n/r1b.mp4", 3.0, 10.5, {"x": "cut", "amb": 0.5}),
     ("r5v", "n/r5.mp4", 4.7, 9.8, {"x": "fade", "amb": 0.5}),
-    ("r5b", "n/r5.mp4", 10.0, 15.0, {"x": "fade", "xd": 0.4, "amb": 0.5}),
-    ("r5a", "n/r5.mp4", 0.0, 4.5, {"x": "fade", "xd": 0.4, "amb": 0.5}),
+    ("r5a", "n/r6.mp4", 0.0, 5.0, {"x": "fade", "xd": 0.4, "amb": 0.5}),
     ("r4", "n/r4.mp4", 4.2, 9.0, {"x": "fade", "amb": 0.4}),
 
     # ---------- II. COMMERCE ET SERVICE ----------
@@ -125,11 +124,9 @@ TEXTS = [
     ("r1b", 4.8, 7.4, "word", "ORGANISÉE", W),
     ("r5v", 0.3, 4.6, "label", "Stage vétérinaire", {}),
     ("r5v", 0.4, 4.6, "word", "CURIEUSE", W),
-    ("r5b", 0.3, 4.6, "label", "Bac STMG", {}),
-    ("r5b", 0.4, 4.6, "word", "DÉTERMINÉE", W),
     ("r5a", 0.3, 4.2, "label", "Baby-sitting", {}),
     ("r5a", 0.4, 4.2, "word", "BIENVEILLANTE", W),
-    ("r4", 0.3, 4.6, "label", "BTS MCO · en alternance", {}),
+    ("r4", 0.3, 4.6, "label", "Bac STMG · BTS MCO", {}),
     ("r4", 0.6, 4.6, "word", "PERSÉVÉRANTE", W),
 
     # II
