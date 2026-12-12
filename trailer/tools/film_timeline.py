@@ -168,6 +168,11 @@ TEXTS = [
 
     # IX
     ("p1", 0.3, 3.0, "tag", "Tout m'intéresse", {"cap": "Chapitre IX"}),
+    ("p1", 3.2, 5.7, "word", "SNORKELING", {"pos": "high", "small": True}),
+    ("p1", 6.2, 8.7, "word", "LIRE AU SOLEIL", {"pos": "high", "small": True}),
+    ("p1", 9.2, 11.7, "word", "CHAMPIGNONS · VÉLO · MON CHIEN", {"pos": "high", "small": True}),
+    ("p1", 12.2, 14.7, "word", "CUISINER · DANSER · EN FAMILLE", {"pos": "high", "small": True}),
+    ("ph", 0.2, 2.3, "word", "CHEVAL", {"pos": "high", "small": True}),
 
     # X
     ("z2", 4.6, 9.0, "quote", "Je n'ai pas suivi un seul chemin.|J'ai construit le mien.", {}),
