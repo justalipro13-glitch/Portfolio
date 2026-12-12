@@ -149,7 +149,7 @@ TEXTS = [
     ("v1", 3.25, 5.8, "label", "Croatie", {"d": "Dubrovnik"}),
     ("v1", 6.25, 8.8, "label", "Albanie", {"d": "Ksamil"}),
     ("v1", 9.25, 11.8, "label", "Italie", {"d": "Rome"}),
-    ("v1", 12.25, 14.8, "label", "Espagne", {"d": "Barcelone"}),
+    ("v1", 12.25, 14.8, "label", "Espagne", {"d": "Séville"}),
     ("v2", 0.25, 2.8, "label", "Portugal", {"d": "Lisbonne"}),
     ("v2", 3.25, 5.8, "label", "Royaume-Uni", {"d": "Londres"}),
     ("v2", 6.25, 8.8, "label", "Sénégal", {"d": "Dakar"}),
