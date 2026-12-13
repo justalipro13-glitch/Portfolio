@@ -14,7 +14,7 @@ MUSIC = getattr(_tl, 'MUSIC', 'music.wav')
 MUSVOL = getattr(_tl, 'MUSVOL', 0.55)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-DIRS = {'c': os.path.join(ROOT, 'clips'), 'n': os.path.join(ROOT, 'clips2')}
+DIRS = {'d': os.path.join(ROOT, 'audio', 'voix_dialogues'), 'c': os.path.join(ROOT, 'clips'), 'n': os.path.join(ROOT, 'clips2')}
 AUD = os.path.join(ROOT, 'audio')
 SCR = os.environ.get('SCR', '/tmp/claude-0/s/076361459566/scratchpad/film')
 os.makedirs(SCR, exist_ok=True)

@@ -24,7 +24,7 @@ SEGMENTS = [
     # ---------- 1. OUVERTURE ----------
     ("o0", "n/d01.mp4", 0.0, 1.4, {"black": True, "amb": 0.0}),
     # entretien d'embauche : le recruteur pose la question, bulles « boules de voyance » (nez sans anneau)
-    ("o1", "n/o1e.mp4", 0.0, 12.2, {"x": "fade", "xd": 0.6, "amb": 0.55}),
+    ("o1", "n/o1e.mp4", 0.0, 12.2, {"x": "fade", "xd": 0.6, "amb": 0.0}),
     ("o6", "n/d01_nr.mp4", 0.0, 2.6, {"x": "fadewhite", "xd": 0.4, "kb": "in", "speed": 0.6, "flip": True}),
 
     # ---------- 3. L'ÉCOLE ----------
@@ -56,7 +56,7 @@ SEGMENTS = [
     ("b3d", "n/c3.mp4", 6.2, 7.8, {"x": "cut", "amb": 0.5}),
     ("b4", "n/c2.mp4", 4.2, 6.2, {"x": "wipeleft", "xd": 0.3, "kb": "out", "amb": 0.4}),
     ("b5", "n/b1.mp4", 5.6, 8.4, {"x": "wipeleft", "xd": 0.3, "amb": 0.6}),
-    ("b6", "n/b6e.mp4", 0.2, 6.0, {"x": "slideleft", "xd": 0.35, "amb": 0.5}),   # accueil : discussion avec un adhérent
+    ("b6", "n/b6e.mp4", 0.2, 6.0, {"x": "slideleft", "xd": 0.35, "amb": 0.0}),   # accueil : discussion avec un adhérent
     ("b8", "n/b1.mp4", 8.4, 12.0, {"x": "cut", "amb": 0.0}),
     ("b9", "n/f5_nr.mp4", 11.5, 13.5, {"x": "cut", "kb": "in", "amb": 0.4, "flip": True}),
 
@@ -75,12 +75,12 @@ SEGMENTS = [
     ("j8", "n/j1.mp4", 12.0, 15.0, {"x": "cut", "kb": "in", "blur": LAPTOP_J1, "amb": 0.0}),
 
     # ---------- 6. L'AUTOMOBILE ----------
-    ("a0", "n/a0d.mp4", 0.6, 5.8, {"x": "fade", "xd": 0.5, "amb": 0.5}),   # marché : une cliente goûte les olives
+    ("a0", "n/a0d.mp4", 0.6, 5.8, {"x": "fade", "xd": 0.5, "amb": 0.0}),   # marché : une cliente goûte les olives
     ("a1", "n/t1.mp4", 4.1, 7.8, {"x": "slideleft", "xd": 0.3, "kb": "in", "amb": 0.35}),
     ("a2", "n/t3.mp4", 7.5, 11.0, {"x": "cut", "kb": "right", "amb": 0.35}),
     # dialogue : un client demande une estimation
-    ("a3", "n/a3d.mp4", 0.0, 2.9, {"x": "cut", "amb": 0.5, "blur": A3_CAR}),
-    ("a3b", "n/a3d.mp4", 3.0, 6.2, {"x": "cut", "kb": "in", "amb": 0.5}),
+    ("a3", "n/a3d.mp4", 0.0, 2.9, {"x": "cut", "amb": 0.0, "blur": A3_CAR}),
+    ("a3b", "n/a3d.mp4", 3.0, 6.2, {"x": "cut", "kb": "in", "amb": 0.0}),
     ("a4", "c/s4.mp4", 9.3, 12.6, {"x": "cut", "kb": "in"}),
     ("a5", "n/a1n.mp4", 0.0, 3.0, {"x": "fadeblack", "xd": 0.6, "blur": CAR_A1, "amb": 0.0}),
     ("a7", "n/a1n.mp4", 8.5, 11.8, {"x": "cut", "kb": "in", "amb": 0.0}),
@@ -113,9 +113,9 @@ END_FREEZE = True        # la dernière image reste figée sous la carte de fin
 # Voix off : (segment, t relatif, plan source, début, fin, gain, texte des sous-titres)
 _V = [
     # dialogue direct entre les personnages (son du plan lui-même, renforcé pour baisser la musique)
-    ("o1", 0.2, "n/o1e.mp4", 0.2, 2.62, 0.6, "— Alors… qu'est-ce que vous faites dans la vie ?"),
-    ("o1", 3.15, "n/o1e.mp4", 3.15, 4.75, 0.6, "— Euh… honnêtement ?"),
-    ("o1", 10.7, "n/o1e.mp4", 10.7, 11.8, 0.6, "— Ça dépend du jour !"),
+    ("o1", 0.25, "d/M1.wav", 0, 2.95, 1.0, "— Alors… qu'est-ce que vous faites dans la vie ?"),
+    ("o1", 3.2, "d/A1.wav", 0, 1.98, 1.0, "— Euh… honnêtement ?"),
+    ("o1", 10.7, "d/A2.wav", 0, 1.12, 1.0, "— Ça dépend du jour !"),
     ("e1", 0.6, "n/e1.mp4", 0.2, 3.45, 1.0, "L'école et moi… c'était pas vraiment une grande histoire d'amour."),
     ("e3", 0.6, "n/e1.mp4", 7.0, 8.65, 1.0, "Moi, j'avais besoin de faire les choses."),
     ("e4", 0.2, "n/e1.mp4", 9.2, 11.45, 1.0, "De les essayer. Pour comprendre."),
@@ -123,12 +123,12 @@ _V = [
     ("x2", 0.75, "n/p1.mp4", 4.35, 5.65, 1.0, "le camping de mes parents…"),
     ("x4", 0.3, "n/p1.mp4", 6.8, 7.8, 1.0, "du baby-sitting…"),
     ("x5", 0.1, "n/p1.mp4", 9.1, 10.8, 1.0, "J'apprenais à chaque fois."),
-    ("b6", 0.6, "n/b6e.mp4", 0.8, 1.75, 0.6, "— Salut Alicia ! Ça va ?"),
-    ("b6", 2.95, "n/b6e.mp4", 3.15, 5.7, 0.6, "— Super, et toi ? Bonne séance !"),
-    ("a0", 0.5, "n/a0d.mp4", 1.1, 1.92, 0.6, "— Je peux goûter ?"),
-    ("a0", 1.8, "n/a0d.mp4", 2.4, 5.0, 0.6, "— Bien sûr ! Goûtez celles-là."),
-    ("a3", 0.55, "n/a3d.mp4", 0.55, 2.42, 0.6, "— Vous me la reprenez combien ?"),
-    ("a3b", 0.2, "n/a3d.mp4", 3.2, 6.2, 0.6, "— Je regarde ça… et je vous fais une offre."),
+    ("b6", 0.6, "d/Y1.wav", 0, 1.87, 1.0, "— Salut Alicia ! Ça va ?"),
+    ("b6", 2.95, "d/A3.wav", 0, 2.72, 1.0, "— Super, et toi ? Bonne séance !"),
+    ("a0", 0.5, "d/F1.wav", 0, 1.12, 1.0, "— Je peux goûter ?"),
+    ("a0", 1.8, "d/A4.wav", 0, 1.98, 1.0, "— Bien sûr ! Goûtez celles-là."),
+    ("a3", 0.6, "d/M2.wav", 0, 1.22, 1.0, "— Vous me la reprenez combien ?"),
+    ("a3b", 0.45, "d/A5.wav", 0, 2.18, 1.0, "— Je regarde ça… et je vous fais une offre."),
     ("b1", 0.4, "n/b1.mp4", 0.15, 1.95, 1.0, "Puis un BTS en alternance."),
     ("b2", 0.3, "n/b1.mp4", 3.1, 5.65, 1.0, "Les cours… et le terrain."),
     ("a1", 0.4, "n/a1n.mp4", 0.15, 1.45, 1.0, "Ensuite, l'automobile."),
@@ -147,7 +147,7 @@ VOICES.append(("p9", 1.0, "n/h2.mp4", 11.6, 13.6, 0.45))
 
 TEXTS = [(sg, t, t + (b - a), "sub", txt, {}) for (sg, t, f, a, b, g, txt) in _V]
 TEXTS += [
-    ("o6", 0.9, 5.6, "script", "Alicia", {}),
+    ("o6", 0.5, 3.3, "script", "Alicia", {}),
     ("h3", 0.4, 2.3, "age", "3 ans", {}),
     ("h8", 0.3, 2.4, "age", "22 ans", {}),
     ("m2", 0.4, 2.6, "age", "Orléans", {}),
@@ -155,4 +155,14 @@ TEXTS += [
     ("m5", 0.3, 1.7, "age", "Aix-en-Provence", {}),
     ("z4", 2.6, None, "card", "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.",
      {"q": "Et la suite, on l'écrit ensemble ?", "m": "justali.pro13@gmail.com"}),
+]
+
+# bruitages ponctuels (synthétisés par tools/sfx.py) : (segment, t relatif, type, volume)
+SFX = [
+    ("o1", 0.3, "tick", 0.5), ("o1", 0.6, "tick", 0.5),             # stylo tapoté sur la feuille
+    ("o1", 5.6, "pop", 0.3), ("o1", 6.3, "chime", 0.35), ("o1", 7.0, "pop", 0.3),
+    ("o1", 7.6, "chime", 0.35), ("o1", 8.3, "pop", 0.3), ("o1", 9.0, "chime", 0.35),   # boules de voyance
+    ("o1", 10.2, "boing", 0.35),                                     # lunettes du recruteur
+    ("b6", 0.2, "tick", 0.4),                                        # tourniquet de l'entrée
+    ("a0", 2.6, "tick", 0.3),                                        # cuillère dans le bol
 ]
