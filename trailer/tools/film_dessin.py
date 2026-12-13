@@ -53,8 +53,8 @@ SEGMENTS = [
     ("x5", "n/r6.mp4", 10.6, 13.0, {"x": "cut", "kb": "left", "amb": 0.4}),
 
     # ---------- 4b. DÉMÉNAGEMENT 1 : ORLÉANS (mineure : papa et maman conduisent) ----------
-    ("m1", "n/m1d.mp4", 0.2, 2.4, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.7}),
-    ("m1c", "n/m1d.mp4", 3.1, 5.3, {"x": "cut", "amb": 0.7}),
+    ("m1", "n/m1f.mp4", 0.2, 2.9, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.7}),
+    ("m1c", "n/m1f.mp4", 3.2, 5.5, {"x": "cut", "amb": 0.7}),
     ("m2", "n/m1e.mp4", 0.2, 3.0, {"x": "cut", "kb": "in", "amb": 0.7}),
     ("m2b", "n/m1e.mp4", 4.2, 6.0, {"x": "cut", "amb": 0.7}),
 

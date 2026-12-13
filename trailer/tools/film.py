@@ -39,6 +39,11 @@ def src(f):
 
 
 segs = [s for s in SEGMENTS if os.path.exists(src(s[1]))]
+PREVIEW = os.environ.get('PREVIEW')      # aperçu : s'arrête après ce segment
+if PREVIEW:
+    segs = segs[:[s[0] for s in segs].index(PREVIEW) + 1]
+    END_HOLD = 1.0
+    OUTNAME += '-debut'
 missing = [s[0] for s in SEGMENTS if not os.path.exists(src(s[1]))]
 if missing:
     print('ATTENTION plans manquants, ignorés :', missing)
@@ -126,7 +131,7 @@ def norm(seg, vertical):
 
 
 def build(vertical):
-    tag = 'v' if vertical else 'h'
+    tag = ('v' if vertical else 'h') + ('p' if PREVIEW else '')
     files = [norm(p, vertical) for p in plan]
     # 1) enchaînement image + ambiance, par morceaux (mémoire limitée)
     def chain(entries, out):
