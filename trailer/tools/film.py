@@ -132,7 +132,8 @@ def norm(seg, vertical):
 
 def build(vertical):
     tag = ('v' if vertical else 'h') + ('p' if PREVIEW else '')
-    files = [norm(p, vertical) for p in plan]
+    FINAL_ONLY = os.environ.get('FINAL_ONLY')   # réutilise base + textes déjà calculés (son et encodage seulement)
+    files = [] if FINAL_ONLY else [norm(p, vertical) for p in plan]
     # 1) enchaînement image + ambiance, par morceaux (mémoire limitée)
     def chain(entries, out):
         # entries : liste de (fichier, durée, transition, durée_transition) ; la 1re transition est ignorée
@@ -153,6 +154,10 @@ def build(vertical):
         run(args + ['-filter_complex', ';'.join(fl), '-map', f'[{pv}]', '-map', f'[{pa}]', '-t', f'{length:.3f}',
                     '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', out])
         return length
+    base = os.path.join(SCR, f'base_{tag}.mkv')
+    fr = os.path.join(SCR, f'frames_{tag}')
+    if FINAL_ONLY:
+        return final(vertical, tag, base, fr)
     K = 6
     chunks = []
     for c in range(0, len(plan), K):
@@ -176,6 +181,10 @@ def build(vertical):
     shutil.rmtree(fr, ignore_errors=True)
     run(['node', os.path.join(ROOT, 'tools', 'render_overlay.js'), ij, fr, '1' if vertical else '0'])
 
+    return final(vertical, tag, base, fr)
+
+
+def final(vertical, tag, base, fr):
     # 3) son : ambiance + musique (baissée sous la voix) + voix
     args = ['ffmpeg', '-v', 'error', '-stats', '-y', '-i', base, '-framerate', '30', '-i', os.path.join(fr, '%05d.png')]
     fl = ["[1:v]format=rgba[ov]",
@@ -205,8 +214,8 @@ def build(vertical):
             n += 1
         fl.append(f"{''.join(parts)}amix=inputs={len(parts)}:normalize=0,apad,atrim=0:{total:.3f},asplit=2[voice][vkey]")
     if os.path.exists(music):
-        args += ['-stream_loop', '-1', '-i', music]
-        fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},volume={MUSVOL},afade=t=out:st={total-3.5}:d=3.5[mus]")
+        args += ['-i', music]
+        fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{total:.3f},volume={MUSVOL},afade=t=out:st={total-3.5}:d=3.5[mus]")
         if voices or cv:
             fl.append("[mus][vkey]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600:makeup=1[musd]")
             mix.append('[musd]')
@@ -223,10 +232,17 @@ def build(vertical):
         mix.append('[voice]')
     fl.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,afade=t=out:st={total-2.5}:d=2.4,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[aout]")
     out = os.path.join(ROOT, f"{OUTNAME}-{'9x16' if vertical else '16x9'}.mp4")
-    args += ['-filter_complex', ';'.join(fl), '-map', '[vout]', '-map', '[aout]', '-t', f'{total:.3f}',
+    # son et image en deux passes séparées (une seule passe se bloquait juste avant la fin), puis assemblage
+    aud = os.path.join(SCR, f'mix_{tag}.wav')
+    vid = os.path.join(SCR, f'video_{tag}.mp4')
+    run(args + ['-filter_complex', ';'.join(fl[2:]), '-map', '[aout]', '-t', f'{total:.3f}', '-c:a', 'pcm_s16le', aud])
+    print('son ok', flush=True)
+    run(args[:11] + ['-filter_complex', ';'.join(fl[:2]), '-map', '[vout]', '-t', f'{total:.3f}',
              '-c:v', 'libx264', '-preset', 'slow', '-crf', os.environ.get('CRF', '25'), '-maxrate', os.environ.get('MAXRATE', '1900k'), '-bufsize', '3800k',
-             '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out]
-    run(args)
+             '-pix_fmt', 'yuv420p', '-profile:v', 'high', vid])
+    print('image ok', flush=True)
+    run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+         '-c:a', 'aac', '-b:a', '160k', '-t', f'{total:.3f}', '-movflags', '+faststart', out])
     print(out, round(total, 2), 's', round(os.path.getsize(out) / 1e6, 1), 'Mo')
 
 
