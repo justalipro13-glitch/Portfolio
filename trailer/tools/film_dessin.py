@@ -52,7 +52,7 @@ SEGMENTS = [
     ("b1", "n/b1.mp4", 0.0, 2.8, {"x": "slideleft", "xd": 0.35, "blur": LAPTOP_B1, "amb": 0.0}),
     ("b2", "n/b1.mp4", 2.8, 5.6, {"x": "cut", "amb": 0.0}),
     ("b3", "n/c3.mp4", 0.2, 2.0, {"x": "cut", "amb": 0.5}),
-    ("b3b", "n/c3.mp4", 3.2, 5.0, {"x": "cut", "amb": 0.5}),
+    ("b3b", "n/c3.mp4", 3.2, 5.0, {"x": "cut", "crop": (0, 110, 1344, 658), "amb": 0.5}),
     ("b3c", "n/c1.mp4", 0.3, 2.3, {"x": "cut", "kb": "in", "amb": 0.4}),
     ("b3d", "n/c3.mp4", 6.2, 7.8, {"x": "cut", "amb": 0.5}),
     ("b4", "n/c2.mp4", 4.2, 6.2, {"x": "wipeleft", "xd": 0.3, "kb": "out", "amb": 0.4}),
@@ -96,8 +96,8 @@ SEGMENTS = [
     # ---------- 9. FIN ----------
     ("z1", "n/z2.mp4", 0.0, 4.0, {"x": "fade", "xd": 0.8, "amb": 0.0}),
     ("z2", "n/z2.mp4", 4.0, 8.0, {"x": "cut", "kb": "in", "amb": 0.0}),
-    ("z3", "n/z2.mp4", 8.0, 11.5, {"x": "cut", "amb": 0.0}),
-    ("z4", "n/z2.mp4", 11.5, 15.0, {"x": "cut", "kb": "out", "amb": 0.5}),
+    ("z3", "n/z3.mp4", 0.0, 4.0, {"x": "cut", "amb": 0.0}),
+    ("z4", "n/z3.mp4", 4.0, 8.0, {"x": "cut", "kb": "out", "amb": 0.5}),
 ]
 
 END_HOLD = 4.5
@@ -141,6 +141,6 @@ TEXTS += [
     ("o6", 0.9, 5.6, "script", "Alicia", {}),
     ("h3", 0.6, 3.6, "age", "3 ans", {}),
     ("h8", 0.3, 3.4, "age", "22 ans", {}),
-    ("z4", 3.2, None, "card", "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.",
+    ("z4", 2.6, None, "card", "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.",
      {"q": "Et la suite, on l'écrit ensemble ?", "m": "justali.pro13@gmail.com"}),
 ]
