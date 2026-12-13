@@ -27,19 +27,8 @@ SEGMENTS = [
     ("o5", "n/v3.mp4", 4.5, 5.5, {"x": "cut", "kb": "punch", "amb": 0.3}),
     ("o6", "n/d01.mp4", 0.0, 2.6, {"x": "fadewhite", "xd": 0.4, "kb": "in", "speed": 0.6, "flip": True}),
 
-    # ---------- 2. LES CHEVAUX ----------
-    ("h0", "n/h1.mp4", 1.0, 3.2, {"x": "fade", "xd": 0.5, "kb": "in"}),
-    ("h1", "n/h1.mp4", 4.5, 7.0, {"x": "cut", "kb": "right"}),
-    ("h2", "n/h1.mp4", 7.5, 9.8, {"x": "cut"}),
-    ("h3", "n/h2.mp4", 0.5, 3.5, {"x": "circleopen", "xd": 0.9, "memo": True, "amb": 0.5}),
-    ("h4", "n/h2.mp4", 5.0, 8.0, {"x": "cut", "memo": True, "kb": "in", "amb": 0.5}),
-    ("h5", "n/h2.mp4", 11.2, 13.7, {"x": "cut", "memo": True, "amb": 0.6}),
-    ("h6", "n/h2.mp4", 8.2, 9.8, {"x": "cut", "memo": True, "amb": 0.5}),
-    ("h7", "n/h1.mp4", 8.2, 9.6, {"x": "fade", "xd": 0.8}),
-    ("h8", "n/h1.mp4", 10.5, 14.6, {"x": "cut", "kb": "out"}),
-
     # ---------- 3. L'ÉCOLE ----------
-    ("e1", "n/e1.mp4", 0.0, 4.0, {"x": "cut", "blur": BOARD1, "amb": 0.0}),
+    ("e1", "n/e1.mp4", 0.0, 4.0, {"x": "fade", "xd": 0.5, "blur": BOARD1, "amb": 0.0}),
     ("e2", "n/e1.mp4", 4.0, 6.5, {"x": "cut", "blur": BOARD2, "amb": 0.0}),
     ("e3", "n/e2.mp4", 0.5, 3.5, {"x": "cut", "kb": "in", "amb": 0.5}),
     ("e4", "n/e1.mp4", 9.5, 12.0, {"x": "cut", "amb": 0.0}),
@@ -103,6 +92,9 @@ SEGMENTS = [
     ("p6", "n/p1.mp4", 0.0, 4.0, {"x": "cut", "amb": 0.0, "flip": True}),
     ("p7", "c/s7.mp4", 3.5, 5.0, {"x": "cut", "kb": "in"}),
     ("p8", "n/p1.mp4", 4.0, 7.2, {"x": "cut", "amb": 0.0}),
+    # l'équitation, une passion parmi les autres : 3 ans -> 22 ans, puis le galop
+    ("h3", "n/h2.mp4", 0.8, 3.3, {"x": "fade", "xd": 0.4, "memo": True, "amb": 0.5}),
+    ("h8", "n/h1.mp4", 10.5, 13.0, {"x": "fade", "xd": 0.4, "kb": "out", "amb": 0.0}),
     ("p9", "n/p1.mp4", 11.4, 14.6, {"x": "cut", "amb": 0.9}),
 
     # ---------- 9. FIN ----------
@@ -119,10 +111,6 @@ END_FREEZE = True        # la dernière image reste figée sous la carte de fin
 _V = [
     ("o1", 0.5, "n/h1.mp4", 0.72, 2.72, 1.0, "On me demande souvent ce que je fais dans la vie."),
     ("o2", 0.3, "n/j1.mp4", 9.4, 11.45, 1.0, "Honnêtement ? Ça dépend du jour."),
-    ("h0", 0.4, "n/h1.mp4", 4.2, 5.95, 1.0, "Il y a des choses qui ne changent pas vraiment."),
-    ("h2", 0.3, "n/h1.mp4", 7.7, 8.75, 1.0, "Moi, c'est les chevaux."),
-    ("h4", 0.5, "n/h1.mp4", 10.25, 11.5, 1.0, "J'ai commencé à trois ans."),
-    ("h8", 0.5, "n/h1.mp4", 12.65, 14.4, 1.0, "Et à vingt-deux ans… je suis toujours là."),
     ("e1", 0.6, "n/e1.mp4", 0.2, 3.45, 1.0, "L'école et moi… c'était pas vraiment une grande histoire d'amour."),
     ("e3", 0.6, "n/e1.mp4", 7.0, 8.65, 1.0, "Moi, j'avais besoin de faire les choses."),
     ("e4", 0.2, "n/e1.mp4", 9.2, 11.45, 1.0, "De les essayer. Pour comprendre."),
@@ -150,8 +138,8 @@ VOICES.append(("p9", 1.0, "n/h2.mp4", 11.6, 13.6, 0.45))
 TEXTS = [(sg, t, t + (b - a), "sub", txt, {}) for (sg, t, f, a, b, g, txt) in _V]
 TEXTS += [
     ("o6", 0.9, 5.6, "script", "Alicia", {}),
-    ("h3", 0.6, 3.6, "age", "3 ans", {}),
-    ("h8", 0.3, 3.4, "age", "22 ans", {}),
+    ("h3", 0.4, 2.3, "age", "3 ans", {}),
+    ("h8", 0.3, 2.4, "age", "22 ans", {}),
     ("m2", 0.4, 2.6, "age", "Orléans", {}),
     ("m4", 0.2, 2.4, "age", "Toulouse", {}),
     ("m5", 0.3, 1.7, "age", "Aix-en-Provence", {}),
