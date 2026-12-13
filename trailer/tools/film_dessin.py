@@ -13,8 +13,9 @@ LAPTOP_B1 = [(120, 60, 260, 200)]           # logo d'ordinateur
 LAPTOP_J1 = [(560, 380, 260, 220)]
 CAR_A1 = [(560, 560, 240, 120)]
 GATE = [(960, 270, 384, 110)]              # panneau du portail (faux texte)
-M2_START = [(660, 150, 150, 90), (770, 425, 110, 80)]   # enseigne + plaque
-M2_END = [(580, 480, 190, 110)]             # plaque + logo de la petite voiture             # logo de voiture sur le capot
+M2_START = [(620, 435, 110, 80)]   # enseigne + plaque
+M2_ROAD = [(610, 380, 130, 150)]
+M2_END = [(630, 455, 110, 80)]             # plaque + logo de la petite voiture             # logo de voiture sur le capot
 
 SEGMENTS = [
     # ---------- 1. OUVERTURE ----------
@@ -51,9 +52,10 @@ SEGMENTS = [
     ("x4", "n/r6.mp4", 0.3, 3.6, {"x": "slideleft", "xd": 0.35, "kb": "in", "amb": 0.4, "blur": GATE}),
     ("x5", "n/r6.mp4", 10.6, 13.0, {"x": "cut", "kb": "left", "amb": 0.4}),
 
-    # ---------- 4b. DÉMÉNAGEMENT 1 : ORLÉANS ----------
-    ("m1", "n/m1.mp4", 0.3, 3.7, {"x": "fade", "xd": 0.5, "kb": "right", "amb": 0.7}),
-    ("m2", "n/m1.mp4", 4.6, 7.8, {"x": "cut", "kb": "in", "amb": 0.7}),
+    # ---------- 4b. DÉMÉNAGEMENT 1 : ORLÉANS (mineure : papa et maman conduisent) ----------
+    ("m1", "n/m1b.mp4", 0.2, 3.0, {"x": "fade", "xd": 0.5, "kb": "right", "amb": 0.7}),
+    ("m1c", "n/m1b.mp4", 3.1, 5.3, {"x": "cut", "amb": 0.7}),
+    ("m2", "n/m1b.mp4", 5.6, 7.9, {"x": "cut", "kb": "in", "amb": 0.7}),
 
     # ---------- 5. LES COURS… ET LE TERRAIN ----------
     ("b1", "n/b1.mp4", 0.0, 2.8, {"x": "slideleft", "xd": 0.35, "blur": LAPTOP_B1, "amb": 0.0}),
@@ -68,10 +70,10 @@ SEGMENTS = [
     ("b8", "n/b1.mp4", 8.4, 12.0, {"x": "cut", "amb": 0.0}),
     ("b9", "n/f5.mp4", 11.5, 13.5, {"x": "cut", "kb": "in", "amb": 0.4, "flip": True}),
 
-    # ---------- 5b. DÉMÉNAGEMENTS 2 ET 3 : MONTAUBAN, PUIS AIX ----------
-    ("m3", "n/m2.mp4", 0.2, 3.4, {"x": "slideleft", "xd": 0.35, "blur": M2_START, "amb": 0.7}),
-    ("m4", "n/m2.mp4", 3.7, 6.4, {"x": "cut", "amb": 0.6}),
-    ("m5", "n/m2.mp4", 6.6, 8.3, {"x": "fade", "xd": 0.6, "kb": "in", "blur": M2_END, "amb": 0.6}),
+    # ---------- 5b. DÉMÉNAGEMENTS 2 ET 3 : TOULOUSE, PUIS AIX (Clio 2 bleu nuit) ----------
+    ("m3", "n/m2b.mp4", 0.2, 3.4, {"x": "slideleft", "xd": 0.35, "blur": M2_START, "amb": 0.7}),
+    ("m4", "n/m2b.mp4", 3.7, 6.4, {"x": "cut", "amb": 0.6, "blur": M2_ROAD}),
+    ("m5", "n/m2b.mp4", 7.0, 8.6, {"x": "fade", "xd": 0.6, "kb": "in", "blur": M2_END, "amb": 0.6}),
 
     # ---------- 7. JUSTALI ----------
     ("j1", "n/j1.mp4", 0.0, 3.0, {"x": "fade", "xd": 0.5, "amb": 0.0}),
@@ -151,7 +153,7 @@ TEXTS += [
     ("h3", 0.6, 3.6, "age", "3 ans", {}),
     ("h8", 0.3, 3.4, "age", "22 ans", {}),
     ("m2", 0.4, 2.6, "age", "Orléans", {}),
-    ("m4", 0.2, 2.4, "age", "Montauban", {}),
+    ("m4", 0.2, 2.4, "age", "Toulouse", {}),
     ("m5", 0.3, 1.7, "age", "Aix-en-Provence", {}),
     ("z4", 2.6, None, "card", "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.",
      {"q": "Et la suite, on l'écrit ensemble ?", "m": "justali.pro13@gmail.com"}),
