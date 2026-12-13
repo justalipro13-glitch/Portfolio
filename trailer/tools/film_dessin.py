@@ -53,9 +53,10 @@ SEGMENTS = [
     ("x5", "n/r6.mp4", 10.6, 13.0, {"x": "cut", "kb": "left", "amb": 0.4}),
 
     # ---------- 4b. DÉMÉNAGEMENT 1 : ORLÉANS (mineure : papa et maman conduisent) ----------
-    ("m1", "n/m1b.mp4", 0.2, 3.0, {"x": "fade", "xd": 0.5, "kb": "right", "amb": 0.7}),
-    ("m1c", "n/m1b.mp4", 3.1, 5.3, {"x": "cut", "amb": 0.7}),
-    ("m2", "n/m1b.mp4", 5.6, 7.9, {"x": "cut", "kb": "in", "amb": 0.7}),
+    ("m1", "n/m1d.mp4", 0.2, 2.4, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.7}),
+    ("m1c", "n/m1d.mp4", 3.1, 5.3, {"x": "cut", "amb": 0.7}),
+    ("m2", "n/m1e.mp4", 0.2, 3.0, {"x": "cut", "kb": "in", "amb": 0.7}),
+    ("m2b", "n/m1e.mp4", 4.2, 6.0, {"x": "cut", "amb": 0.7}),
 
     # ---------- 5. LES COURS… ET LE TERRAIN ----------
     ("b1", "n/b1.mp4", 0.0, 2.8, {"x": "slideleft", "xd": 0.35, "blur": LAPTOP_B1, "amb": 0.0}),
@@ -82,7 +83,6 @@ SEGMENTS = [
     ("j4", "n/j1.mp4", 6.0, 9.0, {"x": "cut", "amb": 0.0}),
     ("j5", "n/k3.mp4", 1.0, 4.2, {"x": "fadewhite", "xd": 0.3, "kb": "in", "amb": 0.5, "flip": True}),
     ("j6", "n/k3.mp4", 5.8, 8.4, {"x": "cut", "kb": "out", "amb": 0.5}),
-    ("j7", "n/j1.mp4", 9.0, 12.0, {"x": "cut", "amb": 0.0}),
     ("j8", "n/j1.mp4", 12.0, 15.0, {"x": "cut", "kb": "in", "blur": LAPTOP_J1, "amb": 0.0}),
 
     # ---------- 6. L'AUTOMOBILE ----------
@@ -101,7 +101,7 @@ SEGMENTS = [
     ("p5", "n/v3.mp4", 6.3, 7.6, {"x": "cut", "kb": "in", "amb": 0.4}),
     ("p5b", "n/v3.mp4", 8.5, 9.8, {"x": "cut", "kb": "out", "amb": 0.4}),
     ("p6", "n/p1.mp4", 0.0, 4.0, {"x": "cut", "amb": 0.0, "flip": True}),
-    ("p7", "c/s7.mp4", 3.5, 5.5, {"x": "cut", "kb": "in"}),
+    ("p7", "c/s7.mp4", 3.5, 5.0, {"x": "cut", "kb": "in"}),
     ("p8", "n/p1.mp4", 4.0, 7.2, {"x": "cut", "amb": 0.0}),
     ("p9", "n/p1.mp4", 11.4, 14.6, {"x": "cut", "amb": 0.9}),
 
