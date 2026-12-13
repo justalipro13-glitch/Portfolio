@@ -29,6 +29,10 @@ def dur(f):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 
 
+def sdur(a, b, o):
+    return (b - a) / o.get('speed', 1.0)
+
+
 def src(f):
     d, n = f.split('/')
     return os.path.join(DIRS[d], n)
@@ -48,7 +52,7 @@ for i, (sid, f, a, b, o) in enumerate(segs):
     acc -= xd
     starts[sid] = acc
     plan.append((sid, f, a, b, o, x, xd, acc))
-    acc += (b - a)
+    acc += sdur(a, b, o)
 total = acc + END_HOLD
 
 items = []
@@ -65,7 +69,14 @@ def norm(seg, vertical):
     out = os.path.join(SCR, f"seg_{'v' if vertical else 'h'}_{sid}_{key}.mp4")
     if os.path.exists(out):
         return out
-    vf = f"trim={a}:{b},setpts=PTS-STARTPTS,fps=30"
+    sp = o.get('speed', 1.0)
+    vf = f"trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},fps=30"
+    for (bx, by, bw, bh) in o.get('blur', []):
+        vf += f",split[m{bx}][n{bx}];[n{bx}]crop={bw}:{bh}:{bx}:{by},boxblur=18:3[bb{bx}];[m{bx}][bb{bx}]overlay={bx}:{by}"
+    if o.get('memo'):
+        vf += ",colorbalance=rs=.07:gs=.03:bs=-.07:rm=.05:bm=-.04,eq=saturation=0.85:brightness=0.03,vignette=angle=PI/4.5,noise=alls=7:allf=t"
+    if o.get('black'):
+        vf += ",drawbox=c=black:t=fill"
     if 'crop' in o:
         x, y, w, h = o['crop']
         vf += f",crop={w}:{h}:{x}:{y}"
@@ -99,10 +110,10 @@ def norm(seg, vertical):
                    f"crop=1920:1080:'{cx}':'{cy}'")
         vf += ",unsharp=5:5:0.4,setsar=1,format=yuv420p"
     amb = o.get('amb', 0)
-    d = b - a
+    d = sdur(a, b, o)
     args = ['ffmpeg', '-v', 'error', '-y', '-i', src(f), '-f', 'lavfi', '-t', f'{d}', '-i', 'anullsrc=r=48000:cl=stereo']
     if amb > 0:
-        af = f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={amb},afade=t=in:d=0.15,afade=t=out:st={max(0, d-0.2)}:d=0.2,apad[ao]"
+        af = f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,{'atempo=%s,' % max(0.5, o.get('speed', 1.0)) if o.get('speed') else ''}aresample=48000,aformat=channel_layouts=stereo,volume={amb},afade=t=in:d=0.15,afade=t=out:st={max(0, d-0.2)}:d=0.2,apad[ao]"
     else:
         af = "[1:a]anull[ao]"
     args += ['-filter_complex', f"[0:v]{vf}[vo];{af}", '-map', '[vo]', '-map', '[ao]', '-t', f'{d}',
@@ -139,7 +150,7 @@ def build(vertical):
     chunks = []
     for c in range(0, len(plan), K):
         part = plan[c:c + K]
-        ent = [(files[c + j], p[3] - p[2], p[5], p[6]) for j, p in enumerate(part)]
+        ent = [(files[c + j], sdur(p[2], p[3], p[4]), p[5], p[6]) for j, p in enumerate(part)]
         cf = os.path.join(SCR, f'chunk_{tag}_{c // K:02d}.mkv')
         L = chain(ent, cf)
         chunks.append((cf, L, part[0][5], part[0][6]))
@@ -147,7 +158,7 @@ def build(vertical):
     base0 = os.path.join(SCR, f'base0_{tag}.mkv')
     L = chain(chunks, base0)
     base = os.path.join(SCR, f'base_{tag}.mkv')
-    run(['ffmpeg', '-v', 'error', '-y', '-i', base0, '-vf', f'tpad=stop_mode=add:stop_duration={END_HOLD}:color=black',
+    run(['ffmpeg', '-v', 'error', '-y', '-i', base0, '-vf', (f'tpad=stop_mode=clone:stop_duration={END_HOLD}' if getattr(_tl, 'END_FREEZE', False) else f'tpad=stop_mode=add:stop_duration={END_HOLD}:color=black'),
          '-af', f'apad=pad_dur={END_HOLD}', '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'fast', '-crf', '15',
          '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', base])
 

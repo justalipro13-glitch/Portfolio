@@ -19,8 +19,18 @@ def mtof(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
+# Recalage sur le montage réel : temps du scénario -> temps du film
+ANCH = [(0, 0), (3, 2.4), (11, 10.4), (18, 15.5), (25, 21.0), (38, 33.0), (44, 39.3), (50, 46.9), (54, 49.9),
+        (58.6, 51.6), (62, 53.8), (101, 91.0), (117.3, 105.3), (122, 114.7), (124, 116.7), (136, 129.7),
+        (145, 139.0), (148, 140.6), (163.5, 159.3), (164, 159.9), (175, 174.4), (180, 179.5)]
+
+
+def W(t):
+    return float(np.interp(t, [a for a, b in ANCH], [b for a, b in ANCH]))
+
+
 def add(sig, t0, pan=0.0, g=1.0):
-    i = int(t0 * SR)
+    i = int(W(t0) * SR)
     if i >= N or i < 0:
         return
     sig = sig[:N - i] * g
