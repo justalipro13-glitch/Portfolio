@@ -5,7 +5,13 @@ Son : ambiance des plans + musique (audio/music.wav) + voix (audio/voix/*.mp3 pl
 """
 import json, subprocess, sys, os, shutil, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
-from film_timeline import SEGMENTS, TEXTS, END_HOLD
+import importlib
+_tl = importlib.import_module(os.environ.get('TL', 'film_timeline'))
+SEGMENTS, TEXTS, END_HOLD = _tl.SEGMENTS, _tl.TEXTS, _tl.END_HOLD
+CVOICES = getattr(_tl, 'VOICES', [])      # (segment, t relatif, plan source, début, fin, gain)
+OUTNAME = getattr(_tl, 'OUTNAME', 'Alicia-court-metrage')
+MUSIC = getattr(_tl, 'MUSIC', 'music.wav')
+MUSVOL = getattr(_tl, 'MUSVOL', 0.55)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DIRS = {'c': os.path.join(ROOT, 'clips'), 'n': os.path.join(ROOT, 'clips2')}
@@ -159,12 +165,20 @@ def build(vertical):
           "[0:a]volume=1.0[amb]"]
     mix = ['[amb]']
     n = 2
-    music = os.path.join(AUD, 'music.wav')
+    music = os.path.join(AUD, MUSIC)
     vj = os.path.join(AUD, 'voix.json')
     voices = json.load(open(vj)) if os.path.exists(vj) else []
     voices = [v for v in voices if v['seg'] in starts and os.path.exists(os.path.join(AUD, 'voix', v['file']))]
-    if voices:
+    cv = [v for v in CVOICES if v[0] in starts]
+    if voices or cv:
         parts = []
+        for (sg, tr, f, a, b, g) in cv:
+            args += ['-i', src(f)]
+            ms = int((starts[sg] + tr) * 1000)
+            fl.append(f"[{n}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,highpass=f=90,"
+                      f"afade=t=in:d=0.06,afade=t=out:st={max(0, b-a-0.12):.3f}:d=0.12,volume={g},adelay={ms}|{ms}[vo{n}]")
+            parts.append(f'[vo{n}]')
+            n += 1
         for v in voices:
             args += ['-i', os.path.join(AUD, 'voix', v['file'])]
             ms = int((starts[v['seg']] + v['t']) * 1000)
@@ -174,17 +188,17 @@ def build(vertical):
         fl.append(f"{''.join(parts)}amix=inputs={len(parts)}:normalize=0,apad,atrim=0:{total:.3f},asplit=2[voice][vkey]")
     if os.path.exists(music):
         args += ['-stream_loop', '-1', '-i', music]
-        fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},volume=0.55,afade=t=out:st={total-3.5}:d=3.5[mus]")
-        if voices:
+        fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},volume={MUSVOL},afade=t=out:st={total-3.5}:d=3.5[mus]")
+        if voices or cv:
             fl.append("[mus][vkey]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600:makeup=1[musd]")
             mix.append('[musd]')
         else:
             mix.append('[mus]')
         n += 1
-    if voices:
+    if voices or cv:
         mix.append('[voice]')
     fl.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,afade=t=out:st={total-2.5}:d=2.4,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[aout]")
-    out = os.path.join(ROOT, f"Alicia-court-metrage-{'9x16' if vertical else '16x9'}.mp4")
+    out = os.path.join(ROOT, f"{OUTNAME}-{'9x16' if vertical else '16x9'}.mp4")
     args += ['-filter_complex', ';'.join(fl), '-map', '[vout]', '-map', '[aout]', '-t', f'{total:.3f}',
              '-c:v', 'libx264', '-preset', 'slow', '-crf', os.environ.get('CRF', '25'), '-maxrate', os.environ.get('MAXRATE', '1900k'), '-bufsize', '3800k',
              '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out]
@@ -198,6 +212,8 @@ if __name__ == '__main__':
     if mode == 'starts':
         for k, v in starts.items():
             print(k, round(v, 2))
+        for it in items:
+            print(' ', it['start'], it['end'], it['kind'], it['text'][:40])
     if mode in ('h', 'both'):
         build(False)
     if mode in ('v', 'both'):

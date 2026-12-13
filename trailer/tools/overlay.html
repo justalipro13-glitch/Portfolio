@@ -29,6 +29,14 @@ html,body{margin:0;background:transparent;overflow:hidden}
 .end .sub{font-family:Cor;font-style:italic;color:#F3E6D0}
 .end .sig{font-family:Pin;color:#E8C27A}
 .end .cta{font-family:Man;letter-spacing:.3em;color:#cbb79a}
+.sub{font-family:Man;font-weight:500;color:#FFFDF8;text-shadow:0 0 6px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.8);line-height:1.3}
+.sub span{background:rgba(12,6,4,.38);padding:.08em .45em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.script{font-family:Pin;color:#FFF8EE;text-shadow:0 3px 24px rgba(60,20,10,.55)}
+.age{font-family:Pin;color:#FFF8EE;text-align:left;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.card{background:#F6EEE2;color:#7B2D3B}
+.card .p{font-family:Pin;line-height:1.15}
+.card .q{font-family:Cor;font-style:italic;color:#5a3a30}
+.card .m{font-family:Man;letter-spacing:.12em;color:#7B2D3B}
 </style></head>
 <body><div id="stage"></div>
 <script>
@@ -72,6 +80,21 @@ function setup(items,vertical){
       const [a,b]=it.text.split('|');
       d.style.fontSize=(V?70:84)+'px'; d.style.top=(V?1450:790)+'px'; d.style.padding='0 50px';
       d.innerHTML=`<div class="qa">${a}</div><div class="qb" style="font-family:Osw;font-style:normal;font-weight:600;letter-spacing:.08em;font-size:1.05em;color:#F3D9A4">${b.toUpperCase()}</div>`;
+    } else if(k==='sub'){
+      d.style.fontSize=(V?50:44)+'px'; d.style.top=(V?1600:960)+'px'; d.style.padding='0 200px';
+      d.innerHTML=`<span>${it.text}</span>`;
+    } else if(k==='script'){
+      d.style.fontSize=(V?200:230)+'px'; d.style.top=(V?760:370)+'px';
+      d.innerHTML=`<span class="w" style="display:inline-block;padding:0 .3em">${it.text}</span>`;
+    } else if(k==='age'){
+      d.style.fontSize=(V?110:96)+'px'; d.style.left=(V?70:110)+'px'; d.style.right='auto'; d.style.top=(V?1440:800)+'px';
+      d.innerHTML=`<span class="w" style="display:inline-block;padding:0 .3em">${it.text}</span>`;
+    } else if(k==='card'){
+      d.style.top='0'; d.style.height=H+'px'; d.style.display='flex'; d.style.flexDirection='column';
+      d.style.justifyContent='center'; d.style.alignItems='center';
+      d.innerHTML=`<div class="p" style="font-size:${V?84:92}px;padding:0 120px">${it.text}</div>
+        <div class="q" style="font-size:${V?50:52}px;margin-top:40px">${o.q||''}</div>
+        <div class="m" style="font-size:${V?34:34}px;margin-top:46px">${o.m||''}</div>`;
     } else if(k==='end'){
       d.style.top='0'; d.style.height=H+'px'; d.style.display='flex'; d.style.flexDirection='column';
       d.style.justifyContent='center'; d.style.alignItems='center';
@@ -86,7 +109,7 @@ function render(t){
   for(const it of ITEMS){
     const d=it.d, a=it.start, b=it.end, k=it.kind;
     if(t<a-0.01||t>b+0.01){d.style.display='none';continue}
-    d.style.display=(k==='end')?'flex':'block';
+    d.style.display=(k==='end'||k==='card')?'flex':'block';
     const fi=(k==='label'||k==='tag')?0.25:0.45, fo=(k==='label'||k==='tag')?0.2:0.4;
     const p=(t-a)/(b-a);
     let op=Math.min(ease((t-a)/fi), ease((b-t)/fo));
@@ -138,6 +161,17 @@ function render(t){
       qa.style.opacity=ease((t-a)/0.6); qb.style.opacity=ease((t-a-1.6)/0.7);
       qb.style.letterSpacing=(0.02+0.1*ease((t-a-1.6)/2.2))+'em';
       d.style.transform=`translateY(${(1-ease((t-a)/0.8))*16}px)`;
+    } else if(k==='sub'){
+      op=Math.min(ease((t-a)/0.15), ease((b-t)/0.15));
+    } else if(k==='script'||k==='age'){
+      const w=d.querySelector('.w'), q=easeIO((t-a)/(k==='script'?1.6:1.0));
+      w.style.clipPath=`inset(-30% ${(1-q)*100}% -30% 0)`;
+      op=ease((b-t)/0.6);
+    } else if(k==='card'){
+      op=ease((t-a)/0.8);
+      const pp=d.querySelector('.p'), q=d.querySelector('.q'), m=d.querySelector('.m');
+      pp.style.clipPath=`inset(-30% ${(1-easeIO((t-a-0.3)/1.8))*100}% -30% 0)`;
+      q.style.opacity=ease((t-a-1.6)/0.6); m.style.opacity=ease((t-a-2.1)/0.6);
     } else if(k==='end'){
       op=ease((t-a)/1.2);
       const n=d.querySelector('.n'), s=d.querySelector('.sub'), g=d.querySelector('.sig');
