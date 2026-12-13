@@ -54,17 +54,20 @@ SEGMENTS = [
     ("b3d", "n/c1.mp4", 12.0, 14.0, {"x": "cut", "amb": 0.5}),                # mise en rayon (elle pose les pots)
     ("b4", "n/c2.mp4", 4.2, 6.2, {"x": "wipeleft", "xd": 0.3, "kb": "out", "amb": 0.4}),
 
-    # ---------- 5b. DÉMÉNAGEMENT 2 : TOULOUSE (Clio 2 bleu nuit) ----------
-    ("m3", "n/m2b_np.mp4", 0.2, 3.4, {"x": "slideleft", "xd": 0.35, "amb": 0.7}),
-    ("m4", "n/m2b_np.mp4", 3.7, 6.4, {"x": "cut", "amb": 0.6}),
-
-    # ---------- 5c. TOULOUSE : FITNESS PARK (travaux, réunions, inauguration, accueil et ventes) ----------
+    # ---------- 5a. ORLÉANS : FITNESS PARK, 1er club (travaux, réunions, inauguration, fermeture) ----------
     ("g1", "n/f4.mp4", 0.0, 2.2, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.4}),
     ("g2", "n/f5_nr.mp4", 0.3, 3.5, {"x": "cut", "amb": 0.4}),               # photos des travaux
     ("g3", "n/f3.mp4", 0.0, 2.6, {"x": "cut", "kb": "in", "amb": 0.4}),       # réunion d'équipe
     ("g4", "n/f3.mp4", 3.4, 5.4, {"x": "cut", "amb": 0.4}),
     ("g5", "n/f4.mp4", 9.0, 11.6, {"x": "fadewhite", "xd": 0.3, "crop": (0, 150, 1344, 618), "amb": 0.5}), # inauguration du club
     ("g6", "n/f5_nr.mp4", 7.3, 9.6, {"x": "cut", "kb": "in", "amb": 0.5}),
+    ("g11", "n/f3.mp4", 11.3, 13.6, {"x": "fade", "xd": 0.4, "kb": "out", "amb": 0.4}),   # fermeture du club le soir
+
+    # ---------- 5b. DÉMÉNAGEMENT 2 : TOULOUSE (Clio 2 bleu nuit) ----------
+    ("m3", "n/m2b_np.mp4", 0.2, 3.4, {"x": "slideleft", "xd": 0.35, "amb": 0.7}),
+    ("m4", "n/m2b_np.mp4", 3.7, 6.4, {"x": "cut", "amb": 0.6}),
+
+    # ---------- 5c. TOULOUSE : FITNESS PARK, 2e club (accueil uniquement) ----------
     ("g7", "n/f1_nr.mp4", 3.5, 5.8, {"x": "slideleft", "xd": 0.35, "amb": 0.4}),   # accueil
     ("b6", "n/b6e.mp4", 0.2, 6.0, {"x": "cut", "amb": 0.0}),                  # accueil : discussion avec un adhérent
     ("g8", "n/f2.mp4", 0.0, 2.2, {"x": "cut", "kb": "in", "amb": 0.4}),       # vente d'un abonnement
