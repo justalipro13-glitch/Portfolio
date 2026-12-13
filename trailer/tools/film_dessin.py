@@ -23,7 +23,7 @@ SEGMENTS = [
     ("o2", "n/k1.mp4", 6.6, 7.6, {"x": "cut", "kb": "punch", "amb": 0.3}),
     ("o3", "n/t3.mp4", 8.0, 9.0, {"x": "cut", "kb": "punch", "amb": 0.3}),
     ("o4", "c/s7.mp4", 4.0, 5.0, {"x": "cut", "kb": "punch"}),
-    ("o5", "n/a2.mp4", 0.6, 1.6, {"x": "cut", "kb": "punch", "amb": 0.3}),
+    ("o5", "n/v3.mp4", 4.5, 5.5, {"x": "cut", "kb": "punch", "amb": 0.3}),
     ("o6", "n/d01.mp4", 0.0, 2.6, {"x": "fadewhite", "xd": 0.4, "kb": "in", "speed": 0.6, "flip": True}),
 
     # ---------- 2. LES CHEVAUX ----------
@@ -92,11 +92,12 @@ SEGMENTS = [
     ("a7", "n/a1n.mp4", 8.5, 11.8, {"x": "cut", "kb": "in", "amb": 0.0}),
 
     # ---------- 8. PASSIONS ----------
-    ("p1", "n/a2.mp4", 0.5, 1.7, {"x": "fadewhite", "xd": 0.35, "kb": "in", "amb": 0.4}),
-    ("p2", "n/a3.mp4", 0.5, 1.7, {"x": "cut", "kb": "in", "amb": 0.4}),
+    ("p1", "n/v3.mp4", 0.3, 1.6, {"x": "fadewhite", "xd": 0.35, "kb": "in", "amb": 0.4}),
+    ("p2", "n/v3.mp4", 2.4, 3.7, {"x": "cut", "kb": "in", "amb": 0.4}),
     ("p3", "n/v2.mp4", 0.6, 1.8, {"x": "cut", "kb": "in", "amb": 0.4}),
     ("p4", "n/v1.mp4", 6.6, 7.8, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("p5", "n/a2.mp4", 11.0, 12.2, {"x": "cut", "kb": "out", "amb": 0.4}),
+    ("p5", "n/v3.mp4", 6.3, 7.6, {"x": "cut", "kb": "in", "amb": 0.4}),
+    ("p5b", "n/v3.mp4", 8.5, 9.8, {"x": "cut", "kb": "out", "amb": 0.4}),
     ("p6", "n/p1.mp4", 0.0, 4.0, {"x": "cut", "amb": 0.0, "flip": True}),
     ("p7", "c/s7.mp4", 3.5, 5.5, {"x": "cut", "kb": "in"}),
     ("p8", "n/p1.mp4", 4.0, 7.2, {"x": "cut", "amb": 0.0}),
