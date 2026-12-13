@@ -80,6 +80,8 @@ def norm(seg, vertical):
     if 'crop' in o:
         x, y, w, h = o['crop']
         vf += f",crop={w}:{h}:{x}:{y}"
+    if o.get('flip'):
+        vf += ",hflip"
     if vertical:
         vf = (f"{vf},split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.12:saturation=1.1[bg];"
               f"[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1,format=yuv420p")

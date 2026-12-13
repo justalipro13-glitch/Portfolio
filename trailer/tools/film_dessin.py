@@ -11,7 +11,10 @@ BOARD1 = [(0, 0, 560, 200)]                 # tableau de la classe (lettres para
 BOARD2 = [(0, 120, 300, 300)]
 LAPTOP_B1 = [(120, 60, 260, 200)]           # logo d'ordinateur
 LAPTOP_J1 = [(560, 380, 260, 220)]
-CAR_A1 = [(560, 560, 240, 120)]             # logo de voiture sur le capot
+CAR_A1 = [(560, 560, 240, 120)]
+GATE = [(960, 270, 384, 110)]              # panneau du portail (faux texte)
+M2_START = [(680, 170, 110, 60), (780, 440, 90, 50)]   # enseigne + plaque
+M2_END = [(580, 480, 190, 110)]             # plaque + logo de la petite voiture             # logo de voiture sur le capot
 
 SEGMENTS = [
     # ---------- 1. OUVERTURE ----------
@@ -21,7 +24,7 @@ SEGMENTS = [
     ("o3", "n/t3.mp4", 8.0, 9.0, {"x": "cut", "kb": "punch", "amb": 0.3}),
     ("o4", "c/s7.mp4", 4.0, 5.0, {"x": "cut", "kb": "punch"}),
     ("o5", "n/a2.mp4", 0.6, 1.6, {"x": "cut", "kb": "punch", "amb": 0.3}),
-    ("o6", "n/d01.mp4", 0.0, 2.6, {"x": "fadewhite", "xd": 0.4, "kb": "in", "speed": 0.6}),
+    ("o6", "n/d01.mp4", 0.0, 2.6, {"x": "fadewhite", "xd": 0.4, "kb": "in", "speed": 0.6, "flip": True}),
 
     # ---------- 2. LES CHEVAUX ----------
     ("h0", "n/h1.mp4", 1.0, 3.2, {"x": "fade", "xd": 0.5, "kb": "in"}),
@@ -45,42 +48,48 @@ SEGMENTS = [
     ("x1", "n/r5.mp4", 4.7, 8.2, {"x": "fadewhite", "xd": 0.5, "kb": "in", "amb": 0.4}),
     ("x2", "n/r1b.mp4", 3.0, 6.0, {"x": "slideleft", "xd": 0.35, "kb": "right", "amb": 0.4}),
     ("x3", "n/r1b.mp4", 7.6, 9.6, {"x": "cut", "kb": "out", "amb": 0.4}),
-    ("x4", "n/r6.mp4", 0.3, 3.6, {"x": "slideleft", "xd": 0.35, "kb": "in", "amb": 0.4}),
+    ("x4", "n/r6.mp4", 0.3, 3.6, {"x": "slideleft", "xd": 0.35, "kb": "in", "amb": 0.4, "blur": GATE}),
     ("x5", "n/r6.mp4", 10.6, 13.0, {"x": "cut", "kb": "left", "amb": 0.4}),
+
+    # ---------- 4b. DÉMÉNAGEMENT 1 : ORLÉANS ----------
+    ("m1", "n/m1.mp4", 0.3, 3.7, {"x": "fade", "xd": 0.5, "kb": "right", "amb": 0.7}),
+    ("m2", "n/m1.mp4", 4.6, 7.8, {"x": "cut", "kb": "in", "amb": 0.7}),
 
     # ---------- 5. LES COURS… ET LE TERRAIN ----------
     ("b1", "n/b1.mp4", 0.0, 2.8, {"x": "slideleft", "xd": 0.35, "blur": LAPTOP_B1, "amb": 0.0}),
     ("b2", "n/b1.mp4", 2.8, 5.6, {"x": "cut", "amb": 0.0}),
     ("b3", "n/c3.mp4", 0.2, 2.0, {"x": "cut", "amb": 0.5}),
-    ("b3b", "n/c3.mp4", 3.2, 5.0, {"x": "cut", "crop": (0, 110, 1344, 658), "amb": 0.5}),
+    ("b3b", "n/c3.mp4", 3.2, 5.0, {"x": "cut", "crop": (0, 110, 1344, 658), "amb": 0.5, "flip": True}),
     ("b3c", "n/c1.mp4", 0.3, 2.3, {"x": "cut", "kb": "in", "amb": 0.4}),
     ("b3d", "n/c3.mp4", 6.2, 7.8, {"x": "cut", "amb": 0.5}),
     ("b4", "n/c2.mp4", 4.2, 6.2, {"x": "wipeleft", "xd": 0.3, "kb": "out", "amb": 0.4}),
     ("b5", "n/b1.mp4", 5.6, 8.4, {"x": "wipeleft", "xd": 0.3, "amb": 0.6}),
-    ("b6", "n/f1.mp4", 12.0, 15.0, {"x": "slideleft", "xd": 0.35, "kb": "in", "amb": 0.4}),
+    ("b6", "n/f1.mp4", 12.0, 15.0, {"x": "slideleft", "xd": 0.35, "kb": "in", "amb": 0.4, "flip": True}),
     ("b8", "n/b1.mp4", 8.4, 12.0, {"x": "cut", "amb": 0.0}),
-    ("b9", "n/f5.mp4", 11.5, 13.5, {"x": "cut", "kb": "in", "amb": 0.4}),
+    ("b9", "n/f5.mp4", 11.5, 13.5, {"x": "cut", "kb": "in", "amb": 0.4, "flip": True}),
 
-    # ---------- 6. L'AUTOMOBILE ----------
-    ("a0", "n/mk1.mp4", 4.0, 6.5, {"x": "circleopen", "xd": 0.5, "kb": "out", "amb": 0.5}),
-    ("a1", "n/t1.mp4", 4.1, 7.8, {"x": "slideleft", "xd": 0.3, "kb": "in", "amb": 0.35}),
-    ("a2", "n/t3.mp4", 7.5, 11.0, {"x": "cut", "kb": "right", "amb": 0.35}),
-    ("a3", "n/t2.mp4", 10.1, 12.3, {"x": "cut", "kb": "out", "amb": 0.35}),
-    ("a4", "c/s4.mp4", 9.3, 12.6, {"x": "cut", "kb": "in"}),
-    ("a5", "n/a1n.mp4", 0.0, 3.0, {"x": "fadeblack", "xd": 0.6, "blur": CAR_A1, "amb": 0.0}),
-    ("a6", "n/a1n.mp4", 4.0, 7.2, {"x": "cut", "amb": 0.0}),
-    ("a7", "n/a1n.mp4", 8.5, 11.8, {"x": "cut", "kb": "in", "amb": 0.0}),
-    ("a8", "n/a1n.mp4", 12.6, 15.0, {"x": "cut", "amb": 0.8}),
+    # ---------- 5b. DÉMÉNAGEMENTS 2 ET 3 : MONTAUBAN, PUIS AIX ----------
+    ("m3", "n/m2.mp4", 0.2, 3.4, {"x": "slideleft", "xd": 0.35, "blur": M2_START, "amb": 0.7}),
+    ("m4", "n/m2.mp4", 3.7, 6.4, {"x": "cut", "amb": 0.6}),
+    ("m5", "n/m2.mp4", 6.6, 8.3, {"x": "fade", "xd": 0.6, "kb": "in", "blur": M2_END, "amb": 0.6}),
 
     # ---------- 7. JUSTALI ----------
-    ("j1", "n/j1.mp4", 0.0, 3.0, {"x": "fadewhite", "xd": 0.5, "amb": 0.0}),
+    ("j1", "n/j1.mp4", 0.0, 3.0, {"x": "fade", "xd": 0.5, "amb": 0.0}),
     ("j2", "n/k1.mp4", 3.1, 5.9, {"x": "cut", "kb": "in", "amb": 0.3}),
-    ("j3", "n/j1.mp4", 3.0, 6.0, {"x": "cut", "amb": 0.0}),
+    ("j3", "n/j1.mp4", 3.0, 6.0, {"x": "cut", "amb": 0.0, "flip": True}),
     ("j4", "n/j1.mp4", 6.0, 9.0, {"x": "cut", "amb": 0.0}),
-    ("j5", "n/k3.mp4", 1.0, 4.2, {"x": "fadewhite", "xd": 0.3, "kb": "in", "amb": 0.5}),
-    ("j6", "n/k3.mp4", 5.8, 9.4, {"x": "cut", "kb": "out", "amb": 0.5}),
+    ("j5", "n/k3.mp4", 1.0, 4.2, {"x": "fadewhite", "xd": 0.3, "kb": "in", "amb": 0.5, "flip": True}),
+    ("j6", "n/k3.mp4", 5.8, 8.4, {"x": "cut", "kb": "out", "amb": 0.5}),
     ("j7", "n/j1.mp4", 9.0, 12.0, {"x": "cut", "amb": 0.0}),
     ("j8", "n/j1.mp4", 12.0, 15.0, {"x": "cut", "kb": "in", "blur": LAPTOP_J1, "amb": 0.0}),
+
+    # ---------- 6. L'AUTOMOBILE ----------
+    ("a0", "n/mk1.mp4", 4.0, 6.5, {"x": "fade", "xd": 0.5, "kb": "out", "amb": 0.5}),
+    ("a1", "n/t1.mp4", 4.1, 7.8, {"x": "slideleft", "xd": 0.3, "kb": "in", "amb": 0.35}),
+    ("a2", "n/t3.mp4", 7.5, 11.0, {"x": "cut", "kb": "right", "amb": 0.35}),
+    ("a4", "c/s4.mp4", 9.3, 12.6, {"x": "cut", "kb": "in"}),
+    ("a5", "n/a1n.mp4", 0.0, 3.0, {"x": "fadeblack", "xd": 0.6, "blur": CAR_A1, "amb": 0.0}),
+    ("a7", "n/a1n.mp4", 8.5, 11.8, {"x": "cut", "kb": "in", "amb": 0.0}),
 
     # ---------- 8. PASSIONS ----------
     ("p1", "n/a2.mp4", 0.5, 1.7, {"x": "fadewhite", "xd": 0.35, "kb": "in", "amb": 0.4}),
@@ -88,9 +97,9 @@ SEGMENTS = [
     ("p3", "n/v2.mp4", 0.6, 1.8, {"x": "cut", "kb": "in", "amb": 0.4}),
     ("p4", "n/v1.mp4", 6.6, 7.8, {"x": "cut", "kb": "in", "amb": 0.4}),
     ("p5", "n/a2.mp4", 11.0, 12.2, {"x": "cut", "kb": "out", "amb": 0.4}),
-    ("p6", "n/p1.mp4", 0.0, 4.0, {"x": "cut", "amb": 0.0}),
+    ("p6", "n/p1.mp4", 0.0, 4.0, {"x": "cut", "amb": 0.0, "flip": True}),
     ("p7", "c/s7.mp4", 3.5, 5.5, {"x": "cut", "kb": "in"}),
-    ("p8", "n/p1.mp4", 4.0, 8.0, {"x": "cut", "amb": 0.0}),
+    ("p8", "n/p1.mp4", 4.0, 7.2, {"x": "cut", "amb": 0.0}),
     ("p9", "n/p1.mp4", 11.4, 14.6, {"x": "cut", "amb": 0.9}),
 
     # ---------- 9. FIN ----------
@@ -124,7 +133,6 @@ _V = [
     ("a1", 0.4, "n/a1n.mp4", 0.15, 1.45, 1.0, "Ensuite, l'automobile."),
     ("a2", 0.3, "n/a1n.mp4", 1.85, 4.35, 1.0, "Estimer, négocier, gérer mes dossiers…"),
     ("a4", 0.3, "n/a1n.mp4", 4.95, 7.6, 1.0, "En autonomie. Et j'ai adoré ça."),
-    ("a6", 0.8, "n/a1n.mp4", 9.15, 12.45, 1.0, "Mais j'avais aussi envie… de créer quelque chose à moi."),
     ("j1", 0.4, "n/j1.mp4", 1.0, 2.45, 1.0, "Alors j'ai lancé JustAli."),
     ("j3", 0.3, "n/j1.mp4", 2.9, 4.4, 1.0, "J'imagine, je teste…"),
     ("j4", 0.2, "n/j1.mp4", 6.0, 8.35, 1.0, "je rate… je recommence."),
@@ -141,6 +149,9 @@ TEXTS += [
     ("o6", 0.9, 5.6, "script", "Alicia", {}),
     ("h3", 0.6, 3.6, "age", "3 ans", {}),
     ("h8", 0.3, 3.4, "age", "22 ans", {}),
+    ("m2", 0.4, 2.6, "age", "Orléans", {}),
+    ("m4", 0.2, 2.4, "age", "Montauban", {}),
+    ("m5", 0.3, 1.7, "age", "Aix-en-Provence", {}),
     ("z4", 2.6, None, "card", "Plusieurs expériences. Plusieurs univers.<br>Une seule envie : continuer à évoluer.",
      {"q": "Et la suite, on l'écrit ensemble ?", "m": "justali.pro13@gmail.com"}),
 ]
