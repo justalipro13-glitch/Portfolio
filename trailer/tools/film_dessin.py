@@ -14,6 +14,7 @@ BOARD2 = [(0, 120, 300, 300)]
 LAPTOP_B1 = [(120, 60, 260, 200)]           # logo d'ordinateur
 LAPTOP_J1 = [(560, 380, 260, 220)]
 CAR_A1 = [(560, 560, 240, 120)]
+A3_CAR = [(0, 520, 160, 200)]                # logo + plaque de la voiture du client
 GATE = [(960, 270, 384, 110)]              # panneau du portail (faux texte)
 M2_START = [(620, 435, 110, 80)]   # enseigne + plaque
 M2_ROAD = [(610, 380, 130, 150)]
@@ -55,7 +56,7 @@ SEGMENTS = [
     ("b3d", "n/c3.mp4", 6.2, 7.8, {"x": "cut", "amb": 0.5}),
     ("b4", "n/c2.mp4", 4.2, 6.2, {"x": "wipeleft", "xd": 0.3, "kb": "out", "amb": 0.4}),
     ("b5", "n/b1.mp4", 5.6, 8.4, {"x": "wipeleft", "xd": 0.3, "amb": 0.6}),
-    ("b6", "n/f1_nr.mp4", 12.0, 15.0, {"x": "slideleft", "xd": 0.35, "kb": "in", "amb": 0.4, "flip": True}),
+    ("b6", "n/b6e.mp4", 0.2, 6.0, {"x": "slideleft", "xd": 0.35, "amb": 0.5}),   # accueil : discussion avec un adhérent
     ("b8", "n/b1.mp4", 8.4, 12.0, {"x": "cut", "amb": 0.0}),
     ("b9", "n/f5_nr.mp4", 11.5, 13.5, {"x": "cut", "kb": "in", "amb": 0.4, "flip": True}),
 
@@ -74,9 +75,12 @@ SEGMENTS = [
     ("j8", "n/j1.mp4", 12.0, 15.0, {"x": "cut", "kb": "in", "blur": LAPTOP_J1, "amb": 0.0}),
 
     # ---------- 6. L'AUTOMOBILE ----------
-    ("a0", "n/mk1.mp4", 4.0, 6.5, {"x": "fade", "xd": 0.5, "kb": "out", "amb": 0.5}),
+    ("a0", "n/a0d.mp4", 0.6, 5.8, {"x": "fade", "xd": 0.5, "amb": 0.5}),   # marché : une cliente goûte les olives
     ("a1", "n/t1.mp4", 4.1, 7.8, {"x": "slideleft", "xd": 0.3, "kb": "in", "amb": 0.35}),
     ("a2", "n/t3.mp4", 7.5, 11.0, {"x": "cut", "kb": "right", "amb": 0.35}),
+    # dialogue : un client demande une estimation
+    ("a3", "n/a3d.mp4", 0.0, 2.9, {"x": "cut", "amb": 0.5, "blur": A3_CAR}),
+    ("a3b", "n/a3d.mp4", 3.0, 6.2, {"x": "cut", "kb": "in", "amb": 0.5}),
     ("a4", "c/s4.mp4", 9.3, 12.6, {"x": "cut", "kb": "in"}),
     ("a5", "n/a1n.mp4", 0.0, 3.0, {"x": "fadeblack", "xd": 0.6, "blur": CAR_A1, "amb": 0.0}),
     ("a7", "n/a1n.mp4", 8.5, 11.8, {"x": "cut", "kb": "in", "amb": 0.0}),
@@ -119,6 +123,12 @@ _V = [
     ("x2", 0.75, "n/p1.mp4", 4.35, 5.65, 1.0, "le camping de mes parents…"),
     ("x4", 0.3, "n/p1.mp4", 6.8, 7.8, 1.0, "du baby-sitting…"),
     ("x5", 0.1, "n/p1.mp4", 9.1, 10.8, 1.0, "J'apprenais à chaque fois."),
+    ("b6", 0.6, "n/b6e.mp4", 0.8, 1.75, 0.6, "— Salut Alicia ! Ça va ?"),
+    ("b6", 2.95, "n/b6e.mp4", 3.15, 5.7, 0.6, "— Super, et toi ? Bonne séance !"),
+    ("a0", 0.5, "n/a0d.mp4", 1.1, 1.92, 0.6, "— Je peux goûter ?"),
+    ("a0", 1.8, "n/a0d.mp4", 2.4, 5.0, 0.6, "— Bien sûr ! Goûtez celles-là."),
+    ("a3", 0.55, "n/a3d.mp4", 0.55, 2.42, 0.6, "— Vous me la reprenez combien ?"),
+    ("a3b", 0.2, "n/a3d.mp4", 3.2, 6.2, 0.6, "— Je regarde ça… et je vous fais une offre."),
     ("b1", 0.4, "n/b1.mp4", 0.15, 1.95, 1.0, "Puis un BTS en alternance."),
     ("b2", 0.3, "n/b1.mp4", 3.1, 5.65, 1.0, "Les cours… et le terrain."),
     ("b8", 0.2, "n/b1.mp4", 8.85, 11.5, 1.0, "Et chez Fitness Park, on m'a confié les réseaux sociaux."),
