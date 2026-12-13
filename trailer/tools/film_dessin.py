@@ -24,7 +24,7 @@ SEGMENTS = [
     # ---------- 1. OUVERTURE ----------
     ("o0", "n/d01.mp4", 0.0, 1.4, {"black": True, "amb": 0.0}),
     # entretien d'embauche : le recruteur pose la question, bulles « boules de voyance » (nez sans anneau)
-    ("o1", "n/o1e.mp4", 0.0, 12.2, {"x": "fade", "xd": 0.6, "amb": 0.0}),
+    ("o1", "n/o1i.mp4", 0.0, 12.2, {"x": "fade", "xd": 0.6, "amb": 0.0}),
     ("o6", "n/d01_nr.mp4", 0.0, 2.6, {"x": "fadewhite", "xd": 0.4, "kb": "in", "speed": 0.6, "flip": True}),
 
     # ---------- 3. L'ÉCOLE ----------
@@ -113,9 +113,9 @@ END_FREEZE = True        # la dernière image reste figée sous la carte de fin
 # Voix off : (segment, t relatif, plan source, début, fin, gain, texte des sous-titres)
 _V = [
     # dialogue direct entre les personnages (son du plan lui-même, renforcé pour baisser la musique)
-    ("o1", 0.25, "d/M1.wav", 0, 2.95, 1.0, "— Alors… qu'est-ce que vous faites dans la vie ?"),
-    ("o1", 3.2, "d/A1.wav", 0, 1.98, 1.0, "— Euh… honnêtement ?"),
-    ("o1", 10.7, "d/A2.wav", 0, 1.12, 1.0, "— Ça dépend du jour !"),
+    ("o1", 0.1, "d/M1.wav", 0, 2.95, 1.0, "— Alors… qu'est-ce que vous faites dans la vie ?"),
+    ("o1", 3.15, "d/A1.wav", 0, 1.98, 1.0, "— Euh… honnêtement ?"),
+    ("o1", 10.95, "d/A2.wav", 0, 1.12, 1.0, "— Ça dépend du jour !"),
     ("e1", 0.6, "n/e1.mp4", 0.2, 3.45, 1.0, "L'école et moi… c'était pas vraiment une grande histoire d'amour."),
     ("e3", 0.6, "n/e1.mp4", 7.0, 8.65, 1.0, "Moi, j'avais besoin de faire les choses."),
     ("e4", 0.2, "n/e1.mp4", 9.2, 11.45, 1.0, "De les essayer. Pour comprendre."),
@@ -162,7 +162,7 @@ SFX = [
     ("o1", 0.3, "tick", 0.5), ("o1", 0.6, "tick", 0.5),             # stylo tapoté sur la feuille
     ("o1", 5.6, "pop", 0.3), ("o1", 6.3, "chime", 0.35), ("o1", 7.0, "pop", 0.3),
     ("o1", 7.6, "chime", 0.35), ("o1", 8.3, "pop", 0.3), ("o1", 9.0, "chime", 0.35),   # boules de voyance
-    ("o1", 10.2, "boing", 0.35),                                     # lunettes du recruteur
+    ("o1", 10.45, "boing", 0.35),                                     # lunettes du recruteur
     ("b6", 0.2, "tick", 0.4),                                        # tourniquet de l'entrée
     ("a0", 2.6, "tick", 0.3),                                        # cuillère dans le bol
 ]
