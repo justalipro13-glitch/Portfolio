@@ -13,7 +13,7 @@ LAPTOP_B1 = [(120, 60, 260, 200)]           # logo d'ordinateur
 LAPTOP_J1 = [(560, 380, 260, 220)]
 CAR_A1 = [(560, 560, 240, 120)]
 GATE = [(960, 270, 384, 110)]              # panneau du portail (faux texte)
-M2_START = [(680, 170, 110, 60), (780, 440, 90, 50)]   # enseigne + plaque
+M2_START = [(660, 150, 150, 90), (770, 425, 110, 80)]   # enseigne + plaque
 M2_END = [(580, 480, 190, 110)]             # plaque + logo de la petite voiture             # logo de voiture sur le capot
 
 SEGMENTS = [
