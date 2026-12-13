@@ -3,7 +3,7 @@
 Voix d'Alicia : assurée et dynamique. Sous-titres. Musique joyeuse, baissée quand on parle.
 Visage toujours le même ; coiffures variées (longs, attachés, lisses, ondulés), jamais de carré.
 
-1. s01 Aujourd'hui, 22 ans — Alicia (face caméra, café) : « Salut, moi c'est Alicia ! Huit métiers, un seul fil rouge. Je vous raconte ? »
+1. s01 Aujourd'hui, 22 ans — Alicia (face caméra, café) : « Salut, moi c'est Alicia ! Plein de métiers, une seule histoire. Je vous raconte ? »
 2. s02 Stage vétérinaire, collège — Vétérinaire : « Tu veux m'aider à le rassurer ? » / Alicia (ado) : « Coucou toi, tout va bien. » / Vétérinaire : « Tu as le contact, toi ! »
 3. s03 Camping de ses parents — Campeur : « Bonjour, on a réservé ! » / Alicia : « Bienvenue ! Emplacement douze, près des arbres. » / Maman : « Alicia, après, le ménage des sanitaires ! » / Alicia : « Le glamour du camping ! »
 4. s04 Baby-sitting — Enfant : « Encore une histoire ! » / Alicia : « La dernière, promis… » / Enfant : « Tu dis ça à chaque fois ! »
