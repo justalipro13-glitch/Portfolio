@@ -213,6 +213,12 @@ def build(vertical):
         else:
             mix.append('[mus]')
         n += 1
+    sfx = os.path.join(AUD, 'sfx.wav')
+    if os.path.exists(sfx) and getattr(_tl, 'USE_SFX', False):
+        args += ['-i', sfx]
+        fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},volume={getattr(_tl, 'SFXVOL', 1.0)}[sfx]")
+        mix.append('[sfx]')
+        n += 1
     if voices or cv:
         mix.append('[voice]')
     fl.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,afade=t=out:st={total-2.5}:d=2.4,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[aout]")
