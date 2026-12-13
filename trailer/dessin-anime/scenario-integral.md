@@ -1,8 +1,23 @@
 # ALICIA — court-métrage animé autobiographique
 
-**Scénario intégral de réalisation** · version 1 du 13 déc. 2026  
+**Scénario intégral de réalisation** · version 2 (montée) du 13 déc. 2026  
 Format : 16:9, 1920×1080, dessin animé (style des scènes déjà réalisées). Durée : **2 min 59 s** (2:55 d'histoire + 4 s de carte de fin).  
 Branche du projet : `claude/alicia-professional-trailer-tzreci` (rien n'est recommencé : le personnage, les décors et les plans existants sont gardés).
+
+---
+
+## ★ Version montée (à jour) — ce qui a changé par rapport au scénario ci-dessous
+
+Le scénario détaillé plus bas reste la base. Après tes retours, le film monté diffère sur ces points :
+
+- **Le cheval n'est plus le fil principal.** Petite séquence seulement (3 ans → 22 ans, même geste). Il n'apparaît plus par la fenêtre de l'école : on y voit des arbres et des oiseaux.
+- **Le titre « Alicia »** s'écrit sur la terrasse de café du début, pas sur le cheval.
+- **Biocoop** : quelques plans rapides en coulisses (scan des palettes, coupe du fromage et du pain, mise en rayon). Pas de phrase dessus : ce n'est pas le cœur du film.
+- **La fin** se passe sur une terrasse en Provence au coucher du soleil (plus de cheval à la fin), puis la carte crème.
+- **Piercing** : uniquement un fin anneau doré sur le côté de la narine gauche. Les gros plans où Canva avait dessiné un anneau au milieu du nez ont été retirés ou refaits.
+- **Phrases retirées** : « faire les photos » (automobile) et « Et cette fois… c'est à moi » (JustAli).
+- **Logos et faux textes** : tableau de l'école, logos d'ordinateurs et emblème de voiture floutés.
+- **Musique** : composée par nous (aucun droit d'auteur), joyeuse façon dessin animé, elle baisse automatiquement sous la voix.
 
 ---
 
@@ -1054,7 +1069,6 @@ La voix off de chaque scène est générée avec son plan (mode voix off, franç
 - **Les voix** sont fabriquées par Canva avec chaque scène. Je ne peux pas les écouter. Je peux vérifier qu'elles existent, leur durée et leur place, mais pas leur naturel. Le timbre peut aussi changer un peu d'une scène à l'autre.
 - **La solution la plus naturelle** : enregistre toi-même la voix off avec ton téléphone. Ce sont 15 phrases courtes (section 6), environ 2 minutes au calme. Je les place à la place des voix Canva, la musique baisse dessous, et c'est vraiment ta voix.
 - **La synchronisation des lèvres** n'est pas nécessaire : tout le texte est en voix off, Alicia ne parle pas face caméra.
-- **Canva** n'accepte qu'une génération par heure environ. Les 8 nouveaux plans prennent donc une nuit.
 
 ---
 
@@ -1073,7 +1087,7 @@ Dis chaque phrase deux fois, avec 2 secondes de silence entre les deux. Pièce c
 9. Alors j'ai essayé. Un stage chez un véto… le camping de mes parents… du baby-sitting… J'apprenais à chaque fois.
 10. Puis un BTS en alternance. Les cours… et le terrain.
 11. Et chez Fitness Park, on m'a confié les réseaux sociaux.
-12. Ensuite, l'automobile. Estimer, négocier, faire les photos, gérer mes dossiers… En autonomie. Et j'ai adoré ça.
+12. Ensuite, l'automobile. Estimer, négocier, gérer mes dossiers… En autonomie. Et j'ai adoré ça.
 13. Mais j'avais aussi envie… de créer quelque chose à moi.
-14. Alors j'ai lancé JustAli. J'imagine, je teste… je rate… je recommence. Et cette fois… c'est à moi.
+14. Alors j'ai lancé JustAli. J'imagine, je teste… je rate… je recommence.
 15. Je sais pas encore exactement où je serai demain. Mais je sais que j'ai envie d'apprendre… de créer… et de construire quelque chose qui m'appartient.
