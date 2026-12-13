@@ -20,6 +20,7 @@
 5. Puis un BTS en alternance. Les cours… et le terrain.
 6. À Aix, je me suis formée au community management… et j'ai lancé JustAli.
 7. J'imagine, je teste… je rate… je recommence.
+7b. Et comme j'adore voyager… j'ai créé Ali Travel.
 8. Ensuite, l'automobile. Estimer, négocier, gérer mes dossiers… En autonomie. Et j'ai adoré ça.
 9. Et à côté ? Les voyages, la photo, le sport… et les chevaux, depuis mes trois ans.
 10. Je sais pas encore exactement où je serai demain.
