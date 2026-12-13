@@ -131,7 +131,6 @@ _V = [
     ("a3b", 0.2, "n/a3d.mp4", 3.2, 6.2, 0.6, "— Je regarde ça… et je vous fais une offre."),
     ("b1", 0.4, "n/b1.mp4", 0.15, 1.95, 1.0, "Puis un BTS en alternance."),
     ("b2", 0.3, "n/b1.mp4", 3.1, 5.65, 1.0, "Les cours… et le terrain."),
-    ("b8", 0.2, "n/b1.mp4", 8.85, 11.5, 1.0, "Et chez Fitness Park, on m'a confié les réseaux sociaux."),
     ("a1", 0.4, "n/a1n.mp4", 0.15, 1.45, 1.0, "Ensuite, l'automobile."),
     ("a2", 0.3, "n/a1n.mp4", 1.85, 4.35, 1.0, "Estimer, négocier, gérer mes dossiers…"),
     ("a4", 0.3, "n/a1n.mp4", 4.95, 7.6, 1.0, "En autonomie. Et j'ai adoré ça."),

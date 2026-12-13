@@ -11,20 +11,27 @@
 
 ---
 
-1. On me demande souvent ce que je fais dans la vie.
-2. Honnêtement ? Ça dépend du jour.
-3. L'école et moi… c'était pas vraiment une grande histoire d'amour.
-4. Moi, j'avais besoin de faire les choses. De les essayer. Pour comprendre.
-5. Alors j'ai essayé. Un stage chez un véto… le camping de mes parents… du baby-sitting…
-6. J'apprenais à chaque fois.
-7. Puis un BTS en alternance. Les cours… et le terrain.
-8. Et chez Fitness Park, on m'a confié les réseaux sociaux.
-9. À Aix, je me suis formée au community management… et j'ai lancé JustAli.
-10. J'imagine, je teste… je rate… je recommence.
-11. Ensuite, l'automobile. Estimer, négocier, gérer mes dossiers… En autonomie. Et j'ai adoré ça.
-12. Et à côté ? Les voyages, la photo, le sport… et les chevaux, depuis mes trois ans.
-13. Je sais pas encore exactement où je serai demain.
-14. Mais je sais que j'ai envie d'apprendre… de créer… et de construire quelque chose qui m'appartient.
+**Voix off (narration)**
+
+1. L'école et moi… c'était pas vraiment une grande histoire d'amour.
+2. Moi, j'avais besoin de faire les choses. De les essayer. Pour comprendre.
+3. Alors j'ai essayé. Un stage chez un véto… le camping de mes parents… du baby-sitting…
+4. J'apprenais à chaque fois.
+5. Puis un BTS en alternance. Les cours… et le terrain.
+6. À Aix, je me suis formée au community management… et j'ai lancé JustAli.
+7. J'imagine, je teste… je rate… je recommence.
+8. Ensuite, l'automobile. Estimer, négocier, gérer mes dossiers… En autonomie. Et j'ai adoré ça.
+9. Et à côté ? Les voyages, la photo, le sport… et les chevaux, depuis mes trois ans.
+10. Je sais pas encore exactement où je serai demain.
+11. Mais je sais que j'ai envie d'apprendre… de créer… et de construire quelque chose qui m'appartient.
+
+**Tes répliques dans les dialogues (sur un ton joué, comme dans un dessin animé)**
+
+12. (entretien d'embauche) Euh… honnêtement ?
+13. (entretien d'embauche, avec un petit sourire) Ça dépend du jour !
+14. (accueil de la salle de sport) Super, et toi ? Bonne séance !
+15. (marché aux olives) Bien sûr ! Goûtez celles-là.
+16. (automobile) Je regarde ça… et je vous fais une offre.
 
 ---
 
