@@ -1,4 +1,5 @@
 var I18N_EN = {
+"Scanner le QR code": "Scan the QR code",
 "Souvenirs de voyage · créatrice de contenu": "Travel memories · content creator",
 "Toucher pour entrer": "Tap to enter",
 "Faites glisser · touchez une photo pour l'agrandir": "Swipe · tap a photo to enlarge",

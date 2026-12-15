@@ -72,6 +72,9 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 - **Mes vidéos** : 10 vidéos visibles avant « Voir tout » (ordinateur et mobile). Vidéo ouverte en grand : lue **une seule fois** (plus de boucle, `loop` false dans p_modal.html). minimes-0 retiré (doublon). Fin « CapCut » / écran noir coupée sur e12 (14,07 s) et aizu-vlog (48,67 s) — vérifier la fin de toute nouvelle vidéo.
 - **Galerie (3 bandes)** : photos entières, sans recadrage (hauteur fixe, largeur naturelle), nom du lieu toujours affiché en bas.
 
+- **Diplôme retiré** (16 déc. 2026) : la carte « Certifiée en community management » ouvre seulement un **QR code** de vérification (media/qr-diplome.png, lien certiplace.fr) + lien cliquable. L'image du diplôme a été supprimée du dépôt.
+- **Son / boucle** : le script de lecture auto (export/make.py) ne relance plus jamais la vidéo ouverte en grand (fenêtre `[role=dialog]`) ni une vidéo terminée ; plus d'attribut `loop` dans p_modal.html.
+
 ## Leçons techniques (Safari / iPhone)
 
 - Safari bloque si trop de `<video>` sont chargées en même temps : les vignettes vidéo des grilles sont des **images** ; la vidéo ne se charge qu'à l'ouverture.

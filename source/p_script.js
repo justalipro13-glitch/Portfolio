@@ -115,6 +115,7 @@ class Component extends DCLogic {
   playModal(v) {
     var self = this;
     try {
+      v.loop = false; v.removeAttribute('loop');
       v.muted = !!this.state.mvMuted || !this._curHasSound;
       var p = v.play();
       if (p && p.catch) p.catch(function () { v.muted = true; self.setState({ mvMuted: true }); var q = v.play(); if (q && q.catch) q.catch(function () {}); });
