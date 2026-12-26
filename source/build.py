@@ -132,10 +132,10 @@ k = h.index("<!-- ============ QUI SUIS-JE"); h = h[:k] + open("p_vlogs.html").r
 k = h.index("<!-- ============ CE QUE J'APPORTE"); h = h[:k] + open("p_social.html").read() + h[k:]
 # liens
 h = h.replace('<a href="https://instagram.com/"', '<a href="https://www.instagram.com/aliibdu/" target="_blank" rel="noopener"')
-h = h.replace('<a href="https://tiktok.com/"', '<a href="https://www.tiktok.com/@ali.bdu" target="_blank" rel="noopener"')
-h = h.replace("abonnés · [@ton_insta]", "abonnés · @aliibdu").replace("abonnés · [@ton_tiktok]", "abonnés · @ali.bdu")
+h = h.replace('<a href="https://tiktok.com/"', '<a href="https://www.tiktok.com/@justali.travel" target="_blank" rel="noopener"')
+h = h.replace("abonnés · [@ton_insta]", "abonnés · @aliibdu").replace("abonnés · [@ton_tiktok]", "abonnés · @justali.travel")
 h = h.replace("mailto:ton-email@exemple.com", "mailto:justali.pro13@gmail.com")
-h = h.replace("[Ton email]</span>", "justali.pro13@gmail.com</span>").replace("[@ton_insta]</span>", "@aliibdu</span>").replace("[@ton_tiktok]</span>", "@ali.bdu</span>").replace("Ali Travel · [lien]</span>", "Ali Travel · @justali.voyages</span>")
+h = h.replace("[Ton email]</span>", "justali.pro13@gmail.com</span>").replace("[@ton_insta]</span>", "@aliibdu</span>").replace("[@ton_tiktok]</span>", "@justali.travel</span>").replace("Ali Travel · [lien]</span>", "Ali Travel · @justali.voyages</span>")
 h = h.replace('<a href="#contact" class="btn btn-aqua" style="align-self: flex-start; margin-top: 8px;', '<a href="https://www.instagram.com/justali.voyages/" target="_blank" rel="noopener" class="btn btn-aqua" style="align-self: flex-start; margin-top: 8px;')
 h = h.replace(">[Lien Ali Travel]</a>", ">Voir @justali.voyages →</a>")
 h = h.replace('<a class="ul" href="#moi">Qui suis-je</a>\n<a class="ul" href="#experiences">Expériences</a>', '<a class="ul" href="#experiences">Expériences</a>\n<a class="ul" href="#moi">Qui suis-je</a>')
@@ -160,7 +160,7 @@ for i, l in enumerate(lines):
         tgt = None
         if "justali.pro13@gmail.com" in l: tgt = MAIL
         elif "@aliibdu" in l: tgt = "https://www.instagram.com/aliibdu/"
-        elif "@ali.bdu" in l: tgt = "https://www.tiktok.com/@ali.bdu"
+        elif "@justali.travel" in l: tgt = "https://www.tiktok.com/@justali.travel"
         elif "justali.voyages" in l: tgt = "https://www.instagram.com/justali.voyages/"
         if tgt:
             lines[i] = '<a href="' + tgt + '" target="_blank" rel="noopener" class="clink" style="display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; padding: 10px 16px; border-radius: 999px; background: rgba(250,252,248,.14)"' + l[len('<span style="display: flex; align-items: center; gap: 8px"'):-len("</span>")] + "</a>"

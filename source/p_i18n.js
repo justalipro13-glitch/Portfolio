@@ -290,7 +290,7 @@ var I18N_RX = [
   [/^(\+[\d,k]+) vues$/, '$1 views'],
   [/^Voix off · (.+)$/, 'Voice-over · $1'],
   [/^abonnés · (.+)$/, 'followers · $1'],
-  [/^TikTok · \+5 000 abonnés · \+175k j'aime ·$/, 'TikTok · 5,000+ followers · 175k+ likes ·'],
+  [/^TikTok · \+5 700 abonnés · \+176k j'aime ·$/, 'TikTok · 5,700+ followers · 176k+ likes ·'],
   [/^(\d+) photos · (\d+) vidéos$/, '$1 photos · $2 videos']
 ];
 function i18nTr(t) {

@@ -85,4 +85,4 @@ puis référencer la clé dans `places.py`. Vidéos : H.264 **8 bits** (`-pix_fm
 
 ## Coordonnées affichées
 
-Email justali.pro13@gmail.com · WhatsApp 06 38 10 45 52 · Instagram @aliibdu · modèle @justali.modele · TikTok @ali.bdu · Ali Travel @justali.voyages.
+Email justali.pro13@gmail.com · WhatsApp 06 38 10 45 52 · Instagram @aliibdu · modèle @justali.modele · TikTok @justali.travel (nom affiché « ali.bdu », 5 726 abonnés, 176,2 k j'aime au 26 déc. 2026 → site : +5 700 / +176k) · Ali Travel @justali.voyages.

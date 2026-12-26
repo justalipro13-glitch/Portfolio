@@ -79,7 +79,7 @@ class Component extends DCLogic {
       var step = function (t) {
         var p = Math.min(1, (t - t0) / 2200);
         var e = 1 - Math.pow(1 - p, 3);
-        self.setState({ ig: Math.round(600 * e), tt: Math.round(5000 * e) });
+        self.setState({ ig: Math.round(600 * e), tt: Math.round(5700 * e) });
         if (p < 1) self.raf = requestAnimationFrame(step);
       };
       self.raf = requestAnimationFrame(step);
@@ -396,7 +396,7 @@ class Component extends DCLogic {
       nextLabel: s.sec < SECTIONS.length - 1 ? SECTIONS[s.sec + 1][1] : '',
       goNext: function () { self.goTo(Math.min(SECTIONS.length - 1, self.state.sec + 1)); },
       nCountries: COUNTRIES.length, countryList: COUNTRIES.join(' · '),
-      likes: Math.round(175 * Math.min(1, s.tt / 5000)),
+      likes: Math.round(176 * Math.min(1, s.tt / 5700)),
       mvMuted: !!s.mvMuted || !media.hasSound,
       showSound: !!(media.isVideo && media.hasSound),
       toggleSound: function () { var v = self._mv; var mu = !self.state.mvMuted; if (v) { v.muted = mu; if (!mu) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } self.setState({ mvMuted: mu }); },
