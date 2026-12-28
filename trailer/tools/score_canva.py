@@ -50,11 +50,11 @@ total = film.total
 z_start = s['z1']
 # (morceau, début, fin) en secondes du film
 PLAN = [
-    ('mus1', 0.0, s['e1'] + 0.8),
-    ('mus2', s['e1'], s['m1'] + 0.8),
-    ('mus3', s['m1'], s['j1'] + 0.8),
-    ('mus4', s['j1'], s['a0'] + 0.8),
-    ('mus3', s['a0'], max(z_start - 1.0, total - 15.5) + 1.5),
+    ('mus1', 0.0, s['rw'] + 0.8),
+    ('mus2', s['rw'], s['m1'] + 0.8),
+    ('mus3', s['m1'], s['q2'] + 0.8),
+    ('mus4', s['q2'], s['a1'] + 0.8),
+    ('mus3', s['a1'], max(z_start - 1.0, total - 15.5) + 1.5),
     ('mus5', max(z_start - 1.0, total - 15.5), total),
 ]
 
