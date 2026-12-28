@@ -24,7 +24,7 @@ SEGMENTS = [
     # ---------- 1. OUVERTURE ----------
     ("o0", "n/d01.mp4", 0.0, 1.4, {"black": True, "amb": 0.0}),
     # entretien d'embauche : le recruteur pose la question, bulles « boules de voyance » (nez sans anneau)
-    ("o1", "n/o1i.mp4", 0.0, 12.2, {"x": "fade", "xd": 0.6, "amb": 0.0}),
+    ("o1", "n/o1j.mp4", 0.0, 12.2, {"x": "fade", "xd": 0.6, "amb": 0.0}),
 
     # ---------- 3. L'ÉCOLE (classe vue de face : tout le monde regarde le tableau) ----------
     ("e1", "n/e1d.mp4", 4.25, 6.4, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.5}),     # même place près de la fenêtre : rêverie
@@ -47,7 +47,8 @@ SEGMENTS = [
     # ---------- 5. ORLÉANS : BTS EN ALTERNANCE + BIOCOOP ----------
     ("b1", "n/b1_nl.mp4", 0.0, 2.55, {"x": "slideleft", "xd": 0.35, "amb": 0.0}),
     ("b2", "n/c1.mp4", 0.0, 3.0, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("b3", "n/bio2.mp4", 0.3, 4.6, {"x": "cut", "amb": 0.5}),                  # sort un produit du carton et le scanne
+    ("b3", "n/bio3_nr2.mp4", 0.2, 2.5, {"x": "cut", "kb": "in", "amb": 0.5}),       # sort un pot du carton
+    ("b3s", "n/bio3_nr2.mp4", 2.6, 5.9, {"x": "cut", "amb": 0.5}),               # code-barres face au scanner
     ("b3b", "n/bio2.mp4", 5.1, 8.0, {"x": "cut", "amb": 0.5}),                 # coupe du fromage
     ("b3d", "n/c1.mp4", 12.0, 14.0, {"x": "cut", "amb": 0.5}),                # mise en rayon (elle pose les pots)
 
