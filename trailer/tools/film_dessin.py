@@ -25,20 +25,18 @@ SEGMENTS = [
     ("o0", "n/d01.mp4", 0.0, 1.4, {"black": True, "amb": 0.0}),
     # entretien d'embauche : le recruteur pose la question, bulles « boules de voyance » (nez sans anneau)
     ("o1", "n/o1i.mp4", 0.0, 12.2, {"x": "fade", "xd": 0.6, "amb": 0.0}),
-    ("o6", "n/d01_nr.mp4", 0.0, 2.6, {"x": "fadewhite", "xd": 0.4, "kb": "in", "speed": 0.6, "flip": True}),
 
     # ---------- 3. L'ÉCOLE (classe vue de face : tout le monde regarde le tableau) ----------
-    ("e1", "n/e1c.mp4", 0.3, 4.0, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.5}),
-    ("e3", "n/e2.mp4", 0.5, 3.5, {"x": "cut", "kb": "in", "amb": 0.5}),      # par la fenêtre : les oiseaux (plus de cheval)
-    ("e4", "n/e1c.mp4", 4.0, 6.5, {"x": "cut", "kb": "out", "amb": 0.5}),
-    ("e5", "n/e1.mp4", 12.0, 15.0, {"x": "cut", "amb": 0.8}),
+    ("e1", "n/e1d.mp4", 4.25, 6.4, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.5}),     # même place près de la fenêtre : rêverie
+    ("e3", "n/e1d.mp4", 6.4, 7.9, {"x": "cut", "kb": "in", "amb": 0.5}),                 # les oiseaux (plus de cheval)
+    ("e4", "n/e1d.mp4", 7.95, 11.6, {"x": "cut", "crop": (0, 90, 980, 551), "amb": 0.6}), # la sonnerie : elle sort par la porte
 
     # ---------- 4. ALORS J'AI ESSAYÉ ----------
     ("x1", "n/r5.mp4", 4.7, 8.2, {"x": "fadewhite", "xd": 0.5, "kb": "in", "amb": 0.4}),
     ("x2", "n/r1b.mp4", 3.0, 6.0, {"x": "slideleft", "xd": 0.35, "kb": "right", "amb": 0.4}),
     ("x3", "n/r1b.mp4", 7.6, 9.6, {"x": "cut", "kb": "out", "amb": 0.4}),
     ("x4", "n/r6.mp4", 0.3, 3.6, {"x": "slideleft", "xd": 0.35, "kb": "in", "amb": 0.4}),
-    ("x5", "n/r6.mp4", 10.6, 13.0, {"x": "cut", "kb": "left", "amb": 0.4}),
+    ("x5", "n/c2.mp4", 4.2, 8.2, {"x": "cut", "kb": "in", "amb": 0.4}),   # le service chez le traiteur (verres)
 
     # ---------- 4b. DÉMÉNAGEMENT 1 : ORLÉANS (mineure : papa et maman conduisent) ----------
     ("m1", "n/m1g.mp4", 0.2, 2.1, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.7}),
@@ -52,7 +50,6 @@ SEGMENTS = [
     ("b3", "n/bio2.mp4", 0.3, 4.6, {"x": "cut", "amb": 0.5}),                  # sort un produit du carton et le scanne
     ("b3b", "n/bio2.mp4", 5.1, 8.0, {"x": "cut", "amb": 0.5}),                 # coupe du fromage
     ("b3d", "n/c1.mp4", 12.0, 14.0, {"x": "cut", "amb": 0.5}),                # mise en rayon (elle pose les pots)
-    ("b4", "n/c2.mp4", 4.2, 6.2, {"x": "wipeleft", "xd": 0.3, "kb": "out", "amb": 0.4}),
 
     # ---------- 5a. ORLÉANS : FITNESS PARK, 1er club (travaux, réunions, inauguration, fermeture) ----------
     ("g1", "n/f4.mp4", 0.0, 2.2, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.4}),
@@ -68,26 +65,23 @@ SEGMENTS = [
     ("m4", "n/m2b_np.mp4", 3.7, 6.4, {"x": "cut", "amb": 0.6}),
 
     # ---------- 5c. TOULOUSE : FITNESS PARK, 2e club (accueil uniquement) ----------
-    ("g7", "n/f1_nr.mp4", 3.5, 5.8, {"x": "slideleft", "xd": 0.35, "amb": 0.4}),   # accueil
     ("b6", "n/b6e.mp4", 0.2, 6.0, {"x": "cut", "amb": 0.0}),                  # accueil : discussion avec un adhérent
-    ("g8", "n/f2.mp4", 0.0, 2.2, {"x": "cut", "kb": "in", "amb": 0.4}),       # vente d'un abonnement
-    ("g10", "n/f2.mp4", 7.4, 9.4, {"x": "cut", "amb": 0.4}),
 
     # ---------- 5d. DÉMÉNAGEMENT 3 : AIX ----------
     ("m5", "n/m2b_np.mp4", 7.0, 8.6, {"x": "fade", "xd": 0.6, "kb": "in", "amb": 0.6}),
 
     # ---------- 7. JUSTALI ----------
-    ("j1", "n/j1.mp4", 0.0, 3.0, {"x": "fade", "xd": 0.5, "amb": 0.0}),
+    ("j1", "n/j1.mp4", 0.0, 3.0, {"x": "fade", "xd": 0.25, "amb": 0.0}),
+    ("w1", "n/a1.mp4", 3.4, 6.8, {"x": "fadewhite", "xd": 0.4, "kb": "in", "amb": 0.3}),
+    ("w2", "n/a1.mp4", 7.3, 9.8, {"x": "cut", "amb": 0.3}),
+    ("w3", "n/a1.mp4", 11.0, 13.8, {"x": "cut", "kb": "in", "amb": 0.3}),
     ("j2", "n/k1.mp4", 3.1, 5.9, {"x": "cut", "kb": "in", "amb": 0.3}),
     ("j3", "n/k1.mp4", 5.6, 8.6, {"x": "cut", "amb": 0.0}),                  # tournage avec l'anneau lumineux
     ("j4", "n/j1.mp4", 8.3, 11.0, {"x": "cut", "amb": 0.0}),                 # photos étalées au sol, elle recommence
     ("j6", "n/k1.mp4", 9.2, 11.6, {"x": "cut", "kb": "in", "amb": 0.3}),     # planning de publications
     ("j8", "n/j1_nl.mp4", 12.0, 15.0, {"x": "cut", "kb": "in", "amb": 0.0}),
-
-    # ---------- 7b. ALI TRAVEL : l'envie de voyager devient une idée ----------
-    ("w1", "n/a1.mp4", 3.4, 6.8, {"x": "fadewhite", "xd": 0.4, "kb": "in", "amb": 0.3}),
-    ("w2", "n/a1.mp4", 7.3, 9.8, {"x": "cut", "amb": 0.3}),
-    ("w3", "n/a1.mp4", 11.0, 13.8, {"x": "cut", "kb": "in", "amb": 0.3}),
+    ("p7a", "c/s7.mp4", 0.0, 1.6, {"x": "cut", "kb": "in"}),                 # modèle photo en studio
+    ("p7", "c/s7.mp4", 3.5, 5.0, {"x": "cut", "kb": "in"}),
 
     # ---------- 6. LES OLIVES PUIS L'AUTOMOBILE (TransakAuto) ----------
     ("a0", "n/a0d.mp4", 0.6, 5.8, {"x": "fade", "xd": 0.5, "amb": 0.0}),   # marché : une cliente goûte les olives
@@ -101,19 +95,6 @@ SEGMENTS = [
     ("a9", "n/t2.mp4", 9.0, 11.6, {"x": "cut", "kb": "in", "amb": 0.35}),    # signature
     ("a4", "c/s4.mp4", 9.3, 12.6, {"x": "cut", "kb": "in"}),                 # remise des clés et des papiers
 
-    # ---------- 8. PASSIONS ----------
-    ("p1", "n/v3.mp4", 0.3, 1.6, {"x": "fadewhite", "xd": 0.35, "kb": "in", "amb": 0.4}),
-    ("p2", "n/v3.mp4", 2.4, 3.7, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("p3", "n/v2.mp4", 0.6, 1.8, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("p4", "n/v1.mp4", 6.6, 7.8, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("p5", "n/v3.mp4", 6.3, 7.6, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("p5b", "n/v3.mp4", 8.5, 9.8, {"x": "cut", "kb": "out", "amb": 0.4}),
-    ("p6", "n/p1.mp4", 0.0, 3.4, {"x": "cut", "amb": 0.0, "flip": True}),
-    ("p7a", "c/s7.mp4", 0.0, 1.6, {"x": "cut", "kb": "in"}),                 # modèle photo en studio
-    ("p7", "c/s7.mp4", 3.5, 5.0, {"x": "cut", "kb": "in"}),
-    ("h8", "n/h1.mp4", 10.5, 13.0, {"x": "fade", "xd": 0.4, "kb": "out", "amb": 0.0}),
-    ("p9", "n/p1.mp4", 11.4, 14.6, {"x": "cut", "amb": 0.9}),
-
     # ---------- 9. FIN ----------
     ("z1", "n/z2.mp4", 0.0, 4.0, {"x": "fade", "xd": 0.8, "amb": 0.0}),
     ("z2", "n/z2.mp4", 4.0, 8.0, {"x": "cut", "kb": "in", "amb": 0.0}),
@@ -126,33 +107,41 @@ END_FREEZE = True        # la dernière image reste figée sous la carte de fin
 
 # Voix off : (segment, t relatif, plan source, début, fin, gain, texte des sous-titres)
 _V = [
-    # dialogue direct entre les personnages (son du plan lui-même, renforcé pour baisser la musique)
+    # dialogue direct entre les personnages
     ("o1", 0.25, "d/M1.wav", 0, 2.5, 1.0, "— Alors… qu'avez-vous fait dans la vie ?"),
-    ("o1", 3.15, "d/A1.wav", 0, 1.98, 1.0, "— Euh… honnêtement ?"),
-    ("o1", 10.95, "d/A2.wav", 0, 1.12, 1.0, "— Ça dépend du jour !"),
-    ("e1", 0.6, "n/e1.mp4", 0.2, 3.45, 1.0, "L'école et moi… c'était pas vraiment une grande histoire d'amour."),
-    ("e3", 0.6, "n/e1.mp4", 7.0, 8.65, 1.0, "Moi, j'avais besoin de faire les choses."),
-    ("e4", 0.2, "n/e1.mp4", 9.2, 11.45, 1.0, "De les essayer. Pour comprendre."),
-    ("x1", 0.3, "n/p1.mp4", 0.2, 3.7, 1.0, "Alors j'ai essayé. Un stage chez un véto…"),
-    ("x2", 0.75, "n/p1.mp4", 4.35, 5.65, 1.0, "le camping de mes parents…"),
-    ("x4", 0.3, "n/p1.mp4", 6.8, 7.8, 1.0, "du baby-sitting…"),
-    ("x5", 0.1, "n/p1.mp4", 9.1, 10.8, 1.0, "J'apprenais à chaque fois."),
+    ("o1", 3.15, "d/A1.wav", 0, 2.58, 1.0, "— Hmm… par où je commence ?"),
+    ("o1", 10.85, "d/A2.wav", 0, 1.33, 1.0, "— J'en ai fait, des choses !"),
+    # voix off (ton dessin animé, énergique)
+    ("e1", 0.2, "d/E1.wav", 0, 2.62, 1.0, "L'école et moi ? Pas vraiment le grand amour !"),
+    ("e3", 0.75, "d/E3.wav", 0, 1.8, 1.0, "Moi, il me fallait du concret !"),
+    ("e4", 1.1, "d/E4.wav", 0, 2.17, 1.0, "Essayer… pour comprendre !"),
+    ("x1", 0.3, "d/X1.wav", 0, 2.98, 1.0, "Alors j'ai tout essayé ! Un stage chez un véto…"),
+    ("x2", 0.6, "d/X2.wav", 0, 1.35, 1.0, "le camping de mes parents…"),
+    ("x4", 0.3, "d/X4.wav", 0, 1.2, 1.0, "du baby-sitting…"),
+    ("x5", 0.1, "d/X5.wav", 0, 3.73, 1.0, "le service… Et à chaque fois, j'apprenais !"),
+    ("m1", 0.4, "d/M1N.wav", 0, 1.6, 1.0, "Et puis, j'ai bougé !"),
+    ("b1", 0.05, "d/B1N.wav", 0, 2.5, 1.0, "Un BTS en alternance, chez Biocoop !"),
+    ("b2", 0.45, "d/B2N.wav", 0, 2.0, 1.0, "Les cours… et le terrain !"),
+    ("g1", 0.2, "d/G1N.wav", 0, 2.8, 1.0, "La salle de sport : l'ouverture d'un club !"),
+    ("m3", 0.4, "d/M3N.wav", 0, 2.18, 1.0, "Nouvelle ville… je recommence !"),
     ("b6", 0.6, "d/Y1.wav", 0, 1.87, 1.0, "— Salut Alicia ! Ça va ?"),
     ("b6", 2.95, "d/A3.wav", 0, 2.72, 1.0, "— Super, et toi ? Bonne séance !"),
+    ("m5", 0.0, "d/M5N.wav", 0, 1.57, 1.0, "Et encore un nouveau départ !"),
+    ("j1", 0.3, "d/J1N.wav", 0, 3.7, 1.0, "Alors j'ai créé JustAli : une identité pour tout ce que j'aime !"),
+    ("w1", 1.5, "d/W1N.wav", 0, 2.17, 1.0, "Ali Travel, pour le voyage…"),
+    ("j2", 0.3, "d/J2N.wav", 0, 1.83, 1.0, "le community management…"),
+    ("j3", 0.3, "d/J3N.wav", 0, 2.08, 1.0, "J'imagine, je teste…"),
+    ("j4", 0.2, "d/J4N.wav", 0, 2.53, 1.0, "je rate… je recommence !"),
+    ("p7a", 0.1, "d/P7N.wav", 0, 1.44, 1.0, "et le mannequinat photo !"),
+    ("s1", 0.2, "d/S1N.wav", 0, 2.00, 1.0, "Et j'ai même créé mes propres sites !"),
     ("a0", 0.5, "d/F1.wav", 0, 1.12, 1.0, "— Je peux goûter ?"),
     ("a0", 1.8, "d/A4.wav", 0, 1.98, 1.0, "— Bien sûr ! Goûtez celles-là."),
+    ("a1", 0.4, "d/A1N.wav", 0, 2.18, 1.0, "Ensuite ? L'automobile !"),
+    ("a2", 0.05, "d/A2N.wav", 0, 3.55, 1.0, "Estimer, négocier, gérer mes dossiers…"),
     ("a3", 0.6, "d/M2.wav", 0, 1.22, 1.0, "— Vous me la reprenez combien ?"),
     ("a3b", 0.45, "d/A5.wav", 0, 2.18, 1.0, "— Je regarde ça… et je vous fais une offre."),
-    ("b1", 0.4, "n/b1.mp4", 0.15, 1.95, 1.0, "Puis un BTS en alternance."),
-    ("b2", 0.3, "n/b1.mp4", 3.1, 5.65, 1.0, "Les cours… et le terrain."),
-    ("a1", 0.4, "n/a1n.mp4", 0.15, 1.45, 1.0, "Ensuite, l'automobile."),
-    ("a2", 0.3, "n/a1n.mp4", 1.85, 4.35, 1.0, "Estimer, négocier, gérer mes dossiers…"),
-    ("a4", 0.3, "n/a1n.mp4", 4.95, 7.6, 1.0, "En autonomie. Et j'ai adoré ça."),
-    ("j1", 0.4, "n/j1.mp4", 1.0, 2.45, 1.0, "Alors j'ai lancé JustAli."),
-    ("j3", 0.3, "n/j1.mp4", 2.9, 4.4, 1.0, "J'imagine, je teste…"),
-    ("j4", 0.2, "n/j1.mp4", 6.0, 8.35, 1.0, "je rate… je recommence."),
-    ("w1", 0.5, "d/T1.wav", 0, 4.7, 1.0, "Et comme j'adore voyager… j'ai créé Ali Travel."),
-    ("z1", 0.5, "n/z1.mp4", 0.8, 3.25, 1.0, "Je sais pas encore exactement où je serai demain."),
+    ("a4", 0.15, "d/A4N.wav", 0, 3.10, 1.0, "En autonomie. Et j'ai adoré ça !"),
+    ("z1", 0.5, "d/Z1N.wav", 0, 2.78, 1.0, "Demain ? Je sais pas encore où je serai."),
     ("z2", 0.2, "n/z1.mp4", 3.8, 7.85, 1.0, "Mais je sais que j'ai envie d'apprendre… de créer…"),
     ("z3", 0.4, "n/z1.mp4", 8.9, 11.1, 1.0, "et de construire quelque chose qui m'appartient."),
 ]
@@ -161,7 +150,6 @@ VOICES = [v[:6] for v in _V]
 
 TEXTS = [(sg, t, t + (b - a), "sub", txt, {}) for (sg, t, f, a, b, g, txt) in _V]
 TEXTS += [
-    ("o6", 0.5, 3.3, "script", "Alicia", {}),
     ("m2", 0.4, 2.6, "age", "Orléans", {}),
     ("m4", 0.2, 2.4, "age", "Toulouse", {}),
     ("m5", 0.3, 1.7, "age", "Aix-en-Provence", {}),

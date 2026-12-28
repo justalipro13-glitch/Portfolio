@@ -54,8 +54,7 @@ PLAN = [
     ('mus2', s['e1'], s['m1'] + 0.8),
     ('mus3', s['m1'], s['j1'] + 0.8),
     ('mus4', s['j1'], s['a0'] + 0.8),
-    ('mus3', s['a0'], s['p1'] + 0.8),
-    ('mus4', s['p1'], max(z_start - 1.0, total - 15.5) + 1.5),
+    ('mus3', s['a0'], max(z_start - 1.0, total - 15.5) + 1.5),
     ('mus5', max(z_start - 1.0, total - 15.5), total),
 ]
 
