@@ -127,7 +127,7 @@ END_FREEZE = True        # la dernière image reste figée sous la carte de fin
 # Voix off : (segment, t relatif, plan source, début, fin, gain, texte des sous-titres)
 _V = [
     # dialogue direct entre les personnages (son du plan lui-même, renforcé pour baisser la musique)
-    ("o1", 0.1, "d/M1.wav", 0, 2.95, 1.0, "— Alors… qu'est-ce que vous faites dans la vie ?"),
+    ("o1", 0.25, "d/M1.wav", 0, 2.5, 1.0, "— Alors… qu'avez-vous fait dans la vie ?"),
     ("o1", 3.15, "d/A1.wav", 0, 1.98, 1.0, "— Euh… honnêtement ?"),
     ("o1", 10.95, "d/A2.wav", 0, 1.12, 1.0, "— Ça dépend du jour !"),
     ("e1", 0.6, "n/e1.mp4", 0.2, 3.45, 1.0, "L'école et moi… c'était pas vraiment une grande histoire d'amour."),

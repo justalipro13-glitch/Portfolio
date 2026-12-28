@@ -14,7 +14,7 @@ while True:
     t=i/fps;i+=1
     if t0<=t<t1:
         g=cv2.medianBlur(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY),5)
-        c=cv2.HoughCircles(g,cv2.HOUGH_GRADIENT,1.2,60,param1=80,param2=40,minRadius=50,maxRadius=200)
+        c=cv2.HoughCircles(g,cv2.HOUGH_GRADIENT,1.2,60,param1=80,param2=40,minRadius=int(__import__("os").environ.get("MINR","50")),maxRadius=200)
         best=None
         if c is not None:
             for x,y,r in c[0]:
