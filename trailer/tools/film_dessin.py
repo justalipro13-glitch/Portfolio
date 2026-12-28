@@ -20,157 +20,122 @@ M2_START = [(620, 435, 110, 80)]   # enseigne + plaque
 M2_ROAD = [(610, 380, 130, 150)]
 M2_END = [(630, 455, 110, 80)]             # plaque + logo de la petite voiture             # logo de voiture sur le capot
 
-SEGMENTS = [
-    # ---------- 1. L'ENTRETIEN ----------
-    ("o0", "n/d01.mp4", 0.0, 1.4, {"black": True, "amb": 0.0}),
-    ("o1", "n/o1j.mp4", 0.0, 12.25, {"x": "fade", "xd": 0.6, "amb": 0.0}),
-    ("rw", "n/rw.mp4", 0.0, 2.1, {"x": "fadewhite", "xd": 0.3, "speed": 0.75, "amb": 0.0}),
-    # ---------- 2. COLLÈGE ----------
-    ("e1", "n/e1d.mp4", 4.25, 6.4, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.5}),
-    ("e3", "n/e1d.mp4", 6.4, 7.9, {"x": "cut", "kb": "in", "amb": 0.5}),
-    ("e4", "n/e1d.mp4", 7.95, 12.2, {"x": "cut", "crop": (0, 90, 980, 551), "amb": 0.6}),
-    # ---------- 3. CAMPING, BABY-SITTING ----------
-    ("x2", "n/r1b.mp4", 3.0, 6.0, {"x": "slideleft", "xd": 0.35, "kb": "right", "amb": 0.4}),
-    ("x3", "n/r1b.mp4", 7.6, 9.6, {"x": "cut", "kb": "out", "amb": 0.4}),
-    ("x4", "n/r6.mp4", 0.3, 4.5, {"x": "slideleft", "xd": 0.35, "kb": "in", "amb": 0.4}),
-    # ---------- 4. ORLÉANS ----------
-    ("m1", "n/m1g.mp4", 0.2, 2.1, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.7}),
-    ("m1c", "n/m1g.mp4", 3.1, 5.4, {"x": "cut", "amb": 0.7}),
-    ("m2", "n/m1e.mp4", 0.2, 2.85, {"x": "cut", "kb": "in", "amb": 0.7}),
-    # ---------- 5. BIOCOOP ----------
-    ("b1", "n/b1_nl.mp4", 0.0, 2.55, {"x": "slideleft", "xd": 0.35, "amb": 0.0}),
-    ("b2", "n/c1.mp4", 0.0, 3.0, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("b3s", "n/bio3_nr2.mp4", 2.6, 5.9, {"x": "cut", "amb": 0.5}),
-    ("b3b", "n/bio2.mp4", 5.1, 7.6, {"x": "cut", "amb": 0.5}),
-    ("b3d", "n/c1.mp4", 12.0, 14.5, {"x": "cut", "amb": 0.5}),
-    # ---------- 6. FITNESS PARK ORLÉANS ----------
-    ("gO", "n/gs1.mp4", 0.2, 4.5, {"x": "fade", "xd": 0.4, "amb": 0.6}),
-    ("gA", "n/gs2.mp4", 0.6, 3.2, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("gB", "n/gs1.mp4", 4.7, 7.3, {"x": "cut", "amb": 0.5}),
-    ("gT", "n/gt1.mp4", 0.2, 3.0, {"x": "cut", "kb": "in", "amb": 0.6}),
-    ("g11", "n/f3.mp4", 11.3, 13.6, {"x": "fade", "xd": 0.4, "kb": "out", "amb": 0.4}),
-    # ---------- 7. SAINT-JEAN-DE-LA-RUELLE : nouveau club ----------
-    ("sj1", "n/f4.mp4", 0.0, 2.2, {"x": "fade", "xd": 0.4, "kb": "in", "amb": 0.4}),
-    ("sj2", "n/f5_nr.mp4", 0.3, 3.5, {"x": "cut", "amb": 0.4}),
-    ("sj3", "n/f4.mp4", 6.1, 9.0, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("g5", "n/f4.mp4", 10.1, 12.4, {"x": "fadewhite", "xd": 0.3, "crop": (0, 150, 1344, 618), "amb": 0.6}),
-    # ---------- 8. TOULOUSE ----------
-    ("m3", "n/m2b_np.mp4", 0.2, 3.4, {"x": "slideleft", "xd": 0.35, "amb": 0.7}),
-    ("m4", "n/m2b_np.mp4", 3.7, 6.6, {"x": "cut", "amb": 0.6}),
-    ("b6", "n/b6e.mp4", 0.0, 6.5, {"x": "cut", "amb": 0.0}),
-    # ---------- 9. AIX : à son compte ----------
-    ("m5", "n/m2b_np.mp4", 6.6, 9.9, {"x": "fade", "xd": 0.6, "kb": "in", "amb": 0.6}),
-    ("q1", "n/j1_nl.mp4", 12.0, 15.0, {"x": "cut", "kb": "in", "amb": 0.0}),
-    ("q2", "n/j1.mp4", 0.0, 3.1, {"x": "cut", "amb": 0.0}),
-    # ---------- 10. ALI TRAVEL ----------
-    ("w1", "n/a1.mp4", 3.4, 6.8, {"x": "fadewhite", "xd": 0.4, "kb": "in", "amb": 0.3}),
-    ("w2", "n/a1.mp4", 7.3, 9.8, {"x": "cut", "amb": 0.3}),
-    ("tv1", "n/at1.mp4", 0.0, 1.6, {"x": "cut", "kb": "in", "amb": 0.4, "mb": 1.6}),
-    ("tv2", "n/at1.mp4", 3.1, 5.6, {"x": "cut", "amb": 0.4}),
-    ("tv3", "n/at1.mp4", 5.6, 8.4, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("tv4", "n/at1.mp4", 8.6, 12.2, {"x": "cut", "amb": 0.4}),
-    # ---------- 11. MODÈLE PHOTO ----------
-    ("p7a", "c/s7.mp4", 0.0, 1.6, {"x": "cut", "kb": "in", "speed": 0.8}),
-    ("p7", "c/s7.mp4", 3.5, 5.0, {"x": "cut", "kb": "in", "speed": 0.8}),
-    # ---------- 12. COMMUNITY MANAGER ----------
-    ("cm1", "n/cm1e.mp4", 6.7, 10.0, {"x": "slideleft", "xd": 0.3, "amb": 0.4}),
-    ("cm2", "n/cm1e.mp4", 0.3, 3.0, {"x": "cut", "kb": "in", "amb": 0.4}),
-    ("cm3", "n/cm1e.mp4", 3.6, 6.5, {"x": "cut", "amb": 0.4}),
-    # ---------- 13. SITES ----------
-    ("s1", "n/s1.mp4", 0.0, 6.5, {"x": "cut", "amb": 0.3}),
-    # ---------- 14. MARCHÉS (l'été, avec une amie) ----------
-    ("mk0", "n/a0d.mp4", 2.6, 4.4, {"x": "fade", "xd": 0.5, "kb": "in", "amb": 0.4, "mb": 4.4}),
-    ("mk1", "n/a0d.mp4", 0.0, 2.5, {"x": "cut", "amb": 0.5, "minsp": 0.6}),
-    ("mk2", "n/a0d.mp4", 4.4, 6.5, {"x": "cut", "kb": "in", "amb": 0.3}),
-    # ---------- 15. L'AUTOMOBILE ----------
-    ("a1", "n/t1.mp4", 4.1, 7.8, {"x": "slideleft", "xd": 0.3, "kb": "in", "amb": 0.35}),
-    ("a2", "n/t1.mp4", 9.3, 12.9, {"x": "cut", "kb": "in", "amb": 0.35}),
-    ("a3", "n/a3d.mp4", 0.0, 2.9, {"x": "cut", "amb": 0.0}),
-    ("a3b", "n/a3d.mp4", 3.0, 6.2, {"x": "cut", "kb": "in", "amb": 0.0}),
-    ("a6", "n/t2.mp4", 0.0, 2.2, {"x": "cut", "amb": 0.35}),
-    ("a8", "n/t2.mp4", 4.0, 7.2, {"x": "cut", "amb": 0.35}),
-    ("a4", "c/s4.mp4", 9.3, 12.6, {"x": "cut", "kb": "in"}),
-    # ---------- 16. CONCLUSION ----------
-    ("rc1", "n/gs2.mp4", 4.3, 5.9, {"x": "fade", "xd": 0.5, "amb": 0.0}),     # petit récap en images
-    ("rc2", "n/at1.mp4", 8.6, 10.2, {"x": "cut", "amb": 0.0}),
-    ("rc3", "c/s7.mp4", 3.5, 5.0, {"x": "cut", "amb": 0.0}),
-    ("rc4", "n/t2.mp4", 9.0, 10.8, {"x": "cut", "amb": 0.0}),
-    ("z1", "n/z2.mp4", 0.0, 4.0, {"x": "fade", "xd": 0.8, "amb": 0.0}),
-    ("z2", "n/z2.mp4", 4.0, 8.0, {"x": "cut", "kb": "in", "amb": 0.0}),
-    ("z2b", "n/z2.mp4", 8.0, 10.8, {"x": "cut", "kb": "in", "amb": 0.0}),
-    ("z3", "n/z3.mp4", 0.0, 4.0, {"x": "cut", "amb": 0.0}),
-    ("z4", "n/z3.mp4", 4.0, 6.2, {"x": "cut", "kb": "out", "amb": 0.0}),
-    ("f1", "n/fine.mp4", 0.0, 4.65, {"x": "fade", "xd": 0.6, "amb": 0.3}),   # retour chez le recruteur
-    ("f2", "n/fine.mp4", 4.75, 8.8, {"x": "cut", "amb": 0.3}),
-    ("f3", "n/fine.mp4", 8.95, 15.0, {"x": "cut", "amb": 0.3}),
-]
-
-END_HOLD = 7.5
-END_FREEZE = True
-
-# ---- voix, placées automatiquement les unes après les autres ----
-# (segment d'ancrage, décalage minimal, fichier, sous-titre) : chaque voix commence au plus tôt à
-# segment + décalage, et jamais avant la fin de la précédente + GAP.
+# =====================================================================================
+#  v3 « synchro » : chaque mot qui décrit une tâche a sa petite séquence, coupée pile sur la voix.
+#  BEATS : (nom, voix, plans, options)
+#    voix  : [(fichier, sous-titre[, décalage])]   plans : [(clip, début[, options])]
+#    options : fixed=(a,b) plan de durée fixe avec voix aux décalages donnés ; cuts=[...] instants
+#              de coupe (s, depuis le début de la 1re voix) ; x / xd transition ; pre / post ; min
+# =====================================================================================
 GAP = 0.3
-VSEQ = [
-    ("o1", 0.25, "R1", "— Alors Alicia, qu'avez-vous fait jusqu'à présent ?"),
-    ("o1", 3.0, "B1", "— Hmm… vous avez combien de temps devant vous ?"),
-    ("o1", 5.4, "R2", "— Prenez votre temps…"),
-    ("o1", 8.0, "B2", "— Parce que… j'en ai fait, des choses !"),
-    ("rw", 0.2, "N01", "Pour comprendre Alicia, il faut remonter un peu le temps…"),
-    ("e1", 0.3, "N02", "Alicia et l'école ? Disons qu'elle avait parfois la tête ailleurs…"),
-    ("e4", 0.8, "N03", "Une chose est sûre : elle, elle apprend sur le terrain !"),
-    ("x2", 0.4, "N04", "Au camping de ses parents, en baby-sitting…"),
-    ("x3", 0.3, "N05", "elle découvre le travail, les responsabilités, et le plaisir de faire par elle-même."),
-    ("m1", 0.3, "N06", "Après le lycée, elle choisit l'alternance."),
-    ("m1c", 0.0, "N07", "Valise, voiture… c'est parti ! Direction Orléans."),
-    ("b1", 0.1, "N08", "Premier arrêt : Biocoop !"),
-    ("b2", 0.0, "N09", "La caisse, les rayons, la découpe du fromage, les stocks…"),
-    ("b3b", 0.3, "N10", "et même les réseaux sociaux. Pas le temps de s'ennuyer !"),
-    ("gO", 0.3, "N11", "Puis changement d'ambiance : Fitness Park !"),
-    ("gA", 0.1, "N12", "L'ouverture du club, l'accueil, les abonnements, les stocks,"),
-    ("gT", 0.2, "N13", "la salle, les réseaux sociaux… jusqu'à la fermeture, le soir."),
-    ("sj1", 0.2, "N14", "Elle participe même à l'ouverture d'un nouveau club, à Saint-Jean-de-la-Ruelle !"),
-    ("sj2", 0.6, "N15", "Les travaux, la mairie, les préventes…"),
-    ("g5", 0.2, "N16", "jusqu'à l'inauguration."),
-    ("m3", 0.3, "N17", "Son alternance finie, cap sur la ville dont elle a toujours rêvé…"),
-    ("m4", 0.2, "N18", "Valise, voiture… c'est reparti ! Direction Toulouse."),
-    ("b6", 0.0, "N19", "Cette fois, en CDI."),
-    ("b6", 0.6, "Y1", "— Salut Alicia ! Ça va ?"),
-    ("b6", 2.6, "A3", "— Super, et toi ? Bonne séance !"),
-    ("m5", 0.3, "N20", "Et puis… nouveau chapitre : Aix-en-Provence !"),
-    ("q1", 0.2, "N21", "Une question se pose : qu'est-ce qu'elle aime, vraiment ?"),
-    ("q2", 0.1, "N22", "La réponse ? Pourquoi choisir !"),
-    ("q2", 1.0, "N23", "Alicia se lance à son compte, et transforme ses envies en projets."),
-    ("w1", 0.4, "N24", "D'abord, son premier amour : le voyage."),
-    ("tv1", 0.0, "N25", "Avec Ali Travel, elle cherche les vols, les logements, les activités…"),
-    ("tv3", 0.0, "N26", "et crée des carnets de voyage sur mesure."),
-    ("tv4", 0.5, "N27", "Ses clients n'ont plus qu'à profiter !"),
-    ("p7a", 0.1, "N28", "En parallèle, elle passe de l'autre côté de l'objectif : modèle photo !"),
-    ("cm1", 0.2, "N29", "Les réseaux sociaux, elle les gérait déjà par plaisir."),
-    ("cm2", 0.3, "N30", "Alors elle va plus loin : diplôme de community manager en poche !"),
-    ("s1", 0.3, "N31", "Et tant qu'à faire, elle crée ses propres sites…"),
-    ("s1", 3.3, "N32", "avec les outils numériques et l'intelligence artificielle !"),
-    ("mk0", 0.3, "N33", "Et l'été ? Elle donne un coup de main à une amie, sur les marchés !"),
-    ("mk1", 0.3, "F1", "— Je peux goûter ?"),
-    ("mk2", 0.4, "B4", "— Bien sûr ! Goûtez celles-là, vous m'en direz des nouvelles !"),
-    ("a1", 0.3, "N34", "Et puis, un terrain de jeu inattendu : l'automobile !"),
-    ("a2", 0.0, "N35", "Prospecter, dénicher des véhicules, négocier, rentrer des mandats…"),
-    ("a3", 0.6, "M2", "— Vous me la reprenez combien ?"),
-    ("a3b", 0.4, "A5", "— Je regarde ça… et je vous fais une offre !"),
-    ("a8", 0.3, "N36", "Les visites, la vente… elle gère ses dossiers de A à Z, en autonomie."),
-    ("rc1", 0.3, "N37", "Des villes, des métiers, des défis…"),
-    ("rc3", 0.0, "N38", "et toujours la même envie : découvrir, apprendre, entreprendre."),
-    ("z1", 0.5, "N39", "À 22 ans, elle a déjà exploré de nombreux univers."),
-    ("z2", 0.2, "N40", "Adaptable, autonome, polyvalente… et toujours prête à aller plus loin."),
-    ("z2b", 0.4, "N41", "Aujourd'hui, elle cherche une nouvelle aventure professionnelle."),
-    ("z3", 0.3, "N42", "Pas forcément dans un domaine qu'elle connaît :"),
-    ("z3", 2.0, "N43", "un endroit où s'investir, apprendre et s'épanouir."),
-    ("f1", 0.3, "N44", "Parce qu'on ne se résume pas à quelques lignes sur un CV."),
-    ("f2", 0.2, "N45", "Elle ne prétend pas tout savoir faire."),
-    ("f2", 0.5, "N46", "Mais elle n'a pas peur d'apprendre."),
-    ("f3", 0.2, "R3", "— Alors Alicia… qu'est-ce qu'on fait maintenant ?"),
-    ("f3", 0.4, "B6", "— Eh bien… le mieux, c'est encore de vous le montrer !"),
+BEATS = [
+    # ---------- 1. L'ENTRETIEN ----------
+    ("o0", [], [("d01", 0.0, {"black": True, "amb": 0.0})], {"fixed": (0.0, 1.4), "x": "cut"}),
+    ("o1", [("R1", "— Alors Alicia, qu'avez-vous fait jusqu'à présent ?", 0.25),
+            ("B1", "— Hmm… vous avez combien de temps devant vous ?", 3.3),
+            ("R2", "— Prenez votre temps…", 5.9),
+            ("B2", "— Parce que… j'en ai fait, des choses !", 8.4)],
+     [("o1j", 0.0, {"amb": 0.0})], {"fixed": (0.0, 12.25), "x": "fade", "xd": 0.6}),
+    ("rw", [("N01", "Pour comprendre Alicia, il faut remonter un peu le temps…", 0.2)],
+     [("rw", 0.0, {"amb": 0.0})], {"fixed": (0.0, 2.1), "x": "fadewhite", "xd": 0.3, "sp": 0.6}),
+    # ---------- 2. L'ÉCOLE ----------
+    ("e1", [("N02", "Alicia et l'école ? Disons qu'elle avait parfois la tête ailleurs…")],
+     [("e1d", 4.25, {"kb": "in"})], {"x": "fade", "xd": 0.5, "pre": 0.6}),
+    ("e4", [("N03", "Une chose est sûre : elle, elle apprend sur le terrain !")],
+     [("e1d", 7.95, {"crop": (0, 90, 980, 551)})], {"x": "cut", "pre": 0.5}),
+    # ---------- 3. CAMPING, BABY-SITTING ----------
+    ("x2", [("N04", "Au camping de ses parents, en baby-sitting…")],
+     [("r1b", 3.0, {"kb": "right"}), ("r6", 0.3, {"kb": "in"})], {"x": "slideleft", "xd": 0.35}),
+    ("x3", [("N05", "elle découvre le travail, les responsabilités, et le plaisir de faire par elle-même.")],
+     [("r1b", 8.3, {}), ("r6", 10.1, {"kb": "in"}), ("r1b", 12.1, {})], {"cuts": [1.42, 2.78]}),
+    # ---------- 4. ORLÉANS ----------
+    ("m1", [("N06", "Après le lycée, elle choisit l'alternance.")],
+     [("m1g", 0.2, {"kb": "in", "amb": 0.7})], {"x": "fade", "xd": 0.5}),
+    ("m1c", [("N07", "Valise, voiture… c'est parti ! Direction Orléans.")],
+     [("m1g", 3.1, {"amb": 0.7}), ("m1e", 0.2, {"kb": "in", "amb": 0.7})], {"post": 0.6}),
+    # ---------- 5. BIOCOOP ----------
+    ("b1", [("N08", "Premier arrêt : Biocoop !")], [("b1_nl", 3.0, {})], {"x": "slideleft", "xd": 0.35}),
+    ("b2", [("N09", "La caisse, les rayons, la découpe du fromage, les stocks…")],
+     [("c1", 4.0, {}), ("c1", 8.1, {}), ("bio2", 5.0, {"kb": "in"}), ("bio2", 0.2, {})], {"cuts": [0.93, 1.73, 3.2]}),
+    ("b3", [("N10", "et même les réseaux sociaux. Pas le temps de s'ennuyer !")],
+     [("cm1ex", 6.6, {}), ("c1", 12.0, {"kb": "in"})], {"cuts": [1.8], "post": 0.5}),
+    # ---------- 6. FITNESS PARK ORLÉANS ----------
+    ("gF", [("N11", "Puis changement d'ambiance : Fitness Park !")], [("f3", 0.2, {"kb": "in"})], {"x": "fade", "xd": 0.4}),
+    ("gO", [("N12", "L'ouverture du club, l'accueil, les abonnements, les stocks,")],
+     [("gs1", 0.2, {}), ("gs2", 0.3, {"kb": "in"}), ("gs2", 3.1, {}), ("gs1", 4.7, {})], {"cuts": [1.14, 1.83, 2.65]}),
+    ("gT", [("N13", "la salle, les réseaux sociaux… jusqu'à la fermeture, le soir.")],
+     [("gs1", 2.6, {"kb": "in"}), ("b1_nlx", 9.0, {}), ("f3", 11.7, {"kb": "out"})], {"cuts": [0.45, 1.13], "post": 0.6}),
+    # ---------- 7. SAINT-JEAN-DE-LA-RUELLE ----------
+    ("sj1", [("N14", "Elle participe même à l'ouverture d'un nouveau club, à Saint-Jean-de-la-Ruelle !")],
+     [("f3", 3.1, {}), ("f4", 3.1, {"kb": "in"})], {"x": "fade", "xd": 0.4, "cuts": [2.5]}),
+    ("sj2", [("N15", "Les travaux, la mairie, les préventes…")],
+     [("f5_nrx", 0.3, {"kb": "in"}), ("f4", 6.1, {}), ("gs2", 4.4, {"kb": "in"})], {"cuts": [0.82, 1.64]}),
+    ("g5", [("N16", "jusqu'à l'inauguration.")], [("f4", 10.1, {"crop": (0, 150, 1344, 618), "amb": 0.6})],
+     {"x": "fadewhite", "xd": 0.3, "post": 1.0}),
+    # ---------- 8. TOULOUSE ----------
+    ("m3", [("N17", "Son alternance finie, cap sur la ville dont elle a toujours rêvé…")],
+     [("m2b_np", 0.2, {"amb": 0.7})], {"x": "slideleft", "xd": 0.35}),
+    ("m4", [("N18", "Valise, voiture… c'est reparti ! Direction Toulouse.")], [("m2b_np", 3.7, {"amb": 0.6})], {}),
+    ("b6", [("Y1", "— Salut Alicia ! Ça va ?"), ("A3", "— Super, et toi ? Bonne séance !")],
+     [("b6e", 0.0, {"amb": 0.0}), ("b6e", 3.05, {"amb": 0.0})], {"pre": 0.4}),
+    ("b7", [("N19", "Cette fois, en CDI.")], [("gt1", 0.2, {"kb": "in"})], {"post": 0.5}),
+    # ---------- 9. AIX ----------
+    ("m5", [("N20", "Et puis… nouveau chapitre : Aix-en-Provence !")], [("m2b_np", 6.6, {"kb": "in"})],
+     {"x": "fade", "xd": 0.6, "pre": 0.7}),
+    ("q1", [("N21", "Une question se pose : qu'est-ce qu'elle aime, vraiment ?")], [("j1_nl", 12.0, {"kb": "in", "amb": 0.0})], {}),
+    ("q2", [("N22", "La réponse ? Pourquoi choisir !")], [("j1", 0.0, {"amb": 0.0})], {}),
+    ("q3", [("N23", "Alicia se lance à son compte, et transforme ses envies en projets.")],
+     [("j1", 9.0, {"kb": "in", "amb": 0.0})], {}),
+    # ---------- 10. ALI TRAVEL ----------
+    ("w1", [("N24", "D'abord, son premier amour : le voyage.")], [("a1", 3.4, {"kb": "in"}), ("a1", 0.2, {})],
+     {"x": "fadewhite", "xd": 0.4, "cuts": [2.2]}),
+    ("tv1", [("N25", "Avec Ali Travel, elle cherche les vols, les logements, les activités…")],
+     [("at1", 3.1, {}), ("at1", 0.0, {"mb": 1.6, "kb": "in"}), ("at1", 4.6, {"kb": "in"}), ("a1", 7.2, {})],
+     {"cuts": [1.3, 2.55, 3.37]}),
+    ("tv3", [("N26", "et crée des carnets de voyage sur mesure.")], [("at1", 5.7, {"kb": "in"})], {}),
+    ("tv4", [("N27", "Ses clients n'ont plus qu'à profiter !")], [("at1", 8.6, {})], {"post": 0.6}),
+    # ---------- 11. MODÈLE PHOTO ----------
+    ("p7a", [("N28", "En parallèle, elle passe de l'autre côté de l'objectif : modèle photo !")],
+     [("s7x", 0.0, {"kb": "in"}), ("s7x", 3.5, {"kb": "in"})], {}),
+    # ---------- 12. COMMUNITY MANAGER ----------
+    ("cm1", [("N29", "Les réseaux sociaux, elle les gérait déjà par plaisir.")], [("cm1ex", 8.3, {"kb": "in"})],
+     {"x": "slideleft", "xd": 0.3}),
+    ("cm2", [("N30", "Alors elle va plus loin : diplôme de community manager en poche !")],
+     [("cm1ex", 0.3, {"kb": "in"}), ("cm1ex", 3.6, {})], {"cuts": [1.8], "post": 0.5}),
+    # ---------- 13. SITES ----------
+    ("s1", [("N31", "Et tant qu'à faire, elle crée ses propres sites…"),
+            ("N32", "avec les outils numériques et l'intelligence artificielle !")], [("s1", 0.0, {})], {}),
+    # ---------- 14. MARCHÉS ----------
+    ("mk0", [("N33", "Et l'été ? Elle donne un coup de main à une amie, sur les marchés !")],
+     [("a0d", 2.6, {"kb": "in"})], {"x": "fade", "xd": 0.5}),
+    ("mk1", [("F1", "— Je peux goûter ?")], [("a0d", 0.6, {})], {"pre": 0.3}),
+    ("mk2", [("B4", "— Bien sûr ! Goûtez celles-là, vous m'en direz des nouvelles !")], [("a0d", 3.6, {"kb": "in"})], {}),
+    # ---------- 15. L'AUTOMOBILE ----------
+    ("a1", [("N34", "Et puis, un terrain de jeu inattendu : l'automobile !")], [("t1", 0.2, {"kb": "in"})],
+     {"x": "slideleft", "xd": 0.3}),
+    ("a2", [("N35", "Prospecter, dénicher des véhicules, négocier, rentrer des mandats…")],
+     [("t1", 4.1, {"kb": "in"}), ("t2x", 0.2, {}), ("t1", 8.1, {}), ("t1", 12.0, {"kb": "in"})], {"cuts": [0.89, 2.25, 3.11]}),
+    ("a3", [("M2", "— Vous me la reprenez combien ?")], [("a3d", 0.2, {"amb": 0.0})], {}),
+    ("a3b", [("A5", "— Je regarde ça… et je vous fais une offre !")], [("a3d", 3.0, {"kb": "in", "amb": 0.0})], {}),
+    ("a8", [("N36", "Les visites, la vente… elle gère ses dossiers de A à Z, en autonomie.")],
+     [("t2x", 6.1, {}), ("t2x", 10.1, {"kb": "in"}), ("t2x", 12.4, {}), ("t2x", 3.1, {"kb": "in"})], {"cuts": [0.83, 1.66, 4.03], "post": 0.6}),
+    # ---------- 16. CONCLUSION ----------
+    ("rc1", [("N37", "Des villes, des métiers, des défis…")],
+     [("m2b_np", 7.2, {}), ("c1", 4.6, {}), ("f4", 0.6, {})], {"x": "fade", "xd": 0.5, "cuts": [0.8, 1.61]}),
+    ("rc3", [("N38", "et toujours la même envie : découvrir, apprendre, entreprendre.")],
+     [("r1b", 12.3, {}), ("a1", 7.6, {}), ("cm1ex", 0.8, {}), ("t2x", 10.6, {})], {"cuts": [1.33, 2.32, 3.12]}),
+    ("z1", [("N39", "À 22 ans, elle a déjà exploré de nombreux univers.")], [("z2", 1.2, {"kb": "in"})], {"x": "fade", "xd": 0.6}),
+    ("z2", [("N40", "Adaptable, autonome, polyvalente… et toujours prête à aller plus loin.")], [("z2", 4.0, {"kb": "in"})], {}),
+    ("z2b", [("N41", "Aujourd'hui, elle cherche une nouvelle aventure professionnelle.")], [("z2", 8.0, {"kb": "in"})], {}),
+    ("z3", [("N42", "Pas forcément dans un domaine qu'elle connaît :"),
+            ("N43", "un endroit où s'investir, apprendre et s'épanouir.")], [("z3", 0.0, {}), ("z3", 4.0, {"kb": "out"})], {}),
+    # ---------- 17. RETOUR CHEZ LE RECRUTEUR ----------
+    ("f1", [("N44", "Parce qu'on ne se résume pas à quelques lignes sur un CV.")], [("fine", 0.0, {"amb": 0.3})],
+     {"x": "fade", "xd": 0.6, "pre": 0.7}),
+    ("f2", [("N45", "Elle ne prétend pas tout savoir faire."), ("N46", "Mais elle n'a pas peur d'apprendre.")],
+     [("fine", 4.75, {"amb": 0.3})], {}),
+    ("f3", [("R3", "— Alors Alicia… qu'est-ce qu'on fait maintenant ?"),
+            ("B6", "— Eh bien… le mieux, c'est encore de vous le montrer !")], [("fine", 8.95, {"amb": 0.3})], {"post": 1.2}),
 ]
 
 CUTS = {  # changements de plan dans chaque clip (détection de scène)
@@ -182,12 +147,13 @@ CUTS = {  # changements de plan dans chaque clip (détection de scène)
     "a1": [2.88, 7.04, 11.04], "at1": [1.65, 3.04, 8.5], "cm1e": [3.04, 6.54], "s1": [], "a0d": [2.54],
     "t1": [3.88, 8.04, 11.87], "a3d": [2.88], "t2": [3.04, 6.0, 10.0, 12.37], "z2": [3.71, 7.88, 11.37],
     "z3": [3.88], "fine": [4.71, 8.88], "s7": [3.38, 6.83], "s4": [2.38, 5.75, 9.17], "rw": [], "d01": [],
+    "b1_nlx": [2.88, 5.67, 8.5, 11.87], "f5_nrx": [3.92, 7.88, 9.2], "s7x": [3.38, 6.83], "t2x": [3.04, 6.0, 10.0, 12.37], "cm1ex": [3.04, 6.54],
 }
 CLIPLEN = {"z3": 8.0, "rw": 2.12, "gs2": 6.58, "gt1": 6.58, "m1g": 6.58, "m1e": 6.58, "bio3_nr2": 6.58, "b6e": 6.58,
-           "s1": 6.58, "a0d": 6.58, "a3d": 6.58, "cm1e": 10.12, "bio2": 10.12, "gs1": 10.12, "m2b_np": 10.12,
+           "s1": 6.58, "a0d": 6.58, "a3d": 6.58, "cm1e": 10.12, "cm1ex": 10.12, "bio2": 10.12, "gs1": 10.12, "m2b_np": 10.12,
            "o1j": 12.25, "e1d": 12.25, "at1": 12.25}
-MINSPEED = 0.7
-TAIL = 0.35
+MINSPEED = 0.55
+CLIPDIR = {"s7": "c", "s4": "c", "s7x": "c"}
 
 
 def _wdur(n):
@@ -196,73 +162,90 @@ def _wdur(n):
     return d
 
 
-def _layout():
-    """Les plans s'allongent pour laisser finir les voix : d'abord dans le même plan du clip, puis au ralenti."""
-    global SEGMENTS
-    segs, st, acc, prev, out = [], {}, 0.0, 0.0, []
-    for i, (sid, f, a, b, o) in enumerate(SEGMENTS):
-        o = dict(o); x = o.get('x', 'fade') if i else 'cut'
-        acc -= 0.0 if x == 'cut' else o.get('xd', 0.6)
-        st[sid] = acc
-        sp = o.get('speed', 1.0)
-        need = acc
-        for seg, off, n, txt in VSEQ:
-            if seg != sid: continue
-            d = _wdur(n); t = max(acc + off, prev + GAP); prev = t + d; need = t + d + TAIL
-            out.append((seg, round(t - acc, 2), f"d/{n}.wav", 0, round(d, 2), 1.0, txt))
-        L = need - acc
-        if L > (b - a) / sp and not o.get('black'):
-            key = f.split('/')[1][:-4]
-            nxt = [c - 0.04 for c in CUTS.get(key, []) if c > a + 0.1]
-            mb = o.get('mb', max(b, min(nxt + [CLIPLEN.get(key, 15.08) - 0.05])))
-            b = min(mb, a + L * sp)
-            if (b - a) / sp < L:
-                sp = max(o.get('minsp', MINSPEED), (b - a) / L)
-                o['speed'] = round(sp, 3)
-        segs.append((sid, f, a, round(b, 3), o))
-        acc += (b - a) / sp
-    SEGMENTS = segs
-    return out, st
+def _mb(key, a, o):
+    if 'mb' in o: return o['mb']
+    nxt = [c - 0.04 for c in CUTS.get(key, []) if c > a + 0.1]
+    return min(nxt + [CLIPLEN.get(key, 15.08) - 0.05])
 
-_V, _ST = _layout()
+
+def _layout():
+    segs, voices, st, acc, prev = [], [], {}, 0.0, 0.0
+    for name, vs, shots, bo in BEATS:
+        x = bo.get('x', 'cut') if segs else 'cut'
+        xd = 0.0 if x == 'cut' else bo.get('xd', 0.6)
+        t0 = acc - xd
+        if 'fixed' in bo:
+            a, b = bo['fixed']; sp = bo.get('sp', 1.0)
+            for v in vs:
+                d = _wdur(v[0]); t = max(t0 + v[2], prev + GAP); prev = t + d
+                voices.append((name, t, v[0], d, v[1]))
+            key, a0, so = shots[0]
+            o = dict(so, x=x, xd=xd)
+            if sp != 1.0: o['speed'] = sp
+            segs.append((name, f"{CLIPDIR.get(key, 'n')}/{key}.mp4", a, b, o)); st[name] = t0
+            acc = t0 + (b - a) / sp
+            continue
+        pre = bo.get('pre', max(0.2, xd + 0.1))
+        t = max(t0 + pre, prev + GAP); vstart = t; vstarts = []
+        for v in vs:
+            d = _wdur(v[0]); t = max(t, prev + GAP); vstarts.append(t)
+            voices.append((name, t, v[0], d, v[1])); prev = t + d; t = prev
+        end = max(prev + bo.get('post', 0.35), t0 + bo.get('min', 0.0))
+        n = len(shots)
+        if 'cuts' in bo:
+            bnd = [vstart + c for c in bo['cuts']]
+        elif n == len(vs) and n > 1:
+            bnd = [vstarts[i] - GAP / 2 for i in range(1, n)]
+        else:
+            bnd = [t0 + (end - t0) * i / n for i in range(1, n)]
+        edges = [t0] + bnd + [end]
+        for i, (key, a, so) in enumerate(shots):
+            sid = name if i == 0 else f"{name}_{i}"
+            d = edges[i + 1] - edges[i] + (0 if i == 0 else 0)
+            mb = _mb(key, a, so); sp = 1.0
+            if a + d > mb:
+                sp = max(MINSPEED, (mb - a) / d)
+            b = a + d * sp
+            o = {k: v for k, v in so.items() if k != 'mb'}
+            o['x'] = x if i == 0 else 'cut'
+            if i == 0: o['xd'] = xd
+            if sp != 1.0: o['speed'] = round(sp, 4)
+            segs.append((sid, f"{CLIPDIR.get(key, 'n')}/{key}.mp4", a, round(b, 4), o)); st[sid] = edges[i]
+        acc = end
+    out = []
+    for name, t, n, d, txt in voices:
+        rel = t - st[name] if name in st else t
+        out.append((name, round(rel, 3), f"d/{n}.wav", 0, round(d, 2), 1.0, txt))
+    return segs, out, st
+
+
+SEGMENTS, _V, _ST = _layout()
 VOICES = [v[:6] for v in _V]
-_CARD = max(5.9, _V[-1][1] + _V[-1][4] + 0.7)
+END_HOLD = 7.5
+END_FREEZE = True
+_CARD = max(5.9, _V[-1][1] + _V[-1][4] + 0.9)
 
 TEXTS = [(sg, t, t + (b - a), "sub", txt, {}) for (sg, t, f, a, b, g, txt) in _V]
 TEXTS += [
-    ("m2", 0.4, 2.6, "age", "Orléans", {}),
-    ("sj1", 0.2, 2.0, "age", "Saint-Jean-de-la-Ruelle", {}),
-    ("m4", 0.2, 2.2, "age", "Toulouse", {}),
-    ("m5", 0.4, 2.2, "age", "Aix-en-Provence", {}),
-    ("tv1", 0.1, 3.2, "script", "Ali Travel", {}),
+    ("m1c_1", 0.3, 2.5, "age", "Orléans", {}),
+    ("sj1_1", 0.1, 2.0, "age", "Saint-Jean-de-la-Ruelle", {}),
+    ("m4", 0.6, 2.6, "age", "Toulouse", {}),
+    ("m5", 0.8, 2.6, "age", "Aix-en-Provence", {}),
+    ("tv1", 0.1, 2.0, "script", "Ali Travel", {}),
     ("f3", _CARD, None, "card", "Et si la prochaine belle aventure professionnelle<br>commençait par une rencontre ?",
      {"q": "Alicia Bedu", "m": "justali.pro13@gmail.com"}),
 ]
 
 SFX = [
-    ("o1", 0.3, "tick", 0.5), ("o1", 0.6, "tick", 0.5),
     ("o1", 5.6, "pop", 0.3), ("o1", 6.3, "chime", 0.35), ("o1", 7.0, "pop", 0.3),
     ("o1", 7.6, "chime", 0.35), ("o1", 8.3, "pop", 0.3), ("o1", 9.0, "chime", 0.35),
     ("rw", 0.0, "whoosh", 0.6), ("rw", 1.0, "whoosh", 0.45), ("rw", 2.2, "sparkle", 0.4),
-    ("x2", 0.0, "whoosh", 0.35), ("x4", 0.0, "whoosh", 0.35),
-    ("m1c", 0.0, "whoosh", 0.45),
-    ("b3s", 1.2, "tick", 0.5),
-    ("gO", 1.5, "tick", 0.4), ("gO", 2.6, "chime", 0.3),
-    ("gB", 0.8, "tick", 0.3), ("gB", 1.6, "tick", 0.3),
-    ("g5", 0.2, "sparkle", 0.45),
-    ("m4", 0.0, "whoosh", 0.45),
-    ("b6", 0.2, "tick", 0.4),
-    ("m5", 0.0, "whoosh", 0.4),
-    ("q2", 0.4, "chime", 0.45),
-    ("w1", 0.0, "whoosh", 0.4),
-    ("tv2", 0.5, "tick", 0.3), ("tv2", 1.5, "tick", 0.3),
-    ("tv4", 2.4, "sparkle", 0.35),
-    ("p7a", 0.6, "tick", 0.6), ("p7", 0.4, "tick", 0.6),
-    ("cm1", 1.6, "pop", 0.35), ("cm1", 2.1, "pop", 0.3), ("cm1", 2.6, "pop", 0.3),
-    ("cm3", 0.1, "chime", 0.5), ("cm3", 0.3, "sparkle", 0.45),
-    ("s1", 0.6, "tick", 0.3), ("s1", 2.0, "tick", 0.3),
-    ("a1", 0.0, "whoosh", 0.4),
-    ("a4", 0.3, "chime", 0.35),
-    ("rc1", 0.0, "pop", 0.3), ("rc2", 0.0, "pop", 0.3), ("rc3", 0.0, "pop", 0.3), ("rc4", 0.0, "pop", 0.3),
-    ("z2", 0.4, "sparkle", 0.3),
+    ("x2", 0.0, "whoosh", 0.35), ("m1c", 0.0, "whoosh", 0.45), ("b1", 0.0, "whoosh", 0.35),
+    ("gF", 0.0, "whoosh", 0.35), ("g5", 0.2, "sparkle", 0.45), ("m4", 0.0, "whoosh", 0.45),
+    ("m5", 0.0, "whoosh", 0.4), ("q2", 0.4, "chime", 0.45), ("w1", 0.0, "whoosh", 0.4),
+    ("tv4", 1.0, "sparkle", 0.35), ("p7a", 0.6, "tick", 0.6), ("p7a_1", 0.3, "tick", 0.6),
+    ("cm2_1", 0.1, "chime", 0.5), ("cm2_1", 0.3, "sparkle", 0.45), ("a1", 0.0, "whoosh", 0.4),
+    ("z1", 0.4, "sparkle", 0.3),
 ]
+# petit « pop » discret à chaque coupe rapide
+SFX += [(sid, 0.0, "pop", 0.18) for sid, f, a, b, o in SEGMENTS if '_' in sid and sid[-2] == '_']
