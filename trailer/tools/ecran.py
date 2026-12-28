@@ -38,7 +38,7 @@ for i in range(n):
         M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), q)
         warp = cv2.warpPerspective(img, M, (W, H), flags=cv2.INTER_AREA)
         poly = np.zeros((H, W), np.uint8); cv2.fillConvexPoly(poly, q.astype(np.int32), 255)
-        mm = cv2.dilate(np.maximum(poly, m), np.ones((5, 5), np.uint8))
+        mm = cv2.dilate(poly, np.ones((11, 11), np.uint8))
         # garder les doigts / objets devant l'écran : seuls les pixels verts ou dans le quad loin des bords
         keep = cv2.bitwise_and(mm, cv2.bitwise_or(m, cv2.erode(poly, np.ones((25, 25), np.uint8))))
         keep = cv2.GaussianBlur(keep, (5, 5), 0).astype(np.float32)[..., None] / 255

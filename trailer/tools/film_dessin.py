@@ -69,7 +69,7 @@ SEGMENTS = [
     ("b6", "n/b6e.mp4", 0.2, 6.0, {"x": "cut", "amb": 0.0}),                  # accueil : discussion avec un adhérent
 
     # ---------- 5d. DÉMÉNAGEMENT 3 : AIX ----------
-    ("m5", "n/m2b_np.mp4", 7.0, 8.6, {"x": "fade", "xd": 0.6, "kb": "in", "amb": 0.6}),
+    ("m5", "n/m2b_np.mp4", 7.0, 9.0, {"x": "fade", "xd": 0.6, "kb": "in", "amb": 0.6}),
 
     # ---------- 7. JUSTALI ----------
     ("j1", "n/j1.mp4", 0.0, 3.0, {"x": "fade", "xd": 0.25, "amb": 0.0}),
@@ -83,6 +83,7 @@ SEGMENTS = [
     ("j8", "n/j1_nl.mp4", 12.0, 15.0, {"x": "cut", "kb": "in", "amb": 0.0}),
     ("p7a", "c/s7.mp4", 0.0, 1.6, {"x": "cut", "kb": "in"}),                 # modèle photo en studio
     ("p7", "c/s7.mp4", 3.5, 5.0, {"x": "cut", "kb": "in"}),
+    ("s1", "n/s1.mp4", 0.0, 6.0, {"x": "cut", "amb": 0.3}),                  # zoom sur l'ordinateur : ses deux sites qui défilent
 
     # ---------- 6. LES OLIVES PUIS L'AUTOMOBILE (TransakAuto) ----------
     ("a0", "n/a0d.mp4", 0.6, 5.8, {"x": "fade", "xd": 0.5, "amb": 0.0}),   # marché : une cliente goûte les olives
@@ -111,12 +112,12 @@ _V = [
     # dialogue direct entre les personnages
     ("o1", 0.25, "d/M1.wav", 0, 2.5, 1.0, "— Alors… qu'avez-vous fait dans la vie ?"),
     ("o1", 3.15, "d/A1.wav", 0, 2.58, 1.0, "— Hmm… par où je commence ?"),
-    ("o1", 10.85, "d/A2.wav", 0, 1.33, 1.0, "— J'en ai fait, des choses !"),
+    ("o1", 10.6, "d/A2.wav", 0, 1.33, 1.0, "— J'en ai fait, des choses !"),
     # voix off (ton dessin animé, énergique)
-    ("e1", 0.2, "d/E1.wav", 0, 2.62, 1.0, "L'école et moi ? Pas vraiment le grand amour !"),
-    ("e3", 0.75, "d/E3.wav", 0, 1.8, 1.0, "Moi, il me fallait du concret !"),
-    ("e4", 1.1, "d/E4.wav", 0, 2.17, 1.0, "Essayer… pour comprendre !"),
-    ("x1", 0.3, "d/X1.wav", 0, 2.98, 1.0, "Alors j'ai tout essayé ! Un stage chez un véto…"),
+    ("e1", 0.45, "d/E1.wav", 0, 2.62, 1.0, "L'école et moi ? Pas vraiment le grand amour !"),
+    ("e3", 0.95, "d/E3.wav", 0, 1.8, 1.0, "Moi, il me fallait du concret !"),
+    ("e4", 1.3, "d/E4.wav", 0, 2.17, 1.0, "Essayer… pour comprendre !"),
+    ("x1", 0.45, "d/X1.wav", 0, 2.98, 1.0, "Alors j'ai tout essayé ! Un stage chez un véto…"),
     ("x2", 0.6, "d/X2.wav", 0, 1.35, 1.0, "le camping de mes parents…"),
     ("x4", 0.3, "d/X4.wav", 0, 1.2, 1.0, "du baby-sitting…"),
     ("x5", 0.1, "d/X5.wav", 0, 3.73, 1.0, "le service… Et à chaque fois, j'apprenais !"),
@@ -127,8 +128,8 @@ _V = [
     ("m3", 0.4, "d/M3N.wav", 0, 2.18, 1.0, "Nouvelle ville… je recommence !"),
     ("b6", 0.6, "d/Y1.wav", 0, 1.87, 1.0, "— Salut Alicia ! Ça va ?"),
     ("b6", 2.95, "d/A3.wav", 0, 2.72, 1.0, "— Super, et toi ? Bonne séance !"),
-    ("m5", 0.0, "d/M5N.wav", 0, 1.57, 1.0, "Et encore un nouveau départ !"),
-    ("j1", 0.3, "d/J1N.wav", 0, 3.7, 1.0, "Alors j'ai créé JustAli : une identité pour tout ce que j'aime !"),
+    ("m5", 0.5, "d/M5N.wav", 0, 1.57, 1.0, "Et encore un nouveau départ !"),
+    ("j1", 0.4, "d/J1N.wav", 0, 3.7, 1.0, "Alors j'ai créé JustAli : une identité pour tout ce que j'aime !"),
     ("w1", 1.5, "d/W1N.wav", 0, 2.17, 1.0, "Ali Travel, pour le voyage…"),
     ("j2", 0.3, "d/J2N.wav", 0, 1.83, 1.0, "le community management…"),
     ("j3", 0.3, "d/J3N.wav", 0, 2.08, 1.0, "J'imagine, je teste…"),
@@ -142,7 +143,7 @@ _V = [
     ("a3", 0.6, "d/M2.wav", 0, 1.22, 1.0, "— Vous me la reprenez combien ?"),
     ("a3b", 0.45, "d/A5.wav", 0, 2.18, 1.0, "— Je regarde ça… et je vous fais une offre."),
     ("a4", 0.15, "d/A4N.wav", 0, 3.10, 1.0, "En autonomie. Et j'ai adoré ça !"),
-    ("z1", 0.5, "d/Z1N.wav", 0, 2.78, 1.0, "Demain ? Je sais pas encore où je serai."),
+    ("z1", 0.8, "d/Z1N.wav", 0, 2.78, 1.0, "Demain ? Je sais pas encore où je serai."),
     ("z2", 0.2, "n/z1.mp4", 3.8, 7.85, 1.0, "Mais je sais que j'ai envie d'apprendre… de créer…"),
     ("z3", 0.4, "n/z1.mp4", 8.9, 11.1, 1.0, "et de construire quelque chose qui m'appartient."),
 ]
